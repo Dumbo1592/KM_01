@@ -1,6 +1,0 @@
-.hero { padding: 5rem 5%; background: #dce9df; }
-.hero.night { background: #182b35; color: #f4f8f5; }
-.hero h1 { margin: 1rem 0; font-size: clamp(3.5rem, 12vw, 8rem); }
-.eyebrow { letter-spacing: .15em; }
-.hero-actions, .mode-switch { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
-.button { display: inline-block; text-decoration: none; }
