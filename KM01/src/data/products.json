@@ -1,0 +1,265 @@
+[
+  {
+    "id": "ghost-17",
+    "name": "Ghost 17",
+    "brand": "BROOKS",
+    "category": "shoes",
+    "price": 169000,
+    "description": "포장도로 · 적당한 푹신함",
+    "info": "참고 사이트의 예시 사양입니다. 너비와 착용감은 구매 전에 확인하세요.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": {
+      "width": null,
+      "support": 0,
+      "cushion": 0,
+      "terrain": "road"
+    }
+  },
+  {
+    "id": "ghost-max-3",
+    "name": "Ghost Max 3",
+    "brand": "BROOKS",
+    "category": "shoes",
+    "price": 189000,
+    "description": "포장도로 · 푹신한 발밑",
+    "info": "참고 사이트의 예시 사양입니다. 너비와 착용감은 구매 전에 확인하세요.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": {
+      "width": null,
+      "support": 0,
+      "cushion": 1,
+      "terrain": "road"
+    }
+  },
+  {
+    "id": "glycerin-22",
+    "name": "Glycerin 22",
+    "brand": "BROOKS",
+    "category": "shoes",
+    "price": 199000,
+    "description": "포장도로 · 푹신한 발밑",
+    "info": "참고 사이트의 예시 사양입니다. 너비와 착용감은 구매 전에 확인하세요.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": {
+      "width": null,
+      "support": 0,
+      "cushion": 1,
+      "terrain": "road"
+    }
+  },
+  {
+    "id": "adrenaline-gts-25",
+    "name": "Adrenaline GTS 25",
+    "brand": "BROOKS",
+    "category": "shoes",
+    "price": 179000,
+    "description": "포장도로 · 적당한 푹신함",
+    "info": "참고 사이트의 예시 사양입니다. 너비와 착용감은 구매 전에 확인하세요.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": {
+      "width": null,
+      "support": 1,
+      "cushion": 0,
+      "terrain": "road"
+    }
+  },
+  {
+    "id": "cascadia-19",
+    "name": "Cascadia 19",
+    "brand": "BROOKS",
+    "category": "shoes",
+    "price": 189000,
+    "description": "흙길·자갈길 · 적당한 푹신함",
+    "info": "참고 사이트의 예시 사양입니다. 너비와 착용감은 구매 전에 확인하세요.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": {
+      "width": null,
+      "support": 0,
+      "cushion": 0,
+      "terrain": "trail"
+    }
+  },
+  {
+    "id": "caldera-8",
+    "name": "Caldera 8",
+    "brand": "BROOKS",
+    "category": "shoes",
+    "price": 199000,
+    "description": "흙길·자갈길 · 푹신한 발밑",
+    "info": "참고 사이트의 예시 사양입니다. 너비와 착용감은 구매 전에 확인하세요.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": {
+      "width": 0,
+      "support": 0,
+      "cushion": 1,
+      "terrain": "trail"
+    }
+  },
+  {
+    "id": "air-flow-tee",
+    "name": "에어 플로우 티",
+    "brand": "KM:01",
+    "category": "apparel",
+    "price": 49000,
+    "description": "땀이 빨리 마르는 가벼운 상의",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [
+      "day"
+    ],
+    "fit": null
+  },
+  {
+    "id": "light-run-cap",
+    "name": "라이트 런 캡",
+    "brand": "KM:01",
+    "category": "accessories",
+    "price": 35000,
+    "description": "눈부신 햇살을 가려 주는 모자",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day"
+    ],
+    "featuredTimes": [
+      "day"
+    ],
+    "fit": null
+  },
+  {
+    "id": "speed-shade",
+    "name": "스피드 셰이드",
+    "brand": "KM:01",
+    "category": "accessories",
+    "price": 89000,
+    "description": "빛이 강한 날을 위한 선글라스",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day"
+    ],
+    "featuredTimes": [
+      "day"
+    ],
+    "fit": null
+  },
+  {
+    "id": "pace-shorts",
+    "name": "페이스 쇼츠 5인치",
+    "brand": "KM:01",
+    "category": "apparel",
+    "price": 59000,
+    "description": "휴대폰용 뒷주머니가 있는 반바지",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": null
+  },
+  {
+    "id": "crew-running-socks",
+    "name": "크루 러닝 삭스",
+    "brand": "KM:01",
+    "category": "accessories",
+    "price": 15000,
+    "description": "발목 위까지 올라오는 러닝 양말",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [],
+    "fit": null
+  },
+  {
+    "id": "reflect-shell",
+    "name": "리플렉트 셸",
+    "brand": "KM:01",
+    "category": "apparel",
+    "price": 119000,
+    "description": "빛을 반사하는 경량 바람막이",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [
+      "night"
+    ],
+    "fit": null
+  },
+  {
+    "id": "beam-headlamp",
+    "name": "빔 헤드램프",
+    "brand": "KM:01",
+    "category": "accessories",
+    "price": 45000,
+    "description": "두 손을 비우고 앞길을 비추는 조명",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "night"
+    ],
+    "featuredTimes": [
+      "night"
+    ],
+    "fit": null
+  },
+  {
+    "id": "neon-reflect-band",
+    "name": "네온 반사 밴드",
+    "brand": "KM:01",
+    "category": "accessories",
+    "price": 12000,
+    "description": "팔에 둘러 착용하는 반사 밴드",
+    "info": "학습용 예시 상품입니다. 실제 판매·재고·결제와 연결되지 않습니다.",
+    "image": null,
+    "availableTimes": [
+      "day",
+      "night"
+    ],
+    "featuredTimes": [
+      "night"
+    ],
+    "fit": null
+  }
+]
