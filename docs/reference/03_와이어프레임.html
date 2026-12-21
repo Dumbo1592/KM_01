@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>km:01 화면 설계서</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee;color:#222;font-family:system-ui,"Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.5}a{color:inherit}main{max-width:1440px;margin:auto}.sheet{background:white;margin:16px auto;padding:32px;break-after:page}.top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:12px}h1,h2,h3,p{margin:0}h1{font-size:28px}h2{font-size:22px}h3{font-size:16px}.note{color:#555;margin:8px 0 16px}.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}.frame{border:2px solid #333;background:#fafafa;padding:8px;display:grid;gap:8px}.box{border:1px solid #777;background:#fff;padding:8px;position:relative;min-width:0}.tag{display:inline-block;background:#222;color:white;font-size:11px;padding:2px 6px;margin-right:4px;font-weight:700}.dark{background:#444;color:white;border-color:#444}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.grid{display:grid;gap:8px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{background:repeating-linear-gradient(135deg,#ddd,#ddd 8px,#e9e9e9 8px,#e9e9e9 16px);border:1px solid #999;display:grid;place-items:center;color:#444;min-height:52px;font-size:12px}.btn{border:1px solid #777;background:#fff;color:#222;padding:4px 8px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}.primary{min-height:48px;background:#333;color:white}.hero{min-height:220px;background:linear-gradient(90deg,#333 0%,#555 55%,#999 100%);display:flex;flex-direction:column;justify-content:center;gap:8px}.hero strong{font-size:28px}.strip{min-height:74px}.card .photo{height:76px;margin-bottom:4px}.finder{min-height:172px}.pin{position:absolute;border:1px solid #555;background:white;border-radius:50%;width:20px;height:20px;text-align:center;font-size:12px}.optional{border-style:dashed}.req{list-style:none;margin:0;padding:0;display:grid;gap:8px}.req li{border-bottom:1px solid #ccc;padding:0 0 8px}.req b{font-size:15px}.req p{font-size:13px}.state{color:#444}.legend{font-size:12px;margin-top:12px;color:#444}.small{font-size:12px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choices span{width:30%;min-height:40px;border:1px solid #777;display:grid;place-items:center;background:#fff}.choices span:last-child{width:39%}.detailphoto{min-height:150px}.foot{margin-top:16px;border-top:1px solid #aaa;padding-top:8px;font-size:12px}.line{height:6px;background:#bbb;margin:6px 0;width:85%}.line.short{width:52%}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.sheet{padding:16px}}
+@page{size:A4 landscape;margin:10mm}@media print{body{background:white;font-size:11px}.sheet{margin:0;padding:0;break-after:page}.sheet:last-child{break-after:auto}.columns{grid-template-columns:1.15fr 1fr;gap:14px}.req{gap:5px}.req p,.small,.legend,.foot{font-size:10px}.req b{font-size:12px}.box{padding:5px}.frame{gap:5px;padding:5px}.hero{min-height:150px}.photo{min-height:36px}.card .photo{height:40px}.finder{min-height:100px}.btn,.choices span{min-height:28px}.primary{min-height:32px}.detailphoto{min-height:100px}.sheet,.box,.req li{break-inside:avoid}h1{font-size:21px}.note{margin:4px 0 8px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+<section class="sheet"><header class="top"><h1>km:01　01 홈 화면</h1><span>화면 설계 제안 · 1 / 3</span></header>
+<p class="note">1440 기준 구성 도식 · 비율은 설명을 위해 축약했어요. 실선은 기본 범위, 점선은 선택 기능이에요.</p>
+<div class="columns"><div><div class="frame">
+<div class="box row strip"><b><i class="tag">C01</i>로고</b><span>홈 · 러닝용품 · 입문 가이드</span><span class="btn optional">담은 수</span></div>
+<div class="box hero"><span><i class="tag">H01</i>시간대 배너</span><strong>러닝을 시작해요</strong><span>시간대별 소개 문구</span><div class="row"><div><span class="btn primary">내 러닝화 찾기</span> <span class="btn">용품 보기</span></div><span class="btn">Day / Night</span></div></div>
+<div class="box grid three"><b style="grid-column:1/-1"><i class="tag">H02</i>시간대별 추천 · 전체 보기</b>
+<div class="box card"><div class="photo">사진</div>상품 1</div><div class="box card"><div class="photo">사진</div>상품 2</div><div class="box card"><div class="photo">사진</div>상품 3</div></div>
+<div class="box"><b><i class="tag">H03</i>Shoe Finder</b><div class="grid" style="grid-template-columns:1.35fr 1fr;margin-top:8px">
+<div class="photo finder">신발 그림 <span class="pin" style="left:18%;top:30%">1</span><span class="pin" style="left:70%;top:55%">2</span></div>
+<div class="box"><div class="small">노면 · 쿠션 · 발너비 · 뒤꿈치</div><div class="choices"><span>선택</span><span>선택</span><span>모름</span></div><div class="btn primary">결과 보기</div></div></div><p class="small">마지막 선택 설명</p></div>
+<div class="box grid three"><b style="grid-column:1/-1"><i class="tag">H04</i>추천 결과 · 전체 비교</b><div class="box">모델 1</div><div class="box">모델 2</div><div class="box">모델 3</div></div>
+<div class="box grid four"><b style="grid-column:1/-1"><i class="tag">H05</i>Starter Gear　←　→</b><div class="photo">1</div><div class="photo">2</div><div class="photo">3</div><div class="photo">4</div></div>
+<div class="box row"><b><i class="tag">C02</i>로고 · 예시 안내</b><span class="btn">입문 가이드</span></div>
+</div><p class="legend">기준 간격은 4px 단위, 기본 간격은 8px이에요. 버튼은 40px, 주요 버튼은 48px로 제안해요. 상단 72px, 배너 592px, 추천 띠 128px을 기준으로 검토해요. 질문 선택지는 120/120/160px에 8px 간격으로 416px이에요.</p></div>
+<div><ol class="req">
+<li><b>C01 · 상단 메뉴</b><p>홈과 전체 상품 링크, 분류 펼침, 가이드 열기를 연결해요.</p><p class="state">확인 · 분류 선택 후 닫힘, 다른 화면에서 질문 위치 이동</p></li>
+<li><b>H01 · 메인 배너</b><p>Day와 Night가 배경, 문구, 추천과 목록 주소를 함께 바꾸게 해요.</p><p class="state">확인 · Night에서 time=night, 질문 조건 유지</p></li>
+<li><b>H02 · 시간대별 추천</b><p>주간 7·8·6, 야간 12·11·13 순서로 표시해요.</p><p class="state">확인 · 카드와 전체 보기 목적지</p></li>
+<li><b>H03 · 러닝화 찾기</b><p>네 질문은 각각 하나를 선택해요. 핀은 해당 질문으로 이동하고 처음으로는 모두 모름으로 돌려요.</p><p class="state">확인 · 선택 순서와 무관한 그림 및 점수, 최근 설명만 변경</p></li>
+<li><b>H04 · 추천 결과</b><p>일치 수와 평점은 높은 순, 동점이면 id가 작은 순으로 정렬해요. 세 개와 전체 비교를 전환해요.</p><p class="state">확인 · 모두 모름이면 2·1·4, 전체 신발 6개</p></li>
+<li><b>H05 · 입문 장비</b><p>시간대별 카드 줄을 화살표로 이동해요.</p><p class="state">확인 · 끝 버튼 비활성, 시간대 변경 시 첫 위치</p></li>
+<li><b>C02 · 하단 안내</b><p>세 화면에 공통 안내와 가이드 버튼을 한 번씩 배치해요.</p><p class="state">확인 · 짧은 화면에서도 본문 아래 유지</p></li>
+</ol></div></div><footer class="foot"><a href="00_초반세팅.html">시작</a> · <a href="01_개발가이드.html#H01">H01 실습 가이드</a> · 홈 주소 / 및 질문 /#studio</footer></section>
+<section class="sheet"><header class="top"><h1>km:01　02 상품 목록</h1><span>화면 설계 제안 · 2 / 3</span></header>
+<p class="note">주소에 담긴 조건과 카드 표시를 함께 검토하는 화면이에요.</p>
+<div class="columns"><div><div class="frame">
+<div class="box row strip"><b><i class="tag">C01</i>로고</b><span>홈 · 러닝용품 · 입문 가이드</span></div>
+<div class="box"><h2>ALL GEAR</h2><div class="row"><b><i class="tag">L01</i>분류</b><div class="choices"><span>전체</span><span>신발</span><span>의류</span></div></div><div class="row"><span class="btn">주간</span><span class="btn">야간</span><span class="btn">정렬</span></div></div>
+<div class="box"><b><i class="tag">L02</i>결과 수</b><div class="grid three">
+<div class="box card"><div class="photo">사진</div><b><i class="tag">C03</i>상품명</b><p>가격</p><p class="small">한 줄 설명</p></div>
+<div class="box card"><div class="photo">사진</div><b>상품명</b><p>가격</p><p class="small">한 줄 설명</p></div>
+<div class="box card"><div class="photo">사진</div><b>상품명</b><p>가격</p><p class="small">한 줄 설명</p></div>
+</div></div>
+<div class="box row"><b><i class="tag">C02</i>로고 · 예시 안내</b><span class="btn">입문 가이드</span></div>
+</div><div class="box" style="margin-top:8px"><b><i class="tag">C04</i>입문 가이드 창</b><div class="row"><span>기본 장비 · 보유 체크</span><span class="btn">닫기</span></div><p class="small">항목별 보기 링크와 추천 장비 전체 보기</p></div>
+<p class="legend">목록은 넓은 화면에서 3열로 배치해요. 768px 미만은 1열, 768px부터는 2열을 검토해요. 카드 사진과 긴 이름은 줄 높이를 함께 확인해요.</p></div>
+<div><ol class="req">
+<li><b>L01 · 상품 필터</b><p>분류(하위분류 포함)와 시간대의 교집합을 적용하고 주소에 선택을 반영해요. 전체 초기화는 /items로 연결해요.</p><p class="state">확인 · /items?time=night 직접 진입과 뒤로 가기, 가격 정렬</p></li>
+<li><b>L02 · 상품 목록</b><p>ListPage에서 표시상품을 map으로 만들고 id를 key로 써요. ItemList는 격자를 맡아요.</p><p class="state">확인 · 전체 23개, 0건 안내와 전체 보기</p></li>
+<li><b>C03 · 상품 카드</b><p>상품 사진, 이름, 가격, 설명을 공통 카드로 연결해요. 가격은 숫자로 유지해요.</p><p class="state">확인 · 정렬 후 첫 카드와 마지막 카드의 상세 주소, id 0</p></li>
+<li><b>C04 · 입문 가이드</b><p>헤더와 푸터에서 같은 창을 열어요. 보유 체크와 보기 링크를 배치해요.</p><p class="state">확인 · Esc와 닫기 버튼, 열었던 버튼으로 초점 복귀, 이동 시 닫힘</p></li>
+<li><b>C01 · 공통 상단</b><p>메뉴에서 현재 분류와 홈으로 이동해요.</p><p class="state">확인 · 선택 후 펼침 메뉴 닫힘</p></li>
+<li><b>C02 · 공통 하단</b><p>예시 데이터 안내와 가이드 버튼을 유지해요.</p><p class="state">확인 · 페이지당 한 번 표시</p></li>
+</ol></div></div><footer class="foot"><a href="00_초반세팅.html">시작</a> · <a href="01_개발가이드.html#L01">L01 실습 가이드</a> · 목록 주소 /items</footer></section>
+<section class="sheet"><header class="top"><h1>km:01　03 상품 상세</h1><span>화면 설계 제안 · 3 / 3</span></header>
+<p class="note">러닝화와 의류·액세서리가 같은 틀을 쓰고, 상품 종류에 따라 일부 영역만 바뀌어요. (피그마 2026-12-21 기준)</p>
+<div class="columns"><div><div class="frame">
+<div class="box row strip"><b><i class="tag">C01</i>로고</b><span>홈 · 러닝 용품 · 입문 가이드 · 검색 · 장바구니 0</span></div>
+<div class="box"><span class="small">러닝 용품 / 분류 / 상품명</span><div class="grid two" style="margin-top:8px">
+<div class="photo detailphoto">대표 사진 · BEST 배지</div><div class="box"><b><i class="tag">D01</i>브랜드 / 분류 · 상품명</b><p>평점 · 가격 · 추천 문장</p><div class="line"></div><div class="line short"></div>
+<b><i class="tag">D02</i>상품 옵션</b><div class="row"><span class="btn">일반</span><span class="btn">넓게</span></div><div class="choices"><span>250</span><span>260</span><span>270</span></div><span class="btn">장바구니에 담기</span></div></div>
+<div class="box small">RUN FIT · 달리는 길 / 발밑 느낌 / 뒤꿈치 / 발 앞쪽 (의류·액세서리는 GEAR FIT · 형태 / 특징 / 사이즈)</div></div>
+<div class="box row"><b><i class="tag">D05</i>바로가기 탭</b><span class="btn">AI 리뷰 요약</span><span class="btn">상품 정보</span><span class="btn">배송 및 반품</span></div>
+<div class="box"><b><i class="tag">D04</i>AI 리뷰 요약 · 시연용 예시</b><p>평점 · 리뷰 수 · 요약 · 좋았던 점 · 아쉬운 점</p><p class="small">의류·액세서리는 같은 자리에 사용 팁 한 문장</p></div>
+<div class="box"><b><i class="tag">D03</i>상품 정보</b><p>브랜드 · 제품명 · 분류 · 발 너비(또는 상품 특징) · 사이즈</p></div>
+<div class="box"><b><i class="tag">D05</i>배송 및 반품</b><p>시안 안내 문구 두 줄</p></div>
+<div class="box"><b><i class="tag">D03</i>함께 쓰기 좋은 용품</b><span class="btn">옵션으로 돌아가기 ↑</span><div class="grid two"><div class="box">상품 카드</div><div class="box">상품 카드 · 3개</div></div></div>
+<div class="box row"><b><i class="tag">C02</i>로고 · 예시 안내</b><span class="btn">입문 가이드</span></div></div>
+<p class="legend">의류·액세서리는 RUN FIT 대신 GEAR FIT, AI 리뷰 요약 대신 사용 팁, 탭 순서는 상품 정보 · 사용 팁 · 배송 및 반품이에요. 발 너비는 데이터 값(딱 맞게 · 여유 있게)을 일반 (D) · 넓게 (2E)로 바꿔 표시해요. 검색과 장바구니는 화면만 두고 동작은 3순위로 선택해요.</p></div>
+<div><ol class="req">
+<li><b>D01 · 상품 정보와 특징</b><p>주소 id를 숫자로 바꿔 상품을 찾아요. 없으면 목록 복귀를 안내해요. 러닝화는 RUN FIT, 의류·액세서리는 GEAR FIT 띠를 보여요.</p><p class="state">확인 · /items/0 정상, /items/999와 /items/abc 안내</p></li>
+<li><b>D02 · 상품 옵션</b><p>상품에 있는 너비와 사이즈만 보여요. 너비는 일반 (D) · 넓게 (2E)로 표시해요. 상품 id가 바뀌면 선택을 초기화해요. 장바구니 버튼은 화면만 두어요.</p><p class="state">확인 · 1번에서 260 선택 후 6번은 의류 사이즈, 7번은 단일 옵션 확인</p></li>
+<li><b>D03 · 상품 정보와 함께 쓰기</b><p>상품 정보 표를 채우고, 함께쓰기 번호로 상품 카드 3개를 보여요. 옵션으로 돌아가기는 D02 위치로 이동해요.</p><p class="state">확인 · 2번에서 6 · 7 · 8번 카드 이동, 12번은 2 · 6 · 7번</p></li>
+<li><b>D04 · AI 리뷰 요약과 사용 팁</b><p>러닝화는 평점, 리뷰 수, 요약, 좋았던 점, 아쉬운 점을 보여요. 의류·액세서리는 사용 팁 문장을 보여요.</p><p class="state">확인 · 0번은 리뷰 요약, 6번은 사용 팁</p></li>
+<li><b>D05 · 바로가기 탭과 배송</b><p>탭 3개로 같은 화면의 각 영역으로 이동해요. 배송 및 반품은 펼치지 않고 문구를 바로 보여요.</p><p class="state">확인 · 탭 3개 이동, 러닝화와 의류의 탭 이름 차이</p></li>
+<li><b>C01 · 상단 메뉴</b><p>공통 메뉴에서 홈과 목록, 입문 가이드에 접근해요. 검색과 장바구니는 화면만 두고 동작은 3순위예요.</p></li>
+<li><b>C02 · 하단 안내</b><p>예시 안내와 가이드 열기를 공통으로 배치해요.</p></li>
+</ol></div></div><footer class="foot"><a href="00_초반세팅.html">시작</a> · <a href="01_개발가이드.html#D01">D01 실습 가이드</a> · 상세 주소 /items/:id</footer></section>
+</main></body></html>
