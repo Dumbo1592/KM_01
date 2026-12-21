@@ -1,0 +1,123 @@
+/* 공통 스타일 · 담당 WJ (통합환경)
+   피그마 수치는 box-sizing: border-box 기준으로 읽는다.
+   피그마 W/H는 padding 포함 크기, Auto Layout의 padding = CSS padding, 간격(gap) = flex/grid gap.
+   테두리가 있는 박스만 padding에서 테두리 두께를 빼서 적용한다. 예) 피그마 padding 16 + 외곽선 1 → padding: 15px; border: 1px
+   텍스트 상자 높이는 line-height 값과 같다. */
+:root {
+  /* 브랜드 컬러 · 팀 확정 */
+  --color-lime: #C9F03C;
+  --color-lime-hover: #B6DA2F;
+
+  /* 배경 */
+  --color-canvas: #F6F5EF;
+  --color-surface: #EBEDE5;
+  --color-surface-strong: #DEE3DA;
+  --color-dark-surface: #20221E;
+
+  /* 텍스트 및 기본 색상 */
+  --color-ink: #181B15;
+  --color-white: #FFFFFF;
+  --color-muted: #545B50;
+  --color-muted-inverse: #C6CABD;
+  --color-olive: #52622F;
+
+  /* 구분선 */
+  --color-border: #D4D7CB;
+  --color-border-dark: #373D31;
+  --color-border-strong: #85897B;
+
+  /* 컴포넌트에서 쓰는 기존 이름 · 브랜드 컬러에 연결 */
+  --강조: var(--color-lime);
+  --선택: #efffb2; /* 브랜드 컬러에 없어 기존 값 유지 */
+  --바탕: var(--color-canvas);
+  --흰색: var(--color-white);
+  --글자: var(--color-ink);
+  --보조글: var(--color-muted);
+  --구분선: var(--color-border);
+  --버튼선: var(--color-border-strong);
+  --초점: #2359ac; /* 키보드 초점 · 기존 값 유지 */
+  --간격1: 8px;
+  --간격2: 16px;
+  --간격3: 24px;
+  --간격4: 32px;
+  --여백: 4%;
+  --상단높이: 72px; --버튼높이: 40px; --강조높이: 48px;
+  /* 글꼴 · 피그마 기준, index.html에서 Google Fonts로 불러옴 (모두 OFL)
+     --글꼴     한글·본문      Noto Sans KR 400 / 700
+     --제목글꼴 큰 영문 제목   Barlow Condensed 800 Italic (DAY RUN, ALL GEAR, SHOE FINDER)
+     --숫자글꼴 가격·라벨      Roboto Mono 500 (₩189,000, 02 / THE FIT LAB) */
+  --글꼴: "Noto Sans KR", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --제목글꼴: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --숫자글꼴: "Roboto Mono", ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--흰색);
+  color: var(--글자);
+  font: 400 15px/24px var(--글꼴);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p { margin: 0 }
+button, input, select { font: inherit }
+img { display: block; max-width: 100%; height: auto }
+
+/* 한 영역에는 한 종류의 본문 폭만 적용 */
+.홈폭 { margin-inline: var(--여백) }
+.목록폭 { width: 90%; margin-inline: auto }
+.상세폭 { width: min(92%, 1280px); margin-inline: auto }
+
+/* 이동 링크와 선택 버튼의 외형을 공유 */
+.버튼 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--간격1);
+  padding: 0 12px;
+  min-height: var(--버튼높이);
+  border: 1px solid var(--버튼선);
+  border-radius: 999px;
+  background: var(--흰색);
+  color: var(--글자);
+  font: 500 14px/20px var(--글꼴);
+  letter-spacing: normal;
+  text-decoration: none;
+  cursor: pointer;
+}
+.버튼--강조 {
+  min-height: var(--강조높이);
+  font-weight: 700;
+  background: var(--강조);
+  border-color: transparent;
+}
+.버튼--옵션 {
+  min-height: var(--버튼높이);
+  min-width: 56px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+.버튼[aria-pressed="true"] {
+  background: var(--선택);
+  border-color: var(--글자);
+  font-weight: 700;
+}
+.버튼--필터[aria-pressed="true"] {
+  color: var(--흰색);
+  background: var(--글자);
+}
+.버튼:enabled:hover, a.버튼:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--초점);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--흰색);
+}
+.버튼:disabled {
+  background: var(--바탕);
+  color: var(--보조글);
+  border-color: var(--구분선);
+  cursor: not-allowed;
+}

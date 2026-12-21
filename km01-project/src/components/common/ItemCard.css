@@ -1,0 +1,31 @@
+/* C03 상품 카드 · 담당 WJ
+   목록 기준 카드 폭 약 419px, 사진 419×304 · 사진 아래 이름(왼쪽)과 가격(오른쪽) · 그 아래 설명
+   입문 장비(표시형태 입문)에서는 이름과 가격을 위아래로 둔다 */
+.상품카드 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--간격1);
+  color: var(--글자);
+  text-decoration: none;
+}
+.상품카드 img {
+  width: 100%;
+  aspect-ratio: 419 / 304;
+  object-fit: contain;
+}
+/* 이름이 길면 가격이 다음 줄로 내려간다 */
+.상품카드-제목줄 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--간격1);
+}
+.상품카드-제목줄 span {
+  font-family: var(--숫자글꼴);
+}
+.상품카드 p {
+  color: var(--보조글);
+}
+.상품카드.입문 .상품카드-제목줄 {
+  flex-direction: column;
+}
