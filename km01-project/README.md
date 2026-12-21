@@ -32,11 +32,11 @@ components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다. 개발 파일
 
 ## 개발할 때 옆에서 보는 명세
 
-예: `src/components/home/MainBanner.jsx`와 `MainBanner.css` 옆의 **MainBanner.guide.md**를 엽니다. 가이드에는 담당·화면 배치·요소별 치수·데이터 형식·부모 props·사용 동작·우선순위·예외·완료 기준이 있습니다.
+예: `src/components/home/MainBanner.jsx`와 `MainBanner.css` 옆의 **MainBanner.guide.html**을 더블클릭해 브라우저에서 읽습니다. 가이드에는 담당·화면 배치·요소별 치수·데이터 형식·부모 props·사용 동작·우선순위·예외·완료 기준이 있습니다.
 
 페이지·진입점·App·데이터·공통 스타일·설정에도 가이드를 배치했습니다. 가이드는 문서이며 기능 구현 파일이 아닙니다.
 
-- [전체 개발 가이드 목록](../docs/README.md)
+- [전체 개발 가이드 목록](../docs/index.html)
 - [원본 개발가이드](../docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html)
 - [화면 와이어프레임](../docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html)
 
@@ -55,7 +55,7 @@ components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다. 개발 파일
 ## 자료 차이와 범위
 
 - 최신 참고 데이터는 상품 23개(러닝화 9·의류 6·액세서리 8)입니다. 앱 items.js는 비어 있습니다.
-- 시간대는 주간/야간, 질문은 노면·쿠션·발너비·뒤꿈치 네 개입니다. 데이터 허용값과 점수 규칙은 items.guide.md에 정리했습니다.
+- 시간대는 주간/야간, 질문은 노면·쿠션·발너비·뒤꿈치 네 개입니다. 데이터 허용값과 점수 규칙은 items.guide.html에 정리했습니다.
 - Finder 참고 이미지 8장과 기존 제작 계획 12장은 다릅니다. 대응표를 합의한 뒤 구현합니다.
 - 로그인·서버·실제 주문·결제는 범위 밖입니다. 검색과 장바구니 동작은 선택 기능입니다.
 
@@ -121,3 +121,7 @@ git push
 - 문서 변경은 경로·명령·실제 구현 상태와의 일치를 확인합니다. UI 변경은 빌드와 실제 화면·이벤트를 함께 확인합니다.
 - 현재 등록된 npm 스크립트는 dev·build·preview입니다. 아직 없는 check·lint·test를 실행했다고 기록하지 않습니다.
 - main 직접 Push 금지와 승인 요건을 GitHub에서 강제하려면 관리자가 Ruleset 또는 브랜치 보호를 별도 설정해야 합니다.
+
+## 브라우저로 가이드 읽기
+
+저장소 루트의 [GUIDE.html](../GUIDE.html)을 더블클릭합니다. 각 개발 파일 옆의 `.guide.html`도 직접 열 수 있습니다. 설치나 개발 서버 없이 화면·데이터·동작 명세를 읽을 수 있습니다. 이 README와 협업 규칙은 [README.html](README.html)에서도 읽을 수 있습니다. Markdown README는 GitHub 안내용으로 보관합니다.

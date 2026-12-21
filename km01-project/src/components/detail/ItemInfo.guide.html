@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D01 · 상품 정보와 특징 — 개발 가이드 | KM:01 개발 가이드</title><style>
+:root{color-scheme:light;--ink:#181b15;--muted:#535d4c;--line:#dce1d5;--lime:#c9f03c;--paper:#fff;--canvas:#f4f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#35591f;text-underline-offset:4px}a:hover{color:#172c09}
+a:focus-visible{outline:3px solid #3560b1;outline-offset:4px}
+.topbar{background:#1e241a;color:#fff;padding:15px max(24px,calc((100vw - 1320px)/2));display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.brand{font:bold italic 26px/1.2 Arial,sans-serif;letter-spacing:-1px;color:var(--lime);text-decoration:none;white-space:nowrap}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}.topbar nav a{color:#f0f5e9;font-size:14px;text-decoration:none}
+.shell{max-width:1320px;margin:32px auto 64px;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:24px;padding:20px;background:#e9eddf;border:1px solid var(--line);border-radius:14px}
+.sidebar strong{display:block;font-size:13px;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.sidebar a{display:block;padding:7px 0;font-size:14px;text-decoration:none;border-bottom:1px solid #d9dfcd}
+.sidebar a:last-child{border-bottom:0}.sidebar small{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
+article{min-width:0;padding:36px 40px 48px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #20281005}
+.eyebrow{margin:0 0 12px;color:#61743c;font-size:12px;font-weight:750;letter-spacing:.09em}
+h1{margin:0 0 24px;font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.04em}
+h2{margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line);font-size:23px;letter-spacing:-.03em;line-height:1.5}
+h3{margin:24px 0 12px;font-size:18px}p{margin:12px 0}li{margin:7px 0}ul,ol{padding-left:24px}
+code{background:#edf1e4;padding:2px 5px;border-radius:4px;font: .88em/1.7 Consolas,monospace;word-break:break-word}
+pre{background:#1e241a;color:#eff7dc;padding:22px;border-radius:10px;overflow:auto;font:14px/1.8 Consolas,monospace;word-break:normal;overflow-wrap:normal}
+pre code{padding:0;background:none;color:inherit;white-space:pre}
+.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.7}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:92px}th{background:#e8eddf;color:#2b3a20;font-weight:750;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f1f7e7}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid #91b32d;background:#f0f6df;color:#334428}
+blockquote p{margin:0}.task-mark{color:#536d26;font-size:20px;vertical-align:-1px;margin-right:5px}
+.bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;font-size:14px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static}.sidebar a{display:inline-block;margin-right:16px}.sidebar small{margin-top:8px}article{padding:24px}}
+@media(max-width:560px){.shell{padding:0 12px;gap:12px}.topbar{padding:16px;gap:12px}article{padding:22px 18px}h2{font-size:21px}th,td{padding:10px}body{font-size:15px}.bottom{flex-direction:column;gap:6px}}
+@media print{body{background:#fff;font-size:11px}.topbar,.sidebar,.bottom{display:none}.shell{display:block;margin:0;padding:0;max-width:none}article{border:0;padding:0;box-shadow:none}h1{font-size:24px}h2{font-size:18px;break-after:avoid}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:6px}pre{white-space:pre-wrap}a{color:inherit}*{print-color-adjust:exact}}
+</style></head>
+<body id="top">
+<header class="topbar"><a class="brand" href="../../../../GUIDE.html">km»01</a><nav aria-label="가이드 이동"><a href="../../../../docs/index.html">전체 가이드</a><a href="../../../README.html">프로젝트·실행·협업 규칙</a></nav></header>
+<div class="shell"><aside class="sidebar" aria-label="이 문서 목차"><strong>이 문서에서 보기</strong><a href="#section-1">개발 목표와 연결</a><a href="#section-2">화면 명세</a><a href="#section-3">데이터 명세</a><a href="#section-4">동작 명세</a><a href="#section-5">개발 순서</a><a href="#section-6">개발 범위와 우선순위</a><a href="#section-7">예외와 완료 기준</a><small>설치·개발 서버 없이 브라우저에서 읽는 문서입니다.</small></aside>
+<article><p class="eyebrow">KM:01 / DEVELOPMENT GUIDE</p><h1>D01 · 상품 정보와 특징 — 개발 가이드</h1>
+<p>담당: <strong>JS</strong> · 작업 파일: <a href="ItemInfo.jsx">ItemInfo.jsx</a> · <a href="ItemInfo.css">ItemInfo.css</a></p>
+<p><strong>이 문서는 개발 명세입니다. JSX·CSS는 빈 파일이며 기능과 스타일은 아직 구현하지 않았습니다.</strong></p>
+<p>원본: <a href="../../../../docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html#D01">개발가이드</a> · <a href="../../../../docs/reference/02_%ED%95%99%EC%8A%B5%EC%9E%90%EB%A3%8C.html#D01">학습자료</a> · <a href="../../../../docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html">화면 와이어프레임</a> · <a href="../../../../docs/index.html">전체 가이드 목록</a></p>
+<h2 id="section-1">개발 목표와 연결</h2>
+<p>주소의 id로 선택한 상품 한 건을 찾아 신발과 의류를 구분</p>
+<ul>
+<li>부모에서 받기로 한 이름: <code>상품정보</code></li>
+<li>연결 영역: <a href="ItemOption.guide.html">D02 상품 옵션</a>, <a href="ItemDetail.guide.html">D03 상품 정보와 함께 쓰기</a></li>
+</ul>
+<p>역할 구분: <code>DetailPage.jsx</code>에서 URL 조회와 없는 상품 처리를 담당하고, <code>ItemInfo.jsx</code>는 조회된 상품의 대표 정보와 RUN FIT / GEAR FIT을 표시합니다. URL 문자열을 ItemInfo에서 다시 조회하지 않습니다.</p>
+<h2 id="section-2">화면 명세</h2>
+<ul>
+<li>가로 배치: 본문 폭 1280px을 사진 608px, 간격 64px, 설명 608px로 나눈다</li>
+<li>세로 배치: 목록 복귀 링크 아래에 사진과 설명을 나란히 둔다. 설명은 브랜드, 모델명, 평점, 가격, 특징 표 순서</li>
+</ul>
+<p>다음 수치는 원본의 1440px 화면 기준입니다. 도식 좌표와 실제 CSS 치수를 구분하고, 근사값은 실제 시안과 대조합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면 요소</th>
+<th>종류</th>
+<th>너비</th>
+<th>높이</th>
+<th>위치·간격·표현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>목록 복귀</td>
+<td>이동</td>
+<td>360</td>
+<td>48</td>
+<td>본문 왼쪽에 맞춰 상단 배치 / 직접 진입해도 전체 목록으로 이동</td>
+</tr>
+<tr>
+<td>2</td>
+<td>대표 사진</td>
+<td>이미지</td>
+<td>608</td>
+<td>388</td>
+<td>칸 안에 사진 536 × 332px을 가운데 배치 / 내부 사진 실측 536×332px</td>
+</tr>
+<tr>
+<td>3</td>
+<td>브랜드와 모델명</td>
+<td>제목</td>
+<td>608</td>
+<td>112</td>
+<td>오른쪽 칸 왼쪽에 정렬. 모델명 글자 크기 46px / 상품명 46px</td>
+</tr>
+<tr>
+<td>4</td>
+<td>평점과 가격</td>
+<td>설명</td>
+<td>내용에 맞춤</td>
+<td>80</td>
+<td>평점 다음 줄에 가격. 평점 없는 상품은 빈 줄 생략 / 예시 표기, 의류는 가격만</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RUN FIT · GEAR FIT</td>
+<td>묶음</td>
+<td>608</td>
+<td>176</td>
+<td>가격 아래 24px. 특징 네 행은 각 44px / 러닝화 4칸, 의류·액세서리 3칸(형태·특징·사이즈). 피그마는 사진 아래 띠</td>
+</tr>
+</tbody>
+</table></div>
+<h3>CSS 작업 범위</h3>
+<ul>
+<li>위 치수와 시작선에 맞춰 담당 CSS에서 배치합니다. 공통 색상·글꼴·버튼은 <a href="../../styles/common.guide.html">공통 디자인 가이드</a>를 사용합니다.</li>
+<li>작은 화면: 사진 아래 정보 배치</li>
+<li>고정 높이 때문에 긴 상품명·가격·설명이 잘리지 않는지 확인합니다. 키보드 초점과 선택 상태가 보여야 합니다.</li>
+</ul>
+<h2 id="section-3">데이터 명세</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>필드·props</th>
+<th>형식</th>
+<th>원문 예시</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>string</td>
+<td>'1'</td>
+<td>useParams에서 읽는 값</td>
+</tr>
+<tr>
+<td>상품정보</td>
+<td>object</td>
+<td>Ghost Max 3</td>
+<td>find로 조회</td>
+</tr>
+<tr>
+<td>상품정보.category</td>
+<td>string</td>
+<td>러닝화</td>
+<td>특징 표 표시 여부</td>
+</tr>
+<tr>
+<td>상품정보.price</td>
+<td>number</td>
+<td>189000</td>
+<td>숫자로 유지</td>
+</tr>
+</tbody>
+</table></div>
+<p>공통 필드와 허용값: <a href="../../data/items.guide.html">items.js 데이터 가이드</a>. 원문의 한글 필드와 props 이름을 유지하고, 부모와 자식이 같은 이름을 사용합니다.</p>
+<h2 id="section-4">동작 명세</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 기능</th>
+<th>담당 동작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>useParams</td>
+<td>DetailPage에서 경로 읽기</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>숫자 id와 비교</td>
+</tr>
+<tr>
+<td>find</td>
+<td>상품 한 건만 반환</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-5">개발 순서</h2>
+<ol>
+<li>화면 배치: 목록 복귀 링크와 대표 사진을 놓고 옆에 이름과 가격을 배치해요. 신발에는 특징 표도 보여요.</li>
+<li>데이터·상태 연결: DetailPage에서 useParams로 id를 읽고 숫자로 바꿔 find해요. 찾지 못하면 목록 복귀를 안내해요.</li>
+<li>오류 확인: id가 0이어도 정상 상품이에요. 숫자 0을 빈 값으로 판단하지 않는지와 문자 주소도 확인해요.</li>
+</ol>
+<h2 id="section-6">개발 범위와 우선순위</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>우선순위</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1순위 · 과제</td>
+<td>DetailPage에서 주소 id를 숫자로 바꾸고 find. 없으면 목록 복귀 안내</td>
+</tr>
+<tr>
+<td>2순위 · 팀</td>
+<td>러닝화는 RUN FIT(달리는 길·발밑 느낌·뒤꿈치·발 앞쪽), 의류·액세서리는 GEAR FIT(형태·특징·사이즈)</td>
+</tr>
+<tr>
+<td>3순위 · 선택</td>
+<td>평점 바로가기</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">예외와 완료 기준</h2>
+<ul>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> /items/0 정상, /items/999와 /items/abc 안내</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> /items/0 정상. 999나 abc는 안내와 복귀 링크. 조회 실패 시 자식 렌더 중단</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> props 이름·형식과 실제 전달값을 부모 파일에서 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 1440px 기준 치수와 작은 화면 배치 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 관련 화면에서 직접 이동·뒤로 가기·키보드 동작 확인</li>
+</ul>
+<p>원본의 코드 예시는 원본 HTML에서 참고합니다. 이 가이드와 빈 개발 파일에는 완성 구현 코드를 추가하지 않았습니다.</p>
+<footer class="bottom"><a href="../../../../docs/index.html">← 전체 가이드 목록</a><a href="#top">맨 위로 ↑</a></footer></article></div>
+</body></html>

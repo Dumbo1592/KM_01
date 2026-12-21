@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C02 · 하단 안내 — 개발 가이드 | KM:01 개발 가이드</title><style>
+:root{color-scheme:light;--ink:#181b15;--muted:#535d4c;--line:#dce1d5;--lime:#c9f03c;--paper:#fff;--canvas:#f4f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#35591f;text-underline-offset:4px}a:hover{color:#172c09}
+a:focus-visible{outline:3px solid #3560b1;outline-offset:4px}
+.topbar{background:#1e241a;color:#fff;padding:15px max(24px,calc((100vw - 1320px)/2));display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.brand{font:bold italic 26px/1.2 Arial,sans-serif;letter-spacing:-1px;color:var(--lime);text-decoration:none;white-space:nowrap}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}.topbar nav a{color:#f0f5e9;font-size:14px;text-decoration:none}
+.shell{max-width:1320px;margin:32px auto 64px;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:24px;padding:20px;background:#e9eddf;border:1px solid var(--line);border-radius:14px}
+.sidebar strong{display:block;font-size:13px;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.sidebar a{display:block;padding:7px 0;font-size:14px;text-decoration:none;border-bottom:1px solid #d9dfcd}
+.sidebar a:last-child{border-bottom:0}.sidebar small{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
+article{min-width:0;padding:36px 40px 48px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #20281005}
+.eyebrow{margin:0 0 12px;color:#61743c;font-size:12px;font-weight:750;letter-spacing:.09em}
+h1{margin:0 0 24px;font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.04em}
+h2{margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line);font-size:23px;letter-spacing:-.03em;line-height:1.5}
+h3{margin:24px 0 12px;font-size:18px}p{margin:12px 0}li{margin:7px 0}ul,ol{padding-left:24px}
+code{background:#edf1e4;padding:2px 5px;border-radius:4px;font: .88em/1.7 Consolas,monospace;word-break:break-word}
+pre{background:#1e241a;color:#eff7dc;padding:22px;border-radius:10px;overflow:auto;font:14px/1.8 Consolas,monospace;word-break:normal;overflow-wrap:normal}
+pre code{padding:0;background:none;color:inherit;white-space:pre}
+.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.7}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:92px}th{background:#e8eddf;color:#2b3a20;font-weight:750;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f1f7e7}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid #91b32d;background:#f0f6df;color:#334428}
+blockquote p{margin:0}.task-mark{color:#536d26;font-size:20px;vertical-align:-1px;margin-right:5px}
+.bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;font-size:14px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static}.sidebar a{display:inline-block;margin-right:16px}.sidebar small{margin-top:8px}article{padding:24px}}
+@media(max-width:560px){.shell{padding:0 12px;gap:12px}.topbar{padding:16px;gap:12px}article{padding:22px 18px}h2{font-size:21px}th,td{padding:10px}body{font-size:15px}.bottom{flex-direction:column;gap:6px}}
+@media print{body{background:#fff;font-size:11px}.topbar,.sidebar,.bottom{display:none}.shell{display:block;margin:0;padding:0;max-width:none}article{border:0;padding:0;box-shadow:none}h1{font-size:24px}h2{font-size:18px;break-after:avoid}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:6px}pre{white-space:pre-wrap}a{color:inherit}*{print-color-adjust:exact}}
+</style></head>
+<body id="top">
+<header class="topbar"><a class="brand" href="../../../../GUIDE.html">km»01</a><nav aria-label="가이드 이동"><a href="../../../../docs/index.html">전체 가이드</a><a href="../../../README.html">프로젝트·실행·협업 규칙</a></nav></header>
+<div class="shell"><aside class="sidebar" aria-label="이 문서 목차"><strong>이 문서에서 보기</strong><a href="#section-1">개발 목표와 연결</a><a href="#section-2">화면 명세</a><a href="#section-3">데이터 명세</a><a href="#section-4">동작 명세</a><a href="#section-5">개발 순서</a><a href="#section-6">개발 범위와 우선순위</a><a href="#section-7">예외와 완료 기준</a><small>설치·개발 서버 없이 브라우저에서 읽는 문서입니다.</small></aside>
+<article><p class="eyebrow">KM:01 / DEVELOPMENT GUIDE</p><h1>C02 · 하단 안내 — 개발 가이드</h1>
+<p>담당: <strong>PSY</strong> · 작업 파일: <a href="Footer.jsx">Footer.jsx</a> · <a href="Footer.css">Footer.css</a></p>
+<p><strong>이 문서는 개발 명세입니다. JSX·CSS는 빈 파일이며 기능과 스타일은 아직 구현하지 않았습니다.</strong></p>
+<p>원본: <a href="../../../../docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html#C02">개발가이드</a> · <a href="../../../../docs/reference/02_%ED%95%99%EC%8A%B5%EC%9E%90%EB%A3%8C.html#C02">학습자료</a> · <a href="../../../../docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html">화면 와이어프레임</a> · <a href="../../../../docs/index.html">전체 가이드 목록</a></p>
+<h2 id="section-1">개발 목표와 연결</h2>
+<p>공통 안내와 입문 가이드를 모든 화면 하단에 한 번 표시</p>
+<ul>
+<li>부모에서 받기로 한 이름: <code>가이드열기</code></li>
+<li>연결 영역: <a href="RunGuide.guide.html">C04 입문 가이드</a></li>
+</ul>
+<h2 id="section-2">화면 명세</h2>
+<ul>
+<li>가로 배치: 왼쪽 로고, 가운데 예시 안내, 오른쪽 입문 가이드 링크를 한 줄에 놓는다</li>
+<li>세로 배치: 높이 108px 안에서 세 요소를 세로 중앙에 맞춘다. 본문이 길어지면 아래로 밀리도록 배치</li>
+</ul>
+<p>다음 수치는 원본의 1440px 화면 기준입니다. 도식 좌표와 실제 CSS 치수를 구분하고, 근사값은 실제 시안과 대조합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면 요소</th>
+<th>종류</th>
+<th>너비</th>
+<th>높이</th>
+<th>위치·간격·표현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>로고</td>
+<td>이미지</td>
+<td>140</td>
+<td>비율 유지</td>
+<td>왼쪽 58px. 어두운 배경용 로고 사용 / 홈으로 이동, 어두운 배경</td>
+</tr>
+<tr>
+<td>2</td>
+<td>시안 안내</td>
+<td>설명</td>
+<td>최대 560</td>
+<td>48</td>
+<td>가운데 정렬. 본문 글자 13px / 가격과 후기가 예시임을 표시</td>
+</tr>
+<tr>
+<td>3</td>
+<td>입문 가이드</td>
+<td>선택</td>
+<td>164</td>
+<td>48</td>
+<td>오른쪽 약 40px. 헤더와 같은 가이드 열기 / 헤더와 같은 창 열기</td>
+</tr>
+</tbody>
+</table></div>
+<h3>CSS 작업 범위</h3>
+<ul>
+<li>위 치수와 시작선에 맞춰 담당 CSS에서 배치합니다. 공통 색상·글꼴·버튼은 <a href="../../styles/common.guide.html">공통 디자인 가이드</a>를 사용합니다.</li>
+<li>작은 화면: 안내와 링크 줄바꿈</li>
+<li>고정 높이 때문에 긴 상품명·가격·설명이 잘리지 않는지 확인합니다. 키보드 초점과 선택 상태가 보여야 합니다.</li>
+</ul>
+<h2 id="section-3">데이터 명세</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>필드·props</th>
+<th>형식</th>
+<th>원문 예시</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가이드열기</td>
+<td>function</td>
+<td>가이드열기()</td>
+<td>App에서 전달</td>
+</tr>
+<tr>
+<td>안내문</td>
+<td>string</td>
+<td>상품과 가격은 예시</td>
+<td>고정 문구</td>
+</tr>
+</tbody>
+</table></div>
+<p>공통 필드와 허용값: <a href="../../data/items.guide.html">items.js 데이터 가이드</a>. 원문의 한글 필드와 props 이름을 유지하고, 부모와 자식이 같은 이름을 사용합니다.</p>
+<h2 id="section-4">동작 명세</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 기능</th>
+<th>담당 동작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>footer</td>
+<td>App의 Routes 아래에 한 번 배치</td>
+</tr>
+<tr>
+<td>onClick</td>
+<td>상단과 같은 함수 호출</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-5">개발 순서</h2>
+<ol>
+<li>화면 배치: 어두운 배경에 로고와 예시 안내, 가이드 버튼을 놓아 봐요. 좁은 화면에서는 글과 버튼을 줄바꿈해요.</li>
+<li>데이터·상태 연결: App의 Routes 아래에 Footer를 한 번 넣어요. 헤더와 같은 가이드 열기 함수를 버튼에 연결해 봐요.</li>
+<li>오류 확인: 본문이 짧으면 하단 안내가 위로 올라올 수 있어요. 바깥 세로 배치와 남는 공간을 확인해요.</li>
+</ol>
+<h2 id="section-6">개발 범위와 우선순위</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>우선순위</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1순위 · 과제</td>
+<td>세 화면 공통 하단과 가상 데이터 안내</td>
+</tr>
+<tr>
+<td>2순위 · 팀</td>
+<td>입문 가이드 열기</td>
+</tr>
+<tr>
+<td>3순위 · 선택</td>
+<td>상단 이동</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">예외와 완료 기준</h2>
+<ul>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 페이지마다 Footer가 하나인지 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 내용이 짧아도 본문을 가리지 않게 배치</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> props 이름·형식과 실제 전달값을 부모 파일에서 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 1440px 기준 치수와 작은 화면 배치 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 관련 화면에서 직접 이동·뒤로 가기·키보드 동작 확인</li>
+</ul>
+<p>원본의 코드 예시는 원본 HTML에서 참고합니다. 이 가이드와 빈 개발 파일에는 완성 구현 코드를 추가하지 않았습니다.</p>
+<footer class="bottom"><a href="../../../../docs/index.html">← 전체 가이드 목록</a><a href="#top">맨 위로 ↑</a></footer></article></div>
+</body></html>

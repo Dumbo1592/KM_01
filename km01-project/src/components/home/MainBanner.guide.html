@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H01 · 메인 배너 — 개발 가이드 | KM:01 개발 가이드</title><style>
+:root{color-scheme:light;--ink:#181b15;--muted:#535d4c;--line:#dce1d5;--lime:#c9f03c;--paper:#fff;--canvas:#f4f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#35591f;text-underline-offset:4px}a:hover{color:#172c09}
+a:focus-visible{outline:3px solid #3560b1;outline-offset:4px}
+.topbar{background:#1e241a;color:#fff;padding:15px max(24px,calc((100vw - 1320px)/2));display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.brand{font:bold italic 26px/1.2 Arial,sans-serif;letter-spacing:-1px;color:var(--lime);text-decoration:none;white-space:nowrap}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}.topbar nav a{color:#f0f5e9;font-size:14px;text-decoration:none}
+.shell{max-width:1320px;margin:32px auto 64px;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:24px;padding:20px;background:#e9eddf;border:1px solid var(--line);border-radius:14px}
+.sidebar strong{display:block;font-size:13px;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.sidebar a{display:block;padding:7px 0;font-size:14px;text-decoration:none;border-bottom:1px solid #d9dfcd}
+.sidebar a:last-child{border-bottom:0}.sidebar small{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
+article{min-width:0;padding:36px 40px 48px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #20281005}
+.eyebrow{margin:0 0 12px;color:#61743c;font-size:12px;font-weight:750;letter-spacing:.09em}
+h1{margin:0 0 24px;font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.04em}
+h2{margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line);font-size:23px;letter-spacing:-.03em;line-height:1.5}
+h3{margin:24px 0 12px;font-size:18px}p{margin:12px 0}li{margin:7px 0}ul,ol{padding-left:24px}
+code{background:#edf1e4;padding:2px 5px;border-radius:4px;font: .88em/1.7 Consolas,monospace;word-break:break-word}
+pre{background:#1e241a;color:#eff7dc;padding:22px;border-radius:10px;overflow:auto;font:14px/1.8 Consolas,monospace;word-break:normal;overflow-wrap:normal}
+pre code{padding:0;background:none;color:inherit;white-space:pre}
+.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.7}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:92px}th{background:#e8eddf;color:#2b3a20;font-weight:750;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f1f7e7}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid #91b32d;background:#f0f6df;color:#334428}
+blockquote p{margin:0}.task-mark{color:#536d26;font-size:20px;vertical-align:-1px;margin-right:5px}
+.bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;font-size:14px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static}.sidebar a{display:inline-block;margin-right:16px}.sidebar small{margin-top:8px}article{padding:24px}}
+@media(max-width:560px){.shell{padding:0 12px;gap:12px}.topbar{padding:16px;gap:12px}article{padding:22px 18px}h2{font-size:21px}th,td{padding:10px}body{font-size:15px}.bottom{flex-direction:column;gap:6px}}
+@media print{body{background:#fff;font-size:11px}.topbar,.sidebar,.bottom{display:none}.shell{display:block;margin:0;padding:0;max-width:none}article{border:0;padding:0;box-shadow:none}h1{font-size:24px}h2{font-size:18px;break-after:avoid}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:6px}pre{white-space:pre-wrap}a{color:inherit}*{print-color-adjust:exact}}
+</style></head>
+<body id="top">
+<header class="topbar"><a class="brand" href="../../../../GUIDE.html">km»01</a><nav aria-label="가이드 이동"><a href="../../../../docs/index.html">전체 가이드</a><a href="../../../README.html">프로젝트·실행·협업 규칙</a></nav></header>
+<div class="shell"><aside class="sidebar" aria-label="이 문서 목차"><strong>이 문서에서 보기</strong><a href="#section-1">개발 목표와 연결</a><a href="#section-2">화면 명세</a><a href="#section-3">데이터 명세</a><a href="#section-4">동작 명세</a><a href="#section-5">개발 순서</a><a href="#section-6">개발 범위와 우선순위</a><a href="#section-7">예외와 완료 기준</a><small>설치·개발 서버 없이 브라우저에서 읽는 문서입니다.</small></aside>
+<article><p class="eyebrow">KM:01 / DEVELOPMENT GUIDE</p><h1>H01 · 메인 배너 — 개발 가이드</h1>
+<p>담당: <strong>PSY</strong> · 작업 파일: <a href="MainBanner.jsx">MainBanner.jsx</a> · <a href="MainBanner.css">MainBanner.css</a></p>
+<p><strong>이 문서는 개발 명세입니다. JSX·CSS는 빈 파일이며 기능과 스타일은 아직 구현하지 않았습니다.</strong></p>
+<p>원본: <a href="../../../../docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html#H01">개발가이드</a> · <a href="../../../../docs/reference/02_%ED%95%99%EC%8A%B5%EC%9E%90%EB%A3%8C.html#H01">학습자료</a> · <a href="../../../../docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html">화면 와이어프레임</a> · <a href="../../../../docs/index.html">전체 가이드 목록</a></p>
+<h2 id="section-1">개발 목표와 연결</h2>
+<p>배너에서 시간대를 바꾸면 같은 홈의 추천 두 곳과 목록 링크가 함께 변경</p>
+<ul>
+<li>부모에서 받기로 한 이름: <code>선택시간대, 시간대변경</code></li>
+<li>연결 영역: <a href="DayNightList.guide.html">H02 시간대별 추천</a>, <a href="StarterGear.guide.html">H05 입문 장비 슬라이드</a>, <a href="../list/ItemFilter.guide.html">L01 상품 필터</a></li>
+</ul>
+<h2 id="section-2">화면 명세</h2>
+<ul>
+<li>가로 배치: 사진이 화면 양 끝까지 이어지고 왼쪽에는 문구와 이동 버튼, 오른쪽 아래에는 시간대 선택 버튼이 놓인다. 사진을 두 칸으로 자르지 말고 한 장 위에 두 묶음을 올린다</li>
+<li>세로 배치: 헤더가 끝나는 선부터 배너가 시작된다. 사진 위쪽 276px은 비우고 제목 → 소개 → 이동 버튼 순서로 쌓는다. 시간대 버튼은 이 세 줄과 분리해 오른쪽 아래에 둔다</li>
+</ul>
+<p>다음 수치는 원본의 1440px 화면 기준입니다. 도식 좌표와 실제 CSS 치수를 구분하고, 근사값은 실제 시안과 대조합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>화면 요소</th>
+<th>종류</th>
+<th>너비</th>
+<th>높이</th>
+<th>위치·간격·표현</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>배경 사진</td>
+<td>이미지</td>
+<td>화면 전체 1440</td>
+<td>592</td>
+<td>사진 비율을 유지하며 빈틈 없이 채우고 인물 얼굴은 오른쪽에 남긴다 / 1440×592 기준 · 인물은 오른쪽, cover</td>
+</tr>
+<tr>
+<td>2</td>
+<td>모드 제목</td>
+<td>제목</td>
+<td>내용에 맞춤</td>
+<td>한 줄 140</td>
+<td>위 276px부터 시작. 글자 크기 148px, 왼쪽 약 44px / 글자 크기 148px, 줄 높이 140px</td>
+</tr>
+<tr>
+<td>3</td>
+<td>한 줄 소개</td>
+<td>설명</td>
+<td>내용에 맞춤</td>
+<td>32</td>
+<td>제목 아래 16px, 글자 크기 20px. 왼쪽은 화면의 4% / 모드마다 문구 교체, 흰색</td>
+</tr>
+<tr>
+<td>4</td>
+<td>내 러닝화 찾기</td>
+<td>이동</td>
+<td>184</td>
+<td>48</td>
+<td>소개 아래 24px, 배너 아래쪽 여백 56px / 홈 안의 #studio로 이동</td>
+</tr>
+<tr>
+<td>5</td>
+<td>용품 보기</td>
+<td>이동</td>
+<td>200</td>
+<td>48</td>
+<td>앞 버튼과 16px 간격으로 같은 높이에 배치 / 선택 시간대의 목록으로 이동</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Day 및 Night</td>
+<td>선택</td>
+<td>두 버튼 합계 224</td>
+<td>40</td>
+<td>오른쪽 64px, 아래 56px. 각 버튼 너비 112px / Day와 Night 각각 높이 40px. 선택한 시간대만 강조</td>
+</tr>
+</tbody>
+</table></div>
+<h3>CSS 작업 범위</h3>
+<ul>
+<li>위 치수와 시작선에 맞춰 담당 CSS에서 배치합니다. 공통 색상·글꼴·버튼은 <a href="../../styles/common.guide.html">공통 디자인 가이드</a>를 사용합니다.</li>
+<li>작은 화면: 인물과 제목이 겹치지 않도록 배경 위치 조정</li>
+<li>고정 높이 때문에 긴 상품명·가격·설명이 잘리지 않는지 확인합니다. 키보드 초점과 선택 상태가 보여야 합니다.</li>
+</ul>
+<h2 id="section-3">데이터 명세</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>필드·props</th>
+<th>형식</th>
+<th>원문 예시</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>선택시간대</td>
+<td>string</td>
+<td>주간</td>
+<td>홈에서 받은 현재 모드</td>
+</tr>
+<tr>
+<td>시간대변경</td>
+<td>function</td>
+<td>시간대변경('야간')</td>
+<td>HomePage 상태 변경</td>
+</tr>
+<tr>
+<td>배너경로</td>
+<td>string</td>
+<td>banner/day.webp</td>
+<td>주간과 야간 이미지 2장</td>
+</tr>
+</tbody>
+</table></div>
+<p>공통 필드와 허용값: <a href="../../data/items.guide.html">items.js 데이터 가이드</a>. 원문의 한글 필드와 props 이름을 유지하고, 부모와 자식이 같은 이름을 사용합니다.</p>
+<h2 id="section-4">동작 명세</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 기능</th>
+<th>담당 동작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>onClick</td>
+<td>선택한 시간대만 부모로 전달</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>목록 time 값은 day 또는 night</td>
+</tr>
+<tr>
+<td>aria-pressed</td>
+<td>활성 버튼을 읽을 수 있게 표시</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-5">개발 순서</h2>
+<ol>
+<li>화면 배치: 배경 사진 위에 제목과 소개, 이동 버튼을 놓아 봐요. 인물과 제목이 겹치면 사진 위치를 조정해요.</li>
+<li>데이터·상태 연결: HomePage에서 받은 시간대로 배경과 문구를 골라요. Day와 Night 버튼은 변경 요청을 부모로 보내요.</li>
+<li>오류 확인: 배너 안에 시간대를 따로 저장하면 추천이 어긋날 수 있어요. 전환 뒤 목록 주소도 함께 확인해요.</li>
+</ol>
+<h2 id="section-6">개발 범위와 우선순위</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>우선순위</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1순위 · 과제</td>
+<td>배너와 추천 영역 이동 버튼</td>
+</tr>
+<tr>
+<td>2순위 · 팀</td>
+<td>수동 전환 시 배경·문구·추천·입문 장비·목록 주소 동시 변경. 전체 테마 유지</td>
+</tr>
+<tr>
+<td>3순위 · 선택</td>
+<td>자동 전환과 정지는 팀 협의</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">예외와 완료 기준</h2>
+<ul>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> Night에서 /items?time=night 확인. 신발 선택 유지</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 선택시간대가 바뀌어도 H03 조건과 전체 테마는 유지. 자동 반복은 기본 제외</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> props 이름·형식과 실제 전달값을 부모 파일에서 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 1440px 기준 치수와 작은 화면 배치 확인</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 관련 화면에서 직접 이동·뒤로 가기·키보드 동작 확인</li>
+</ul>
+<p>원본의 코드 예시는 원본 HTML에서 참고합니다. 이 가이드와 빈 개발 파일에는 완성 구현 코드를 추가하지 않았습니다.</p>
+<footer class="bottom"><a href="../../../../docs/index.html">← 전체 가이드 목록</a><a href="#top">맨 위로 ↑</a></footer></article></div>
+</body></html>
