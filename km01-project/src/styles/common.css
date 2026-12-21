@@ -121,3 +121,18 @@ img { display: block; max-width: 100%; height: auto }
   border-color: var(--구분선);
   cursor: not-allowed;
 }
+
+
+/* 개발용 표시 · 작업칸과 이동 메뉴용 · 최종 제출 전 이 아래 삭제 */
+body { background:#f5f6f2 }
+.뼈대 { width:min(92%,1160px); margin:24px auto }
+.이동 { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-bottom:20px; padding:12px 16px; background:#18201b; color:white; border-radius:8px }
+.이동 strong { color:var(--강조); margin-right:auto }
+.이동 a { color:inherit; text-underline-offset:4px }
+.작업칸 { border:1px dashed #98a39a; background:white; padding:16px 24px; margin:12px 0; border-radius:8px }
+.작업칸 > div { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
+.작업칸 b { font:700 13px/24px monospace; padding:0 8px; background:#e7f6c7; border-radius:4px }
+.작업칸 strong { font-size:18px }
+.작업칸 code { margin-left:auto; color:#566159; font-size:13px }
+.작업칸 p { margin-top:4px; color:#525c54 }
+.작업칸 .작업칸 { background:var(--바탕); margin-bottom:0 }
