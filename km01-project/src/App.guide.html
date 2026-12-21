@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App.jsx · 라우팅·공통 레이아웃 · WJ | KM:01 개발 가이드</title><style>
+:root{color-scheme:light;--ink:#181b15;--muted:#535d4c;--line:#dce1d5;--lime:#c9f03c;--paper:#fff;--canvas:#f4f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#35591f;text-underline-offset:4px}a:hover{color:#172c09}
+a:focus-visible{outline:3px solid #3560b1;outline-offset:4px}
+.topbar{background:#1e241a;color:#fff;padding:15px max(24px,calc((100vw - 1320px)/2));display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.brand{font:bold italic 26px/1.2 Arial,sans-serif;letter-spacing:-1px;color:var(--lime);text-decoration:none;white-space:nowrap}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}.topbar nav a{color:#f0f5e9;font-size:14px;text-decoration:none}
+.shell{max-width:1320px;margin:32px auto 64px;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:24px;padding:20px;background:#e9eddf;border:1px solid var(--line);border-radius:14px}
+.sidebar strong{display:block;font-size:13px;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.sidebar a{display:block;padding:7px 0;font-size:14px;text-decoration:none;border-bottom:1px solid #d9dfcd}
+.sidebar a:last-child{border-bottom:0}.sidebar small{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
+article{min-width:0;padding:36px 40px 48px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #20281005}
+.eyebrow{margin:0 0 12px;color:#61743c;font-size:12px;font-weight:750;letter-spacing:.09em}
+h1{margin:0 0 24px;font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.04em}
+h2{margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line);font-size:23px;letter-spacing:-.03em;line-height:1.5}
+h3{margin:24px 0 12px;font-size:18px}p{margin:12px 0}li{margin:7px 0}ul,ol{padding-left:24px}
+code{background:#edf1e4;padding:2px 5px;border-radius:4px;font: .88em/1.7 Consolas,monospace;word-break:break-word}
+pre{background:#1e241a;color:#eff7dc;padding:22px;border-radius:10px;overflow:auto;font:14px/1.8 Consolas,monospace;word-break:normal;overflow-wrap:normal}
+pre code{padding:0;background:none;color:inherit;white-space:pre}
+.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.7}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:92px}th{background:#e8eddf;color:#2b3a20;font-weight:750;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f1f7e7}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid #91b32d;background:#f0f6df;color:#334428}
+blockquote p{margin:0}.task-mark{color:#536d26;font-size:20px;vertical-align:-1px;margin-right:5px}
+.bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;font-size:14px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static}.sidebar a{display:inline-block;margin-right:16px}.sidebar small{margin-top:8px}article{padding:24px}}
+@media(max-width:560px){.shell{padding:0 12px;gap:12px}.topbar{padding:16px;gap:12px}article{padding:22px 18px}h2{font-size:21px}th,td{padding:10px}body{font-size:15px}.bottom{flex-direction:column;gap:6px}}
+@media print{body{background:#fff;font-size:11px}.topbar,.sidebar,.bottom{display:none}.shell{display:block;margin:0;padding:0;max-width:none}article{border:0;padding:0;box-shadow:none}h1{font-size:24px}h2{font-size:18px;break-after:avoid}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:6px}pre{white-space:pre-wrap}a{color:inherit}*{print-color-adjust:exact}}
+</style></head>
+<body id="top">
+<header class="topbar"><a class="brand" href="../../GUIDE.html">km»01</a><nav aria-label="가이드 이동"><a href="../../docs/index.html">전체 가이드</a><a href="../README.html">프로젝트·실행·협업 규칙</a></nav></header>
+<div class="shell"><aside class="sidebar" aria-label="이 문서 목차"><strong>이 문서에서 보기</strong><a href="#section-1">개발할 부분</a><a href="#section-2">가이드 창 계약</a><a href="#section-3">완료 기준</a><small>설치·개발 서버 없이 브라우저에서 읽는 문서입니다.</small></aside>
+<article><p class="eyebrow">KM:01 / DEVELOPMENT GUIDE</p><h1>App.jsx · 라우팅·공통 레이아웃 · WJ</h1>
+<p><strong>기능 구현 전 개발 가이드입니다.</strong></p>
+<p>원본: <a href="../../docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html">개발가이드</a> · <a href="../../docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html">와이어프레임</a> · <a href="../../docs/index.html">전체 가이드 목록</a></p>
+<p>작업 파일: <a href="App.jsx">App.jsx</a></p>
+<h2 id="section-1">개발할 부분</h2>
+<p>현재 App은 null을 반환합니다. 헤더·푸터·Routes와 공통 RunGuide를 연결할 자리입니다. 기능 구현은 아직 하지 않았습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>경로</th>
+<th>페이지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/</td>
+<td>HomePage</td>
+</tr>
+<tr>
+<td>/items</td>
+<td>ListPage</td>
+</tr>
+<tr>
+<td>/items/:id</td>
+<td>DetailPage</td>
+</tr>
+<tr>
+<td>*</td>
+<td>없는 페이지 안내와 홈 이동</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">가이드 창 계약</h2>
+<p>가이드열기·가이드닫기와 열림 상태는 App에서 관리합니다. Header와 Footer가 같은 열기 함수를 받고 RunGuide에는 닫기 함수와 상품목록을 전달합니다. 닫을 때 열었던 버튼으로 초점을 돌려줍니다.</p>
+<h2 id="section-3">완료 기준</h2>
+<ul>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 각 페이지에 헤더·푸터가 한 번씩 표시</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 헤더·푸터에서 같은 가이드 창 열림</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> Esc·닫기 버튼·화면 이동 시 닫힘과 초점 복귀</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 공통 props에 미정의 값을 전달한 채 읽거나 호출하지 않음</li>
+<li><span class="task-mark" aria-label="확인할 항목">☐</span> 임시 /guide 경로·작업칸·이동 메뉴는 최종 제출 전 제거</li>
+</ul>
+<footer class="bottom"><a href="../../docs/index.html">← 전체 가이드 목록</a><a href="#top">맨 위로 ↑</a></footer></article></div>
+</body></html>
