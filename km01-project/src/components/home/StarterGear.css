@@ -1,0 +1,47 @@
+/* H05 입문 장비 · 담당 WJ · 공통 값은 src/styles/common.css 참고
+   1440px 기준 · 제목(왼쪽)과 조작 버튼(오른쪽) 한 줄 · 아래 카드 4개, 간격 16px
+   카드 사진은 정사각형, 사진 아래 12px부터 이름과 가격 */
+.입문장비 {
+  padding-block: var(--간격3);
+}
+.입문장비-머리 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--간격2);
+  margin-bottom: var(--간격3);
+}
+.입문장비-머리 h2 {
+  font: italic 800 48px/48px var(--제목글꼴);
+}
+.입문장비-조작 {
+  display: flex;
+  align-items: center;
+  gap: var(--간격2);
+}
+.입문장비-조작 .버튼 {
+  min-height: var(--강조높이);
+}
+.입문장비-화살표 {
+  width: 48px;
+  padding: 0;
+}
+.입문장비-레일 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--간격2);
+}
+.입문장비 .상품카드 {
+  gap: 12px;
+}
+.입문장비 .상품카드 img {
+  aspect-ratio: 1 / 1;
+}
+
+/* 작은 화면 · 2개 노출 */
+@media (max-width: 767px) {
+  .입문장비-레일 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
