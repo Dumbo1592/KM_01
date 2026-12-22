@@ -49,7 +49,7 @@ export default function StarterGear({ 선택시간대, 상품목록 }) {
       {/* 카드모음 : 입문 상품 카드 4개 */}
       <div className="입문장비__카드모음 화면폭">
         {보이는상품.map((상품) => (
-          <ItemCard key={상품.id} 상품정보={상품} 표시형태="입문" />
+          <ItemCard key={상품.id} 상품정보={상품} 설명 />
         ))}
       </div>
     </section>

@@ -1,4 +1,4 @@
-// 목록 페이지 · 담당 MJ (L01 · L02)
+// 목록 페이지 · 담당 WJ (L01 · L02)
 import { items } from '../data/items.js'
 import ItemFilter from '../components/list/ItemFilter.jsx'
 import ItemList from '../components/list/ItemList.jsx'
@@ -15,7 +15,7 @@ export default function ListPage() {
       <ItemFilter 선택분류={선택분류} 선택시간대={선택시간대} 필터변경={필터변경} 전체수={items.length} />
       <ItemList>
         {/* 작업 위치 확인용 카드 한 칸 · 이후 표시상품을 map으로 연결 */}
-        <ItemCard 상품정보={items[0]} 표시형태="목록" />
+        <ItemCard 상품정보={items[2]} 배지 특징 평점 />
       </ItemList>
     </>
   )
