@@ -1,18 +1,61 @@
-// C03 상품 카드 · 담당 WJ
-// 부모가 넘기는 이름: 상품정보(상품 한 개), 표시형태(목록 · 시간대 · 입문)
-// 카드 전체가 상세 링크 한 개
+// C03 상품 카드 (세로) · 담당 WJ
+// 쓰는 곳 : 상품 목록(L02), 함께 쓰기(D03), 기어 레일(H05)
+//
+// 구조
+// 상품카드 (링크, 누르면 상세로)
+// ├ 사진칸 : 사진 + 배지
+// ├ 제목줄 : 이름 · 가격
+// ├ 특징
+// ├ 평점
+// └ 설명
+//
+// 쓰는 법
+// 사진 · 이름 · 가격은 항상 나옴. 나머지는 보여줄 것 이름만 적기 (안 적으면 안 나옴)
+//   <ItemCard 상품정보={상품} 배지 특징 평점 />   → 상품 목록, 함께 쓰기
+//   <ItemCard 상품정보={상품} 설명 />             → 기어 레일
+// 글자 크기, 간격은 여기서 정함. 사진칸 크기나 다른 모양은 부르는 쪽 css에서
 import { Link } from "react-router-dom";
 import "./ItemCard.css";
 
-export default function ItemCard({ 상품정보, 표시형태 }) {
+// 러닝화 값 → 화면 글자 (items.js 값은 그대로 두고 보여줄 때만 바꿈)
+const 쿠션글자 = { 적당히: "적당한 쿠션", 푹신하게: "푹신한 쿠션" };
+const 뒤꿈치글자 = { 자유롭게: "자유로운 착용감", 든든하게: "든든한 지지" };
+
+export default function ItemCard({ 상품정보, 배지, 특징, 평점, 설명 }) {
+  // 상품정보에서 항상 쓰는 것만 꺼내기 (구조분해)
+  const { id, name, category, imageUrl, description, price } = 상품정보;
+  // 러닝화는 이름이 영문이라 영문 제목 글꼴
+  const 러닝화 = category === "러닝화";
+
+  // 특징 줄
+  // 1. 누구를? 상품 하나
+  // 2. 무엇을? 러닝화는 노면 · 쿠션 · 뒤꿈치, 의류 · 액세서리는 특징 배열
+  // 3. 어떻게? 사이에 " · " 넣어서 한 줄로
+  // [수업 이상] join = 배열을 사이에 글자 넣어서 한 줄로 이어 붙임
+  const 특징줄 = 러닝화
+    ? [상품정보.노면, 쿠션글자[상품정보.쿠션], 뒤꿈치글자[상품정보.뒤꿈치]].join(" · ")
+    : 상품정보.특징?.join(" · ");
+
   return (
-    <Link to={`/items/${상품정보.id}`} className={`상품카드 ${표시형태}`}>
-      <img src={상품정보.imageUrl} alt={상품정보.name} />
-      <div className="상품카드-제목줄">
-        <strong>{상품정보.name}</strong>
-        <span>₩{상품정보.price.toLocaleString()}</span>
+    <Link to={`/items/${id}`} className="상품카드">
+      <div className="상품카드__사진칸">
+        <img src={imageUrl} alt={name} />
+        {배지 && 상품정보.배지 && <span className="상품카드__배지">{상품정보.배지}</span>}
       </div>
-      <p>{상품정보.description}</p>
+
+      <div className="상품카드__제목줄">
+        <strong className={러닝화 ? "상품카드__이름 상품카드__이름--영문" : "상품카드__이름"}>{name}</strong>
+        <span className="상품카드__가격">{price.toLocaleString()}원</span>
+      </div>
+
+      {특징 && 특징줄 && <p className="상품카드__특징">{특징줄}</p>}
+      {평점 && 상품정보.평점 && (
+        <p className="상품카드__평점">★ {상품정보.평점} 리뷰 {상품정보.리뷰수}개</p>
+      )}
+      {설명 && <p className="상품카드__설명">{description}</p>}
     </Link>
   );
 }
+// 배지 적었는데 배지 없는 상품은? → 상품정보.배지가 빈 값이라 && 에서 멈춰서 안 나옴 (AI 사용)
+// 평점 적었는데 의류면? → 의류는 평점이 없어서 안 나옴. 러닝화만 나옴 (AI 사용)
+// [수업 이상] ?. = 특징 배열이 없으면 오류 대신 빈 값 줌 (AI 사용)
