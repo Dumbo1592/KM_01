@@ -14,7 +14,7 @@
 // 추천순서    홈 시간대별 추천(H02) 순번 · 미노출은 빈 객체
 // 입문순서    홈 입문 장비(H05) 순번 · 미노출은 빈 객체
 // 함께쓰기    상세 하단 '함께 쓰기 좋은 용품' 상품 번호 배열 (D03)
-// 브랜드      BROOKS 또는 KM:01 · 상세 상품 정보 표에는 Brooks처럼 표시
+// 브랜드      KM:01
 // 배송안내    상세 배송 및 반품 문구 (D05)
 // 배지        선택 · "BEST"처럼 사진 위에 붙는 표시
 //
@@ -34,12 +34,12 @@
 // 확인 필요 · 피그마에 상품별 표시가 없어 임시로 둔 값
 // - 17~22번 시간대는 주간·야간 둘 다, 추천순서·입문순서는 비어 있음
 // - 하위분류는 상품 성격으로 나눔
-// - 14~22번 사진은 '이미지 준비 중' 임시 파일 (같은 파일명으로 교체)
+// - 상품 사진 23종은 id와 같은 번호의 투명 WebP 파일 사용
 
 export const items = [
   {
     id: 0,
-    name: "Ghost 17",
+    name: "Glide 01",
     category: "러닝화",
     imageUrl: "/images/item/0.webp",
     description: "포장도로에서 시작하는 일상 러닝",
@@ -49,7 +49,7 @@ export const items = [
     추천순서: {},
     입문순서: {},
     함께쓰기: [6, 7, 8],
-    브랜드: "BROOKS",
+    브랜드: "KM:01",
     노면: "포장도로",
     쿠션: "적당히",
     뒤꿈치: "자유롭게",
@@ -63,7 +63,7 @@ export const items = [
   },
   {
     id: 1,
-    name: "Ghost Max 3",
+    name: "Surge 01",
     category: "러닝화",
     imageUrl: "/images/item/1.webp",
     description: "첫 러닝을 위한 데일리 슈즈",
@@ -73,7 +73,7 @@ export const items = [
     추천순서: {},
     입문순서: {"주간": 1, "야간": 1},
     함께쓰기: [6, 7, 8],
-    브랜드: "BROOKS",
+    브랜드: "KM:01",
     노면: "포장도로",
     쿠션: "푹신하게",
     뒤꿈치: "자유롭게",
@@ -87,7 +87,7 @@ export const items = [
   },
   {
     id: 2,
-    name: "Glycerin 22",
+    name: "Drift 01",
     category: "러닝화",
     imageUrl: "/images/item/2.webp",
     description: "푹신한 발밑을 선호하는 러너용",
@@ -97,7 +97,7 @@ export const items = [
     추천순서: {},
     입문순서: {},
     함께쓰기: [6, 7, 8],
-    브랜드: "BROOKS",
+    브랜드: "KM:01",
     노면: "포장도로",
     쿠션: "푹신하게",
     뒤꿈치: "자유롭게",
@@ -112,7 +112,7 @@ export const items = [
   },
   {
     id: 3,
-    name: "Adrenaline GTS 25",
+    name: "Anchor 01",
     category: "러닝화",
     imageUrl: "/images/item/3.webp",
     description: "뒤꿈치를 감싸는 도로용 신발",
@@ -122,7 +122,7 @@ export const items = [
     추천순서: {},
     입문순서: {},
     함께쓰기: [6, 7, 8],
-    브랜드: "BROOKS",
+    브랜드: "KM:01",
     노면: "포장도로",
     쿠션: "적당히",
     뒤꿈치: "든든하게",
@@ -136,7 +136,7 @@ export const items = [
   },
   {
     id: 4,
-    name: "Cascadia 19",
+    name: "Cairn 01",
     category: "러닝화",
     imageUrl: "/images/item/4.webp",
     description: "흙길과 자갈길을 위한 러닝화",
@@ -146,7 +146,7 @@ export const items = [
     추천순서: {},
     입문순서: {},
     함께쓰기: [6, 7, 8],
-    브랜드: "BROOKS",
+    브랜드: "KM:01",
     노면: "흙길·자갈길",
     쿠션: "적당히",
     뒤꿈치: "자유롭게",
@@ -160,7 +160,7 @@ export const items = [
   },
   {
     id: 5,
-    name: "Caldera 8",
+    name: "Summit 01",
     category: "러닝화",
     imageUrl: "/images/item/5.webp",
     description: "긴 흙길을 위한 두꺼운 쿠션",
@@ -170,7 +170,7 @@ export const items = [
     추천순서: {},
     입문순서: {},
     함께쓰기: [6, 7, 8],
-    브랜드: "BROOKS",
+    브랜드: "KM:01",
     노면: "흙길·자갈길",
     쿠션: "푹신하게",
     뒤꿈치: "자유롭게",
