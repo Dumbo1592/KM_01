@@ -1,52 +1,78 @@
 /* H05 입문 장비 · 담당 WJ · 공통 값은 src/styles/common.css 참고
    피그마 홈 · Day > Starter gear 값 그대로 (1440 기준)
-   배경 Canvas + 위 선 1px · 위아래 56 · 제목줄과 카드 사이 24 · 카드 4개 사이 16 */
+
+   입문장비 (섹션)
+   ├ 설명칸
+   │ ├ 제목칸 : 섹션명 · 제목 · 소개
+   │ └ 전체보기버튼
+   └ 카드모음 : 상품카드 4개
+
+   설명칸, 카드모음에 .화면폭 → 내용은 1440 안, 섹션 배경은 화면 끝까지 */
+
+
+/* ───────── 섹션 ───────── */
+/* 배경 Canvas, 위 선 1px, 위아래 56, 설명칸이랑 카드모음 사이 24 */
 .입문장비 {
-  background: var(--바탕);
-  border-top: 1px solid var(--구분선);
-}
-.입문장비-안 {
   display: flex;
   flex-direction: column;
   gap: 24px;
+
   padding-block: 56px;
+
+  background: var(--바탕);
+  border-top: 1px solid var(--구분선);
 }
 
-/* 제목줄 : 왼쪽 제목 묶음, 오른쪽 전체 보기 버튼 */
-.입문장비-머리 {
+
+/* ───────── 설명칸 ───────── */
+/* 왼쪽 제목칸, 오른쪽 전체보기버튼 */
+.입문장비__설명칸 {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.입문장비-제목 {
+
+/* 제목칸 : 섹션명, 제목, 소개 위아래로 8씩 */
+.입문장비__제목칸 {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-.입문장비-제목 span {
+
+/* 섹션명 : 04 / THE GEAR RAIL */
+.입문장비__섹션명 {
   color: var(--보조글);
   font: 500 12px/17px var(--숫자글꼴);
   letter-spacing: 1.4px;
 }
-.입문장비-제목 h2 {
+
+/* 제목 : 달리는데 필요한 것만. */
+.입문장비__제목 {
   font: italic 800 52px/63px var(--제목글꼴);
   letter-spacing: -0.8px;
 }
-.입문장비-제목 p {
+
+/* 소개 : 첫 러닝에 필요한 ~ */
+.입문장비__소개 {
   color: var(--보조글);
 }
 
-/* 러닝 용품 전체 보기 : 검정 버튼 158 x 42 (안쪽 10 / 16 + 선 1) */
-.입문장비-전체 {
+/* 전체보기버튼 : 검정 버튼 158 x 42 (안쪽 10 / 16 + 선 1) */
+.입문장비__전체보기버튼 {
   padding: 10px 16px;
+
   color: var(--흰색);
   background: var(--글자);
   border-color: var(--글자);
+
   font: var(--글자배지);
 }
 
-/* 카드 4개 : 1312 = 316 x 4 + 16 x 3 */
-.입문장비-레일 {
+
+/* ───────── 카드모음 ───────── */
+/* 카드 4개, 사이 16 (1312 = 316 x 4 + 16 x 3) */
+/* 카드 안쪽 모양은 ItemCard.css (상품카드 입문) */
+.입문장비__카드모음 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
