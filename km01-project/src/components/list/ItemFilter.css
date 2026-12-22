@@ -1,1 +1,76 @@
-/* L01 상품 필터 · 담당 MJ · 공통 값은 src/styles/common.css 참고 */
+/* L01 상품 필터 · 담당 WJ · 공통 값은 src/styles/common.css 참고 */
+/* 피그마 러닝 용품 목록 > 카테고리와 필터 (헤더 포함 1440 x 383, 헤더 76 빼고 307) */
+
+.상품필터 {
+    padding-top: 34px;      /* 헤더 아래 → 라벨 (피그마 110 - 76) */
+    padding-bottom: 25px;   /* 시간대줄 아래 → 상품 목록 (383 - 358) */
+}
+
+/* ───────── 제목줄 ───────── */
+.상품필터__제목줄 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    padding-bottom: 16px;   /* 제목 아래 → 구분선 */
+    border-bottom: 1px solid var(--글자);   /* 구분선 1312 x 1, #181B15 */
+}
+
+.상품필터__라벨 {
+    margin-bottom: 6px;     /* 라벨 아래 → 제목 (137 - 131) */
+    font: var(--글자라벨);  /* Roboto Mono 500 14/21 */
+}
+
+.상품필터__제목묶음 {
+    display: flex;
+    align-items: flex-end;
+    gap: 36px;
+}
+
+.상품필터__제목 {
+    font: italic 800 78px/88px var(--제목글꼴);
+}
+
+.상품필터__개수 {
+    margin-bottom: 9px;     /* 제목 묶음 88 안에서 위 47 + 높이 32 → 아래 9 */
+    font: 700 21px/32px var(--글꼴);
+}
+
+/* 내 러닝화 찾기 : 216 x 52, 제목 묶음 아래에서 18 위 */
+.상품필터__찾기버튼 {
+    width: 216px;
+    min-height: 52px;
+    margin-bottom: 18px;
+    font: var(--글자버튼);  /* 700 15/23 */
+}
+
+/* ───────── 분류줄 · 아래줄 ───────── */
+/* 버튼 모양은 common.css .버튼 (57 x 40, 고르면 흰 바탕 + 연두 밑줄) */
+.상품필터__분류줄,
+.상품필터__시간대 {
+    display: flex;
+    gap: var(--간격1);   /* 버튼 사이 8 */
+}
+
+.상품필터__분류줄 {
+    margin-top: 20px;   /* 구분선 → 분류줄 (262 - 242) */
+}
+
+/* 왼쪽 시간대, 오른쪽 끝 정렬 */
+.상품필터__아래줄 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;   /* 분류줄 → 아래줄 (318 - 302) */
+}
+
+.상품필터__정렬 {
+    display: flex;
+    gap: 2px;   /* 정렬 버튼 사이 (1148 - 1034 - 112) */
+}
+
+/* 정렬 버튼 : 112 x 39 */
+.상품필터__정렬버튼 {
+    width: 112px;
+    min-height: 39px;
+}
