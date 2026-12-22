@@ -1,177 +1,632 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개발 가이드 목록 | KM:01 개발 가이드</title><style>
-:root{color-scheme:light;--ink:#181b15;--muted:#535d4c;--line:#dce1d5;--lime:#c9f03c;--paper:#fff;--canvas:#f4f5ef}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-a{color:#35591f;text-underline-offset:4px}a:hover{color:#172c09}
-a:focus-visible{outline:3px solid #3560b1;outline-offset:4px}
-.topbar{background:#1e241a;color:#fff;padding:15px max(24px,calc((100vw - 1320px)/2));display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-.brand{font:bold italic 26px/1.2 Arial,sans-serif;letter-spacing:-1px;color:var(--lime);text-decoration:none;white-space:nowrap}
-.topbar nav{display:flex;gap:20px;flex-wrap:wrap}.topbar nav a{color:#f0f5e9;font-size:14px;text-decoration:none}
-.shell{max-width:1320px;margin:32px auto 64px;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
-.sidebar{position:sticky;top:24px;padding:20px;background:#e9eddf;border:1px solid var(--line);border-radius:14px}
-.sidebar strong{display:block;font-size:13px;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
-.sidebar a{display:block;padding:7px 0;font-size:14px;text-decoration:none;border-bottom:1px solid #d9dfcd}
-.sidebar a:last-child{border-bottom:0}.sidebar small{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
-article{min-width:0;padding:36px 40px 48px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #20281005}
-.eyebrow{margin:0 0 12px;color:#61743c;font-size:12px;font-weight:750;letter-spacing:.09em}
-h1{margin:0 0 24px;font-size:clamp(25px,3vw,36px);line-height:1.4;letter-spacing:-.04em}
-h2{margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line);font-size:23px;letter-spacing:-.03em;line-height:1.5}
-h3{margin:24px 0 12px;font-size:18px}p{margin:12px 0}li{margin:7px 0}ul,ol{padding-left:24px}
-code{background:#edf1e4;padding:2px 5px;border-radius:4px;font: .88em/1.7 Consolas,monospace;word-break:break-word}
-pre{background:#1e241a;color:#eff7dc;padding:22px;border-radius:10px;overflow:auto;font:14px/1.8 Consolas,monospace;word-break:normal;overflow-wrap:normal}
-pre code{padding:0;background:none;color:inherit;white-space:pre}
-.table-wrap{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.7}
-th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:92px}th{background:#e8eddf;color:#2b3a20;font-weight:750;white-space:nowrap}
-tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f1f7e7}
-blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid #91b32d;background:#f0f6df;color:#334428}
-blockquote p{margin:0}.task-mark{color:#536d26;font-size:20px;vertical-align:-1px;margin-right:5px}
-.bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;font-size:14px}
-@media(max-width:900px){.shell{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static}.sidebar a{display:inline-block;margin-right:16px}.sidebar small{margin-top:8px}article{padding:24px}}
-@media(max-width:560px){.shell{padding:0 12px;gap:12px}.topbar{padding:16px;gap:12px}article{padding:22px 18px}h2{font-size:21px}th,td{padding:10px}body{font-size:15px}.bottom{flex-direction:column;gap:6px}}
-@media print{body{background:#fff;font-size:11px}.topbar,.sidebar,.bottom{display:none}.shell{display:block;margin:0;padding:0;max-width:none}article{border:0;padding:0;box-shadow:none}h1{font-size:24px}h2{font-size:18px;break-after:avoid}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:6px}pre{white-space:pre-wrap}a{color:inherit}*{print-color-adjust:exact}}
-</style></head>
-<body id="top">
-<header class="topbar"><a class="brand" href="GUIDE.html">km»01</a><nav aria-label="가이드 이동"><a href="docs/index.html">전체 가이드</a><a href="km01-project/README.html">프로젝트·실행·협업 규칙</a></nav></header>
-<div class="shell"><aside class="sidebar" aria-label="이 문서 목차"><strong>이 문서에서 보기</strong><a href="#section-1">영역별 명세</a><a href="#section-2">페이지·공통 연결</a><a href="#section-3">원본 HTML</a><a href="#section-4">원본 자료 차이</a><small>설치·개발 서버 없이 브라우저에서 읽는 문서입니다.</small></aside>
-<article><p class="eyebrow">KM:01 / DEVELOPMENT GUIDE</p><h1>개발 가이드 목록</h1>
-<p>JSX·CSS 옆의 <code>파일명.guide.html</code>를 열면 해당 파일의 화면·치수·데이터·동작·예외·완료 기준을 함께 볼 수 있습니다. 개발 소스는 틀만 준비한 상태이며 가이드의 요구사항을 구현한 상태가 아닙니다.</p>
-<h2 id="section-1">영역별 명세</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>번호</th>
-<th>담당</th>
-<th>작업 파일</th>
-<th>가이드</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>C01</td>
-<td>PSY</td>
-<td>Header.jsx + .css</td>
-<td><a href="km01-project/src/components/common/Header.guide.html">상단 메뉴</a></td>
-</tr>
-<tr>
-<td>C02</td>
-<td>PSY</td>
-<td>Footer.jsx + .css</td>
-<td><a href="km01-project/src/components/common/Footer.guide.html">하단 안내</a></td>
-</tr>
-<tr>
-<td>C03</td>
-<td>WJ</td>
-<td>ItemCard.jsx + .css</td>
-<td><a href="km01-project/src/components/common/ItemCard.guide.html">상품 카드</a></td>
-</tr>
-<tr>
-<td>C04</td>
-<td>PSY</td>
-<td>RunGuide.jsx + .css</td>
-<td><a href="km01-project/src/components/common/RunGuide.guide.html">입문 가이드</a></td>
-</tr>
-<tr>
-<td>H01</td>
-<td>PSY</td>
-<td>MainBanner.jsx + .css</td>
-<td><a href="km01-project/src/components/home/MainBanner.guide.html">메인 배너</a></td>
-</tr>
-<tr>
-<td>H02</td>
-<td>MJ</td>
-<td>DayNightList.jsx + .css</td>
-<td><a href="km01-project/src/components/home/DayNightList.guide.html">시간대별 추천</a></td>
-</tr>
-<tr>
-<td>H03</td>
-<td>SH</td>
-<td>ShoeFinder.jsx + .css</td>
-<td><a href="km01-project/src/components/home/ShoeFinder.guide.html">러닝화 찾기</a></td>
-</tr>
-<tr>
-<td>H04</td>
-<td>JS</td>
-<td>ShoeResult.jsx + .css</td>
-<td><a href="km01-project/src/components/home/ShoeResult.guide.html">추천 결과와 비교</a></td>
-</tr>
-<tr>
-<td>H05</td>
-<td>WJ</td>
-<td>StarterGear.jsx + .css</td>
-<td><a href="km01-project/src/components/home/StarterGear.guide.html">입문 장비 슬라이드</a></td>
-</tr>
-<tr>
-<td>L01</td>
-<td>MJ</td>
-<td>ItemFilter.jsx + .css</td>
-<td><a href="km01-project/src/components/list/ItemFilter.guide.html">상품 필터</a></td>
-</tr>
-<tr>
-<td>L02</td>
-<td>MJ</td>
-<td>ItemList.jsx + .css</td>
-<td><a href="km01-project/src/components/list/ItemList.guide.html">상품 목록</a></td>
-</tr>
-<tr>
-<td>D01</td>
-<td>JS</td>
-<td>ItemInfo.jsx + .css</td>
-<td><a href="km01-project/src/components/detail/ItemInfo.guide.html">상품 정보와 특징</a></td>
-</tr>
-<tr>
-<td>D02</td>
-<td>SH</td>
-<td>ItemOption.jsx + .css</td>
-<td><a href="km01-project/src/components/detail/ItemOption.guide.html">상품 옵션</a></td>
-</tr>
-<tr>
-<td>D03</td>
-<td>MJ</td>
-<td>ItemDetail.jsx + .css</td>
-<td><a href="km01-project/src/components/detail/ItemDetail.guide.html">상품 정보와 함께 쓰기</a></td>
-</tr>
-<tr>
-<td>D04</td>
-<td>JS</td>
-<td>Review.jsx + .css</td>
-<td><a href="km01-project/src/components/detail/Review.guide.html">AI 리뷰 요약 · 사용 팁</a></td>
-</tr>
-<tr>
-<td>D05</td>
-<td>PSY</td>
-<td>Delivery.jsx + .css</td>
-<td><a href="km01-project/src/components/detail/Delivery.guide.html">바로가기 탭과 배송</a></td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="section-2">페이지·공통 연결</h2>
-<ul>
-<li><a href="km01-project/SETUP.guide.html">설정·배포</a></li>
-<li><a href="km01-project/src/main.guide.html">진입점</a></li>
-<li><a href="km01-project/src/App.guide.html">라우팅·레이아웃</a></li>
-<li><a href="km01-project/src/pages/HomePage.guide.html">홈 상태</a></li>
-<li><a href="km01-project/src/pages/ListPage.guide.html">목록 연결</a></li>
-<li><a href="km01-project/src/pages/DetailPage.guide.html">상세 조회</a></li>
-<li><a href="km01-project/src/data/items.guide.html">상품 데이터</a></li>
-<li><a href="km01-project/src/styles/common.guide.html">공통 디자인</a></li>
-</ul>
-<h2 id="section-3">원본 HTML</h2>
-<ul>
-<li><a href="docs/reference/00_%EC%B4%88%EB%B0%98%EC%84%B8%ED%8C%85.html">00_초반세팅.html</a></li>
-<li><a href="docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html">01_개발가이드.html</a></li>
-<li><a href="docs/reference/02_%ED%95%99%EC%8A%B5%EC%9E%90%EB%A3%8C.html">02_학습자료.html</a></li>
-<li><a href="docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html">03_와이어프레임.html</a></li>
-</ul>
-<p>저장소를 내려받은 뒤 루트의 GUIDE.html 또는 docs/index.html을 더블클릭하면 브라우저에서 가이드를 읽을 수 있습니다. 파일별 가이드는 설치나 개발 서버 없이 열립니다. GitHub에서 HTML 링크를 누르면 소스가 표시되므로 전체 저장소를 받은 뒤 로컬에서 여세요. 원본 HTML도 브라우저로 열어 대화형 명세와 도식을 확인할 수 있습니다. 상대경로와 해시 링크를 보존하기 위해 원본 4개는 같은 폴더에 배치했습니다. 원본 안의 코드 예시는 참고 자료이며 앱 코드에 적용하지 않았습니다.</p>
-<h2 id="section-4">원본 자료 차이</h2>
-<ul>
-<li>일부 원문의 상품 14개·러닝화 6개는 과거 예시, 최신 ZIP 데이터는 23개·9개입니다.</li>
-<li>Finder는 원본 파일 8장과 기존 제작 계획 12장이 다릅니다. 모든 선택 조합의 이미지 대응은 합의가 필요합니다.</li>
-<li>데이터·props는 HTML의 한글 필드와 items.js 명칭을 따릅니다. 임의 영문 변환이나 별도 유틸리티 파일은 추가하지 않았습니다.</li>
-</ul>
-<footer class="bottom"><a href="docs/index.html">← 전체 가이드 목록</a><a href="#top">맨 위로 ↑</a></footer></article></div>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>개발 가이드 목록 | KM:01 개발 가이드</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #181b15;
+        --muted: #535d4c;
+        --line: #dce1d5;
+        --lime: #c9f03c;
+        --paper: #fff;
+        --canvas: #f4f5ef;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font:
+          16px/1.8 system-ui,
+          -apple-system,
+          "Malgun Gothic",
+          sans-serif;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #35591f;
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: #172c09;
+      }
+      a:focus-visible {
+        outline: 3px solid #3560b1;
+        outline-offset: 4px;
+      }
+      .topbar {
+        background: #1e241a;
+        color: #fff;
+        padding: 15px max(24px, calc((100vw - 1320px) / 2));
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font:
+          bold italic 26px/1.2 Arial,
+          sans-serif;
+        letter-spacing: -1px;
+        color: var(--lime);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .topbar nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .topbar nav a {
+        color: #f0f5e9;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .shell {
+        max-width: 1320px;
+        margin: 32px auto 64px;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .sidebar {
+        position: sticky;
+        top: 24px;
+        padding: 20px;
+        background: #e9eddf;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .sidebar strong {
+        display: block;
+        font-size: 13px;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .sidebar a {
+        display: block;
+        padding: 7px 0;
+        font-size: 14px;
+        text-decoration: none;
+        border-bottom: 1px solid #d9dfcd;
+      }
+      .sidebar a:last-child {
+        border-bottom: 0;
+      }
+      .sidebar small {
+        display: block;
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      article {
+        min-width: 0;
+        padding: 36px 40px 48px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 6px 24px #20281005;
+      }
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #61743c;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.09em;
+      }
+      h1 {
+        margin: 0 0 24px;
+        font-size: clamp(25px, 3vw, 36px);
+        line-height: 1.4;
+        letter-spacing: -0.04em;
+      }
+      h2 {
+        margin: 40px 0 16px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 23px;
+        letter-spacing: -0.03em;
+        line-height: 1.5;
+      }
+      h3 {
+        margin: 24px 0 12px;
+        font-size: 18px;
+      }
+      p {
+        margin: 12px 0;
+      }
+      li {
+        margin: 7px 0;
+      }
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+      code {
+        background: #edf1e4;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font:
+          0.88em/1.7 Consolas,
+          monospace;
+        word-break: break-word;
+      }
+      pre {
+        background: #1e241a;
+        color: #eff7dc;
+        padding: 22px;
+        border-radius: 10px;
+        overflow: auto;
+        font:
+          14px/1.8 Consolas,
+          monospace;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+      pre code {
+        padding: 0;
+        background: none;
+        color: inherit;
+        white-space: pre;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 18px 0 24px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        min-width: 92px;
+      }
+      th {
+        background: #e8eddf;
+        color: #2b3a20;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:nth-child(even) {
+        background: #fafbf7;
+      }
+      tbody tr:hover {
+        background: #f1f7e7;
+      }
+      blockquote {
+        margin: 20px 0;
+        padding: 14px 18px;
+        border-left: 4px solid #91b32d;
+        background: #f0f6df;
+        color: #334428;
+      }
+      blockquote p {
+        margin: 0;
+      }
+      .task-mark {
+        color: #536d26;
+        font-size: 20px;
+        vertical-align: -1px;
+        margin-right: 5px;
+      }
+      .bottom {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+          margin-top: 20px;
+        }
+        .sidebar {
+          position: static;
+        }
+        .sidebar a {
+          display: inline-block;
+          margin-right: 16px;
+        }
+        .sidebar small {
+          margin-top: 8px;
+        }
+        article {
+          padding: 24px;
+        }
+      }
+      @media (max-width: 560px) {
+        .shell {
+          padding: 0 12px;
+          gap: 12px;
+        }
+        .topbar {
+          padding: 16px;
+          gap: 12px;
+        }
+        article {
+          padding: 22px 18px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+        th,
+        td {
+          padding: 10px;
+        }
+        body {
+          font-size: 15px;
+        }
+        .bottom {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          font-size: 11px;
+        }
+        .topbar,
+        .sidebar,
+        .bottom {
+          display: none;
+        }
+        .shell {
+          display: block;
+          margin: 0;
+          padding: 0;
+          max-width: none;
+        }
+        article {
+          border: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        h2 {
+          font-size: 18px;
+          break-after: avoid;
+        }
+        .table-wrap {
+          overflow: visible;
+        }
+        table {
+          font-size: 10px;
+        }
+        th,
+        td {
+          padding: 6px;
+        }
+        pre {
+          white-space: pre-wrap;
+        }
+        a {
+          color: inherit;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header class="topbar">
+      <a class="brand" href="GUIDE.html">km»01</a>
+      <nav aria-label="가이드 이동">
+        <a href="docs/index.html">전체 가이드</a
+        ><a href="km01-project/README.html">프로젝트·실행·협업 규칙</a>
+      </nav>
+    </header>
+    <div class="shell">
+      <aside class="sidebar" aria-label="이 문서 목차">
+        <strong>이 문서에서 보기</strong><a href="#section-1">영역별 명세</a
+        ><a href="#section-2">페이지·공통 연결</a
+        ><a href="#section-3">원본 HTML</a
+        ><a href="#section-4">원본 자료 차이</a
+        ><small>설치·개발 서버 없이 브라우저에서 읽는 문서입니다.</small>
+      </aside>
+      <article>
+        <p class="eyebrow">KM:01 / DEVELOPMENT GUIDE</p>
+        <h1>개발 가이드 목록</h1>
+        <p>
+          JSX·CSS 옆의 <code>파일명.guide.html</code>를 열면 해당 파일의
+          화면·치수·데이터·동작·예외·완료 기준을 함께 볼 수 있습니다. 개발
+          소스는 틀만 준비한 상태이며 가이드의 요구사항을 구현한 상태가
+          아닙니다.
+        </p>
+        <h2 id="section-1">영역별 명세</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>번호</th>
+                <th>담당</th>
+                <th>작업 파일</th>
+                <th>가이드</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>C01</td>
+                <td>PSY</td>
+                <td>Header.jsx + .css</td>
+                <td>
+                  <a href="km01-project/src/components/common/Header.guide.html"
+                    >상단 메뉴</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>C02</td>
+                <td>PSY</td>
+                <td>Footer.jsx + .css</td>
+                <td>
+                  <a href="km01-project/src/components/common/Footer.guide.html"
+                    >하단 안내</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>C03</td>
+                <td>WJ</td>
+                <td>ItemCard.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/common/ItemCard.guide.html"
+                    >상품 카드</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>C04</td>
+                <td>PSY</td>
+                <td>RunGuide.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/common/RunGuide.guide.html"
+                    >입문 가이드</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>H01</td>
+                <td>PSY</td>
+                <td>MainBanner.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/home/MainBanner.guide.html"
+                    >메인 배너</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>H02</td>
+                <td>MJ</td>
+                <td>DayNightList.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/home/DayNightList.guide.html"
+                    >시간대별 추천</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>H03</td>
+                <td>SH</td>
+                <td>ShoeFinder.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/home/ShoeFinder.guide.html"
+                    >러닝화 찾기</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>H04</td>
+                <td>JS</td>
+                <td>ShoeResult.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/home/ShoeResult.guide.html"
+                    >추천 결과와 비교</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>H05</td>
+                <td>WJ</td>
+                <td>StarterGear.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/home/StarterGear.guide.html"
+                    >입문 장비 슬라이드</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>L01</td>
+                <td>MJ</td>
+                <td>ItemFilter.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/list/ItemFilter.guide.html"
+                    >상품 필터</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>L02</td>
+                <td>MJ</td>
+                <td>ItemList.jsx + .css</td>
+                <td>
+                  <a href="km01-project/src/components/list/ItemList.guide.html"
+                    >상품 목록</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>D01</td>
+                <td>JS</td>
+                <td>ItemInfo.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/detail/ItemInfo.guide.html"
+                    >상품 정보와 특징</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>D02</td>
+                <td>SH</td>
+                <td>ItemOption.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/detail/ItemOption.guide.html"
+                    >상품 옵션</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>D03</td>
+                <td>MJ</td>
+                <td>ItemDetail.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/detail/ItemDetail.guide.html"
+                    >상품 정보와 함께 쓰기</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>D04</td>
+                <td>JS</td>
+                <td>Review.jsx + .css</td>
+                <td>
+                  <a href="km01-project/src/components/detail/Review.guide.html"
+                    >AI 리뷰 요약 · 사용 팁</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>D05</td>
+                <td>PSY</td>
+                <td>Delivery.jsx + .css</td>
+                <td>
+                  <a
+                    href="km01-project/src/components/detail/Delivery.guide.html"
+                    >바로가기 탭과 배송</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="section-2">페이지·공통 연결</h2>
+        <ul>
+          <li><a href="km01-project/SETUP.guide.html">설정·배포</a></li>
+          <li><a href="km01-project/src/main.guide.html">진입점</a></li>
+          <li><a href="km01-project/src/App.guide.html">라우팅·레이아웃</a></li>
+          <li>
+            <a href="km01-project/src/pages/HomePage.guide.html">홈 상태</a>
+          </li>
+          <li>
+            <a href="km01-project/src/pages/ListPage.guide.html">목록 연결</a>
+          </li>
+          <li>
+            <a href="km01-project/src/pages/DetailPage.guide.html">상세 조회</a>
+          </li>
+          <li>
+            <a href="km01-project/src/data/items.guide.html">상품 데이터</a>
+          </li>
+          <li>
+            <a href="km01-project/src/styles/common.guide.html">공통 디자인</a>
+          </li>
+        </ul>
+        <h2 id="section-3">원본 HTML</h2>
+        <ul>
+          <li>
+            <a
+              href="docs/reference/00_%EC%B4%88%EB%B0%98%EC%84%B8%ED%8C%85.html"
+              >00_초반세팅.html</a
+            >
+          </li>
+          <li>
+            <a
+              href="docs/reference/01_%EA%B0%9C%EB%B0%9C%EA%B0%80%EC%9D%B4%EB%93%9C.html"
+              >01_개발가이드.html</a
+            >
+          </li>
+          <li>
+            <a
+              href="docs/reference/02_%ED%95%99%EC%8A%B5%EC%9E%90%EB%A3%8C.html"
+              >02_학습자료.html</a
+            >
+          </li>
+          <li>
+            <a
+              href="docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html"
+              >03_와이어프레임.html</a
+            >
+          </li>
+        </ul>
+        <p>
+          저장소를 내려받은 뒤 루트의 GUIDE.html 또는 docs/index.html을
+          더블클릭하면 브라우저에서 가이드를 읽을 수 있습니다. 파일별 가이드는
+          설치나 개발 서버 없이 열립니다. GitHub에서 HTML 링크를 누르면 소스가
+          표시되므로 전체 저장소를 받은 뒤 로컬에서 여세요. 원본 HTML도
+          브라우저로 열어 대화형 명세와 도식을 확인할 수 있습니다. 상대경로와
+          해시 링크를 보존하기 위해 원본 4개는 같은 폴더에 배치했습니다. 원본
+          안의 코드 예시는 참고 자료이며 앱 코드에 적용하지 않았습니다.
+        </p>
+        <h2 id="section-4">원본 자료 차이</h2>
+        <ul>
+          <li>
+            일부 원문의 상품 14개·러닝화 6개는 과거 예시, 최신 ZIP 데이터는
+            23개·9개입니다.
+          </li>
+          <li>
+            Finder는 원본 파일 8장과 기존 제작 계획 12장이 다릅니다. 모든 선택
+            조합의 이미지 대응은 합의가 필요합니다.
+          </li>
+          <li>
+            데이터·props는 HTML의 한글 필드와 items.js 명칭을 따릅니다. 임의
+            영문 변환이나 별도 유틸리티 파일은 추가하지 않았습니다.
+          </li>
+        </ul>
+        <footer class="bottom">
+          <a href="docs/index.html">← 전체 가이드 목록</a
+          ><a href="#top">맨 위로 ↑</a>
+        </footer>
+      </article>
+    </div>
+  </body>
+</html>
