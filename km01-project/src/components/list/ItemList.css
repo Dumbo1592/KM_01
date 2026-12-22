@@ -27,3 +27,12 @@
 .상품목록__카드모음 .상품카드 {
   min-height: 401px;
 }
+
+/* 0개 안내 : 피그마에 없음. 공통 값만 씀 */
+.상품목록__없음 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--간격2);
+    font: var(--글자본문);
+}
