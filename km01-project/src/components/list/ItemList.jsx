@@ -1,14 +1,17 @@
 import './ItemList.css'
 
-// L02 상품 목록 · 담당 MJ · 부모가 넘기는 이름은 유지
-// 카드 3열 · 결과가 없을 때 안내
-// 아래 작업칸 표시를 담당 화면으로 교체
+// L02 상품 목록 · 담당 WJ · 부모가 넘기는 이름은 유지
+// 피그마 러닝 용품 목록 > 상품 목록 > 추천순
+//
+// 구조
+// 상품목록 (섹션)
+// └ 카드모음 : 상품카드 3열 (카드는 부모 ListPage에서 map으로 넣음)
+//
+// 결과 없을 때 안내는 필터(L01) 붙이고 나서
 export default function ItemList({ children }) {
   return (
-    <section className="작업칸">
-      <div><b>L02</b> <strong>상품 목록</strong> <code>ItemList.jsx</code></div>
-      <p>카드 3열 · 결과가 없을 때 안내</p>
-      {children}
+    <section className="상품목록">
+      <div className="상품목록__카드모음 화면폭">{children}</div>
     </section>
   )
 }
