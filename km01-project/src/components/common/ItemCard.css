@@ -1,6 +1,6 @@
 /* C03 상품 카드 · 담당 WJ
-   목록 기준 카드 폭 약 419px, 사진 419×304 · 사진 아래 이름(왼쪽)과 가격(오른쪽) · 그 아래 설명
-   입문 장비(표시형태 입문)에서는 이름과 가격을 위아래로 둔다 */
+   목록 기준 사진 424×276 · 사진 아래 이름(왼쪽)과 가격(오른쪽) · 그 아래 설명
+   입문 장비(표시형태 입문)는 피그마 홈 Starter gear 값 : 이름 → 설명 → 가격 */
 .상품카드 {
   display: flex;
   flex-direction: column;
@@ -8,10 +8,13 @@
   color: var(--글자);
   text-decoration: none;
 }
+/* 사진 칸 : 피그마 목록 424 x 276, 모서리 5, 회색 바탕 */
 .상품카드 img {
   width: 100%;
-  aspect-ratio: 419 / 304;
+  aspect-ratio: 424 / 276;
   object-fit: contain;
+  background: var(--color-surface);
+  border-radius: 5px;
 }
 /* 이름이 길면 가격이 다음 줄로 내려간다 */
 .상품카드-제목줄 {
@@ -26,6 +29,29 @@
 .상품카드 p {
   color: var(--보조글);
 }
+/* 입문 : 사진 316 x 224 칸 안에 사진 258 x 174 가운데, 칸에 선 1px */
+/* 사진이랑 글자 사이 11, 글자끼리 4 */
+.상품카드.입문 {
+  gap: 4px;
+}
+.상품카드.입문 img {
+  aspect-ratio: 316 / 224;
+  padding: 24px 28px; /* (224-174)/2 - 선 1, (316-258)/2 - 선 1 */
+  border: 1px solid var(--구분선);
+  margin-bottom: 7px;
+}
+/* 이름, 설명, 가격 순서 */
 .상품카드.입문 .상품카드-제목줄 {
-  flex-direction: column;
+  display: contents;
+}
+.상품카드.입문 strong {
+  font: 700 18px/25px var(--글꼴);
+}
+.상품카드.입문 p {
+  order: 1;
+  font: 400 14px/20px var(--글꼴);
+}
+.상품카드.입문 span {
+  order: 2;
+  font: 500 14px/20px var(--숫자글꼴);
 }
