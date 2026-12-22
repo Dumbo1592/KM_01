@@ -1,47 +1,53 @@
 /* H05 입문 장비 · 담당 WJ · 공통 값은 src/styles/common.css 참고
-   1440px 기준 · 제목(왼쪽)과 조작 버튼(오른쪽) 한 줄 · 아래 카드 4개, 간격 16px
-   카드 사진은 정사각형, 사진 아래 12px부터 이름과 가격 */
+   피그마 홈 · Day > Starter gear 값 그대로 (1440 기준)
+   배경 Canvas + 위 선 1px · 위아래 56 · 제목줄과 카드 사이 24 · 카드 4개 사이 16 */
 .입문장비 {
-  padding-block: var(--간격3);
+  background: var(--바탕);
+  border-top: 1px solid var(--구분선);
 }
+.입문장비-안 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 56px;
+}
+
+/* 제목줄 : 왼쪽 제목 묶음, 오른쪽 전체 보기 버튼 */
 .입문장비-머리 {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--간격2);
-  margin-bottom: var(--간격3);
 }
-.입문장비-머리 h2 {
-  font: italic 800 48px/48px var(--제목글꼴);
-}
-.입문장비-조작 {
+.입문장비-제목 {
   display: flex;
-  align-items: center;
-  gap: var(--간격2);
+  flex-direction: column;
+  gap: 8px;
 }
-.입문장비-조작 .버튼 {
-  min-height: var(--강조높이);
+.입문장비-제목 span {
+  color: var(--보조글);
+  font: 500 12px/17px var(--숫자글꼴);
+  letter-spacing: 1.4px;
 }
-.입문장비-화살표 {
-  width: 48px;
-  padding: 0;
+.입문장비-제목 h2 {
+  font: italic 800 52px/63px var(--제목글꼴);
+  letter-spacing: -0.8px;
 }
+.입문장비-제목 p {
+  color: var(--보조글);
+}
+
+/* 러닝 용품 전체 보기 : 검정 버튼 158 x 42 (안쪽 10 / 16 + 선 1) */
+.입문장비-전체 {
+  padding: 10px 16px;
+  color: var(--흰색);
+  background: var(--글자);
+  border-color: var(--글자);
+  font: var(--글자배지);
+}
+
+/* 카드 4개 : 1312 = 316 x 4 + 16 x 3 */
 .입문장비-레일 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--간격2);
-}
-.입문장비 .상품카드 {
-  gap: 12px;
-}
-.입문장비 .상품카드 img {
-  aspect-ratio: 1 / 1;
-}
-
-/* 작은 화면 · 2개 노출 */
-@media (max-width: 767px) {
-  .입문장비-레일 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  gap: 16px;
 }
