@@ -33,7 +33,7 @@ export default function HomePage() {
     <>
       <MainBanner 선택시간대={선택시간대} 시간대변경={시간대변경} />
       <DayNightList 선택시간대={선택시간대} 상품목록={items} />
-      <ShoeFinder 선택조건={선택조건} 조건변경={조건변경} 초기화={초기화} />
+      <ShoeFinder 선택조건={선택조건} 조건변경={조건변경} />
       <ShoeResult 선택조건={선택조건} 상품목록={items} />
       <StarterGear 선택시간대={선택시간대} 상품목록={items} />
     </>
