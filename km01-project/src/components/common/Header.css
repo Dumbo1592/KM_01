@@ -1,1 +1,12 @@
 /* C01 상단 메뉴 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
+.헤더 {
+  background-color: var(--바탕);
+  height: var(--상단높이);
+  padding-left: var(--여백);
+  padding-right: var(--여백);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.로고 {
+}
