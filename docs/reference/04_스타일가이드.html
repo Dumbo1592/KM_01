@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>km:01 스타일 가이드</title>
+
+<!-- 실제 사이트랑 같은 글꼴 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Noto+Sans+KR:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap">
+
+<!-- 실제 사이트 공통 css 그대로 불러옴. 여기 값 바뀌면 이 페이지도 같이 바뀜 -->
+<link rel="stylesheet" href="../../km01-project/src/styles/common.css">
+
+<style>
+/* 이 페이지 꾸미는 용도만. 사이트 코드에는 안 들어감 */
+body { background: #f5f6f2; }
+
+.가이드 {
+    width: min(92%, 1160px);
+    margin: 0 auto;
+    padding: 40px 0 120px;
+}
+
+.가이드 header { margin-bottom: 32px; }
+.가이드 header h1 { font: italic 800 64px/63px var(--제목글꼴); }
+.가이드 header p { margin-top: 8px; color: var(--보조글); }
+
+.표시 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.딱지 {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 4px;
+    font: 500 12px/22px var(--숫자글꼴);
+    white-space: nowrap;
+}
+.딱지.피그마 { background: var(--color-lime); }
+.딱지.코드 { background: var(--color-surface); border: 1px solid var(--color-border); }
+.딱지.확인 { background: #FFF0EE; color: #9D2523; }
+
+.목차 {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; gap: 4px 16px;
+    margin-bottom: 24px; padding: 12px 16px;
+    background: var(--color-ink); color: var(--흰색);
+    border-radius: 5px;
+    font-size: 14px;
+}
+.목차 a:hover { color: var(--강조); }
+
+.가이드 section {
+    margin-bottom: 24px; padding: 32px;
+    background: var(--흰색);
+    border: 1px solid var(--구분선);
+    border-radius: 5px;
+}
+.가이드 h2 { font: 700 28px/36px var(--글꼴); letter-spacing: -0.8px; }
+.가이드 h2 small { margin-right: 8px; color: var(--color-olive); font: 500 12px/17px var(--숫자글꼴); letter-spacing: 1.5px; vertical-align: middle; }
+.가이드 h3 { margin: 32px 0 12px; font: 700 18px/25px var(--글꼴); }
+.가이드 section > p, .메모 { margin-top: 8px; color: var(--보조글); }
+.메모 { font-size: 14px; line-height: 20px; }
+
+table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+th, td { padding: 10px 8px; border-top: 1px solid var(--구분선); text-align: left; vertical-align: middle; }
+th { color: var(--보조글); font: 500 12px/17px var(--숫자글꼴); }
+td code, .코드 { font: 500 13px/20px var(--숫자글꼴); }
+
+/* 색 칸 */
+.색칸 { display: block; width: 48px; height: 32px; border: 1px solid var(--구분선); border-radius: 5px; }
+
+/* 글자 견본 */
+.견본 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+
+/* css로 쓰면 : 복사해서 바로 쓰는 줄 */
+.쓰는법 { display: inline-block; padding: 2px 6px; background: var(--color-surface); border-radius: 4px; font: 500 12px/18px var(--숫자글꼴); color: var(--글자); white-space: normal; overflow-wrap: normal; }
+figcaption .쓰는법 { margin-top: 4px; }
+.견본줄.어두운칸 .쓰는법 { background: var(--color-border-dark); color: var(--흰색); }
+
+/* 00 변수 지도 */
+.이음 { color: var(--보조글); padding: 0 4px; }
+.지금값 { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/20px var(--숫자글꼴); }
+.지금값 i { width: 20px; height: 20px; border: 1px solid var(--구분선); border-radius: 4px; }
+.어두운칸 { background: var(--color-dark-surface); color: var(--흰색); }
+
+/* 버튼 견본 줄 */
+.견본줄 { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 16px; padding: 24px; background: var(--바탕); border-radius: 5px; }
+.견본줄.어두운칸 { background: var(--color-dark-surface); }
+.견본줄 figure { display: grid; gap: 8px; justify-items: start; }
+.견본줄 figcaption { color: var(--보조글); font: 500 11px/16px var(--숫자글꼴); }
+.견본줄.어두운칸 figcaption { color: var(--color-muted-inverse); }
+
+/* 피그마 버튼 그대로 옮긴 견본 (이 페이지 전용. 코드 반영은 팀 확인 후) */
+.피그마버튼 {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid transparent; border-radius: 5px;
+    font: 700 13px/20px var(--글꼴);
+}
+.피그마버튼.진한 { background: var(--color-dark-surface); color: var(--흰색); border-color: var(--color-border-strong); }
+.피그마버튼.검정 { background: var(--color-ink); color: var(--흰색); border-color: var(--color-ink); }
+.피그마버튼.연두 { background: var(--color-lime); color: var(--color-ink); border: 0; }
+.피그마버튼.결과 { width: 449px; max-width: 100%; justify-content: center; padding: 12px 16px; background: var(--color-lime); border: 0; font-size: 15px; line-height: 22px; }
+.피그마선택지 {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 146px; height: 43px;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 5px;
+    font: 700 15px/23px var(--글꼴);
+}
+.피그마분류 { padding: 5px 8px; background: var(--color-canvas); border-radius: 5px; font: 500 10px/14px var(--숫자글꼴); }
+.피그마배지 { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; background: var(--color-surface-strong); border-radius: 5px; font: 600 14px/20px var(--숫자글꼴); letter-spacing: 0.2px; }
+
+/* 입문 장비 카드 견본 (피그마 316 x 308) */
+.장비카드 { display: grid; gap: 11px; width: 316px; max-width: 100%; }
+.장비카드 .사진칸 { position: relative; height: 224px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 5px; }
+.장비카드 .사진칸 img { width: 100%; height: 100%; object-fit: contain; }
+.장비카드 .피그마분류 { position: absolute; left: 12px; top: 12px; }
+.장비카드 strong { display: block; font: 700 18px/25px var(--글꼴); }
+.장비카드 p { color: var(--보조글); font: 400 14px/20px var(--글꼴); }
+.장비카드 span { font: 500 14px/20px var(--숫자글꼴); }
+
+/* 간격 막대 */
+.막대 { display: inline-block; height: 16px; background: var(--강조); border-radius: 2px; vertical-align: middle; }
+
+/* 차이 표 */
+.차이 td:nth-child(2) { color: var(--color-olive); font-weight: 700; }
+
+@media (max-width: 767px) {
+    .가이드 section { padding: 20px 16px; }
+    .가이드 header h1 { font-size: 48px; line-height: 48px; }
+    table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<main class="가이드">
+
+<header>
+    <h1>STYLE GUIDE</h1>
+    <p>km:01 공통 디자인 규칙 모음 · 2026.12.22 피그마 확인 · 담당 WJ</p>
+    <p>피그마 <b>Color System</b> 페이지랑 <b>KM:01 / 홈 · Day (1440)</b> 화면 속성 패널에서 직접 읽은 값이에요. 견본은 실제 <code class="코드">common.css</code>를 불러와서 그려요.</p>
+    <div class="표시">
+        <span class="딱지 피그마">피그마</span> 피그마에서 직접 읽은 값
+        <span class="딱지 코드">지금 코드</span> 지금 common.css 값
+        <span class="딱지 확인">팀 확인</span> 피그마랑 코드가 다르거나 피그마에 없는 것
+    </div>
+</header>
+
+<nav class="목차">
+    <a href="#변수">00 변수 연결표</a>
+    <a href="#색">01 색</a>
+    <a href="#글자">02 글자</a>
+    <a href="#간격">03 간격·폭</a>
+    <a href="#버튼">04 버튼</a>
+    <a href="#카드">05 카드·사진 칸</a>
+    <a href="#차이">06 맞춰야 할 것</a>
+    <a href="#규칙">07 쓰는 규칙</a>
+</nav>
+
+
+<!-- ───────── 00 변수 연결표 ───────── -->
+<section id="변수">
+    <h2><small>00</small>common.css 변수 연결표</h2>
+    <p>팀원들은 왼쪽 한글 이름만 쓰면 돼요. 한글 이름 → 원본 색(--color-*) → 피그마 이름 순서로 이어져 있어요.</p>
+    <p>"지금 값"은 이 페이지가 common.css에서 바로 읽어 온 값이라, css 고치면 여기도 같이 바뀌어요.</p>
+
+    <h3>색 : 팀원이 쓰는 이름</h3>
+    <table>
+        <tr><th>쓰는 이름</th><th>연결된 원본</th><th>피그마 이름</th><th>지금 값</th><th>어디에</th></tr>
+        <tr><td><code>--강조</code></td><td><span class="이음">→</span><code>--color-lime</code></td><td>Brand/Lime</td><td><span class="지금값" data-var="--강조"><i style="background:var(--강조)"></i><b></b></span></td><td>누르게 하고 싶은 버튼</td></tr>
+        <tr><td><code>--바탕</code></td><td><span class="이음">→</span><code>--color-canvas</code></td><td>Surface/Canvas</td><td><span class="지금값" data-var="--바탕"><i style="background:var(--바탕)"></i><b></b></span></td><td>사진 뒤, 주간 배경</td></tr>
+        <tr><td><code>--흰색</code></td><td><span class="이음">→</span><code>--color-white</code></td><td>Neutral/White</td><td><span class="지금값" data-var="--흰색"><i style="background:var(--흰색)"></i><b></b></span></td><td>카드, 본문</td></tr>
+        <tr><td><code>--글자</code></td><td><span class="이음">→</span><code>--color-ink</code></td><td>Neutral/Ink</td><td><span class="지금값" data-var="--글자"><i style="background:var(--글자)"></i><b></b></span></td><td>기본 글자, 제목</td></tr>
+        <tr><td><code>--보조글</code></td><td><span class="이음">→</span><code>--color-muted</code></td><td>Text/Muted</td><td><span class="지금값" data-var="--보조글"><i style="background:var(--보조글)"></i><b></b></span></td><td>설명 글자</td></tr>
+        <tr><td><code>--구분선</code></td><td><span class="이음">→</span><code>--color-border</code></td><td>Border/Subtle</td><td><span class="지금값" data-var="--구분선"><i style="background:var(--구분선)"></i><b></b></span></td><td>줄 나누는 선</td></tr>
+        <tr><td><code>--버튼선</code></td><td><span class="이음">→</span><code>--color-border-strong</code></td><td>Border/Strong</td><td><span class="지금값" data-var="--버튼선"><i style="background:var(--버튼선)"></i><b></b></span></td><td>흰 버튼 테두리</td></tr>
+        <tr><td><code>--초점</code></td><td><span class="이음">→</span>원본 없이 값 직접</td><td>(피그마 없음)</td><td><span class="지금값" data-var="--초점"><i style="background:var(--초점)"></i><b></b></span></td><td>키보드로 이동한 위치</td></tr>
+    </table>
+
+    <h3>색 : 한글 이름 없는 원본 (필요하면 그대로 var(--color-…))</h3>
+    <table>
+        <tr><th>쓰는 이름</th><th>원본</th><th>피그마 이름</th><th>지금 값</th><th>어디에</th></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-lime-hover</code></td><td>State/BrandHover</td><td><span class="지금값" data-var="--color-lime-hover"><i style="background:var(--color-lime-hover)"></i><b></b></span></td><td>연두 버튼 Hover</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-surface</code></td><td>Surface/Subtle</td><td><span class="지금값" data-var="--color-surface"><i style="background:var(--color-surface)"></i><b></b></span></td><td>사진 칸 배경, 선택지</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-surface-strong</code></td><td>(피그마 변수 없음)</td><td><span class="지금값" data-var="--color-surface-strong"><i style="background:var(--color-surface-strong)"></i><b></b></span></td><td>추천 순위 배지</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-dark-surface</code></td><td>Surface/RaisedInverse</td><td><span class="지금값" data-var="--color-dark-surface"><i style="background:var(--color-dark-surface)"></i><b></b></span></td><td>야간 버튼, 어두운 칸</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-muted-inverse</code></td><td>Text/MutedInverse</td><td><span class="지금값" data-var="--color-muted-inverse"><i style="background:var(--color-muted-inverse)"></i><b></b></span></td><td>어두운 배경 위 연한 글자</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-olive</code></td><td>State/SelectedInk</td><td><span class="지금값" data-var="--color-olive"><i style="background:var(--color-olive)"></i><b></b></span></td><td>밝은 배경 선택 표시</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-border-dark</code></td><td>Border/Inverse</td><td><span class="지금값" data-var="--color-border-dark"><i style="background:var(--color-border-dark)"></i><b></b></span></td><td>어두운 배경 위 선</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-error</code></td><td>Status/ErrorText</td><td><span class="지금값" data-var="--color-error"><i style="background:var(--color-error)"></i><b></b></span></td><td>경고 글자</td></tr>
+        <tr><td><code>(이름 없음)</code></td><td><span class="이음">→</span><code>--color-error-surface</code></td><td>Status/ErrorSurface</td><td><span class="지금값" data-var="--color-error-surface"><i style="background:var(--color-error-surface)"></i><b></b></span></td><td>경고 배경</td></tr>
+    </table>
+
+    <h3>간격 · 크기 · 글꼴</h3>
+    <table>
+        <tr><th>변수</th><th>지금 값</th><th>어디에</th><th>피그마에서 본 값</th></tr>
+        <tr><td><code>--간격1</code></td><td><span class="지금값" data-var="--간격1"><b></b></span></td><td>아이콘이랑 글자 사이</td><td>8 (제목 묶음 안)</td></tr>
+        <tr><td><code>--간격2</code></td><td><span class="지금값" data-var="--간격2"><b></b></span></td><td>입문 장비 카드 사이</td><td>16</td></tr>
+        <tr><td><code>--간격3</code></td><td><span class="지금값" data-var="--간격3"><b></b></span></td><td>가이드 창 안쪽, 섹션 제목 ↔ 내용</td><td>24</td></tr>
+        <tr><td><code>--간격4</code></td><td><span class="지금값" data-var="--간격4"><b></b></span></td><td>다른 내용 묶음 사이</td><td>32</td></tr>
+        <tr><td><code>--최대폭</code></td><td><span class="지금값" data-var="--최대폭"><b></b></span></td><td>화면 폭, 넓으면 가운데</td><td>1440 프레임</td></tr>
+        <tr><td><code>--여백</code></td><td><span class="지금값" data-var="--여백"><b></b></span></td><td>양옆 (홈, 목록, 상세 같음)</td><td>64px</td></tr>
+        <tr><td><code>--상단높이</code></td><td><span class="지금값" data-var="--상단높이"><b></b></span></td><td>헤더 높이</td><td>76px</td></tr>
+        <tr><td><code>--버튼높이</code></td><td><span class="지금값" data-var="--버튼높이"><b></b></span></td><td>기본 버튼</td><td>40 · 42 · 43</td></tr>
+        <tr><td><code>--글꼴</code></td><td><span class="지금값" data-var="--글꼴"><b></b></span></td><td>한글, 본문</td><td>Noto Sans KR</td></tr>
+        <tr><td><code>--제목글꼴</code></td><td><span class="지금값" data-var="--제목글꼴"><b></b></span></td><td>큰 영어 제목</td><td>Barlow Condensed</td></tr>
+        <tr><td><code>--숫자글꼴</code></td><td><span class="지금값" data-var="--숫자글꼴"><b></b></span></td><td>가격, 작은 라벨</td><td>Roboto Mono</td></tr>
+        <tr><td><code>--글자...</code></td><td colspan="3">글자 변수 9개는 02 글자 맨 위 표</td></tr>
+    </table>
+
+    <h3>공통 클래스가 쓰는 변수</h3>
+    <table>
+        <tr><th>클래스</th><th>안에서 쓰는 변수</th><th>언제</th></tr>
+        <tr><td><code>.화면폭</code></td><td><code class="쓰는법">--최대폭 · --여백</code></td><td>영역 바깥 칸 (홈, 목록, 상세 다)</td></tr>
+        <tr><td><code>.목록폭</code> · <code>.상세폭</code></td><td>변수 없음 (90%, 최대 1280)</td><td>목록 · 상세 바깥 칸</td></tr>
+        <tr><td><code>.버튼</code></td><td><code class="쓰는법">--버튼높이 · --color-surface · --구분선 · --글자 · --간격1 · --글꼴</code></td><td>a, button 둘 다</td></tr>
+        <tr><td><code>.버튼--강조</code></td><td><code class="쓰는법">--강조</code> (높이는 각자 영역 css)</td><td>장바구니 담기 같은 연두 버튼</td></tr>
+        <tr><td><code>.버튼--옵션</code></td><td><code class="쓰는법">--버튼높이</code></td><td>사이즈 고르기</td></tr>
+        <tr><td><code>[aria-pressed="true"]</code></td><td><code class="쓰는법">--흰색 바탕 · 회색 테두리 유지 · 안쪽 밑줄 --color-lime-hover</code></td><td>고른 필터, 사이즈, 발 너비</td></tr>
+        <tr><td><code>:disabled</code></td><td><code class="쓰는법">--바탕 · --구분선 · --보조글</code></td><td>못 누르는 버튼</td></tr>
+        <tr><td><code>:focus-visible</code></td><td><code class="쓰는법">--초점 · --흰색</code></td><td>Tab 키로 왔을 때</td></tr>
+    </table>
+</section>
+
+
+<!-- ───────── 01 색 ───────── -->
+<section id="색">
+    <h2><small>01</small>색</h2>
+    <p>피그마 Color System에 변수로 등록된 15개예요. 색 이름은 피그마 이름, 오른쪽은 우리 css 변수 이름.</p>
+
+    <h3>브랜드 · 상태</h3>
+    <table>
+        <tr><th>색</th><th>피그마 이름</th><th>HEX</th><th>css 변수</th><th>어디에</th></tr>
+        <tr><td><i class="색칸" style="background:var(--color-lime)"></i></td><td>Brand/Lime</td><td><code>#C9F03C</code></td><td><code>--color-lime</code> · <code>--강조</code></td><td>주요 버튼, 배지, 선택 필터 채움, 야간 강조</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-lime-hover)"></i></td><td>State/BrandHover</td><td><code>#B6DA2F</code></td><td><code>--color-lime-hover</code></td><td>연두 버튼 Hover (가이드용, 화면엔 아직 안 씀)</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-olive)"></i></td><td>State/SelectedInk</td><td><code>#52622F</code></td><td><code>--color-olive</code></td><td>밝은 배경에서 선택 표시, 작은 올리브 라벨·링크</td></tr>
+    </table>
+
+    <h3>배경 · 글자</h3>
+    <table>
+        <tr><th>색</th><th>피그마 이름</th><th>HEX</th><th>css 변수</th><th>어디에</th></tr>
+        <tr><td><i class="색칸" style="background:var(--color-canvas)"></i></td><td>Surface/Canvas</td><td><code>#F6F5EF</code></td><td><code>--color-canvas</code> · <code>--바탕</code></td><td>주간 배경, 슈파인더 섹션, 헤더, 입문 장비 섹션</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-white)"></i></td><td>Neutral/White</td><td><code>#FFFFFF</code></td><td><code>--color-white</code> · <code>--흰색</code></td><td>카드·메뉴 표면, 어두운 배경 위 글자</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-surface)"></i></td><td>Surface/Subtle</td><td><code>#EBEDE5</code></td><td><code>--color-surface</code></td><td>상품 사진 뒤 단색 배경, 선택지, 밝은 보조 버튼 Hover</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-ink)"></i></td><td>Neutral/Ink</td><td><code>#181B15</code></td><td><code>--color-ink</code> · <code>--글자</code></td><td>기본 글자, 아이콘, 라임 위 글자, 야간 기본 배경</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-dark-surface)"></i></td><td>Surface/RaisedInverse</td><td><code>#20221E</code></td><td><code>--color-dark-surface</code></td><td>야간 보조 버튼, 핫스팟, 어두운 강조 표면</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-muted)"></i></td><td>Text/Muted</td><td><code>#545B50</code></td><td><code>--color-muted</code> · <code>--보조글</code></td><td>밝은 배경 설명, 가격, 상품 메타</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-muted-inverse)"></i></td><td>Text/MutedInverse</td><td><code>#C6CABD</code></td><td><code>--color-muted-inverse</code></td><td>어두운 배경 설명, 가격, 푸터 주석</td></tr>
+    </table>
+
+    <h3>선 · 오류</h3>
+    <table>
+        <tr><th>색</th><th>피그마 이름</th><th>HEX</th><th>css 변수</th><th>어디에</th></tr>
+        <tr><td><i class="색칸" style="background:var(--color-border)"></i></td><td>Border/Subtle</td><td><code>#D4D7CB</code></td><td><code>--color-border</code> · <code>--구분선</code></td><td>밝은 화면 카드 테두리, 구분선</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-border-dark)"></i></td><td>Border/Inverse</td><td><code>#373D31</code></td><td><code>--color-border-dark</code></td><td>야간 메뉴, 어두운 섹션 구분선</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-border-strong)"></i></td><td>Border/Strong</td><td><code>#85897B</code></td><td><code>--color-border-strong</code> · <code>--버튼선</code></td><td>핫스팟, 윤곽이 필요한 버튼 테두리</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-error)"></i></td><td>Status/ErrorText</td><td><code>#9D2523</code></td><td><code>--color-error</code></td><td>사이즈 안 골랐을 때 경고 글자, 아이콘</td></tr>
+        <tr><td><i class="색칸" style="background:var(--color-error-surface)"></i></td><td>Status/ErrorSurface</td><td><code>#FFF0EE</code></td><td><code>--color-error-surface</code></td><td>사이즈 안 골랐을 때 경고 배경</td></tr>
+    </table>
+
+    <h3>피그마 Color System에 없는 것 <span class="딱지 확인">팀 확인</span></h3>
+    <table>
+        <tr><th>색</th><th>HEX</th><th>css 변수</th><th>상황</th></tr>
+        <tr><td><i class="색칸" style="background:var(--color-surface-strong)"></i></td><td><code>#DEE3DA</code></td><td><code>--color-surface-strong</code></td><td>변수 목록엔 없는데 홈 추천 순위 배지(RANK 01~03) 배경에 쓰임. 남겨둘지 정하기</td></tr>
+        <tr><td><i class="색칸" style="background:var(--초점)"></i></td><td><code>#2359AC</code></td><td><code>--초점</code></td><td>키보드 이동 표시. 피그마엔 없음 (화면 그림엔 원래 안 나오는 값)</td></tr>
+    </table>
+    <p class="메모">피그마 메모: Hover는 가이드 색으로만 등록했고 화면에 새 Hover 동작은 안 넣음. 사진·그림자·그라데이션은 색 변수 범위에서 뺌.</p>
+</section>
+
+
+<!-- ───────── 02 글자 ───────── -->
+<section id="글자">
+    <h2><small>02</small>글자</h2>
+    <p>홈 · Day 글자 213개, 목록 · 상세 글자 547개를 하나씩 눌러서 읽고 같은 모양끼리 묶었어요. 크기 / 줄 높이 순서. 글꼴은 세 개만 써요. 아래 표 중 공통 변수 표 밑은 홈 화면 값 그대로예요.</p>
+
+    <table>
+        <tr><th>글꼴</th><th>css 변수</th><th>쓰는 굵기</th><th>어디에</th></tr>
+        <tr><td style="font:italic 800 22px/28px var(--제목글꼴)">Barlow Condensed</td><td><code>--제목글꼴</code></td><td>800 Italic</td><td>큰 영어 제목, 모델명</td></tr>
+        <tr><td style="font:700 18px/28px var(--글꼴)">Noto Sans KR</td><td><code>--글꼴</code></td><td>400 · 500 · 700 (500은 한 곳)</td><td>한글 전부, 버튼, 본문</td></tr>
+        <tr><td style="font:500 16px/28px var(--숫자글꼴)">Roboto Mono</td><td><code>--숫자글꼴</code></td><td>500 (600 한 곳)</td><td>가격, 번호 라벨, 작은 영어 라벨</td></tr>
+    </table>
+
+    <h3>공통 글자 변수 (common.css)</h3>
+    <p>홈, 목록, 상세에서 여러 번 나온 것만 변수로 만들었어요. <code class="코드">font: var(--글자본문);</code> 한 줄로 써요. 화면마다 다른 큰 제목은 각자 영역 css에 피그마 값 그대로.</p>
+    <table>
+        <tr><th>변수</th><th>값</th><th>견본</th><th>어디에</th></tr>
+        <tr><td><code>--글자상품이름</code></td><td><code>italic 800 29/33 · Barlow</code></td><td><div class="견본" style="font:var(--글자상품이름)">Glide 01</div></td><td>카드 영어 상품 이름 (홈, 목록)</td></tr>
+        <tr><td><code>--글자작은제목</code></td><td><code>700 20/30</code></td><td><div class="견본" style="font:var(--글자작은제목)">처음에는 어떤 용품이 필요할까요?</div></td><td>작은 제목 (홈, 가이드 창)</td></tr>
+        <tr><td><code>--글자메뉴</code></td><td><code>700 16/24</code></td><td><div class="견본" style="font:var(--글자메뉴)">러닝 용품 · 러닝화 찾기</div></td><td>상단 메뉴</td></tr>
+        <tr><td><code>--글자본문</code></td><td><code>400 16/24</code></td><td><div class="견본" style="font:var(--글자본문)">첫 러닝에 필요한 신발과 의류를 골라 보세요.</div></td><td>기본 글 (body에 들어가 있음)</td></tr>
+        <tr><td><code>--글자버튼</code></td><td><code>700 15/23</code></td><td><div class="견본" style="font:var(--글자버튼)">장바구니에 담기</div></td><td>버튼, 선택지</td></tr>
+        <tr><td><code>--글자필터</code></td><td><code>700 14/21</code></td><td><div class="견본" style="font:var(--글자필터)">시간대 해제</div></td><td>필터 버튼, 작은 링크 (.버튼에 들어가 있음)</td></tr>
+        <tr><td><code>--글자작은본문</code></td><td><code>400 14/21</code></td><td><div class="견본" style="font:var(--글자작은본문)">포장도로 · 적당한 쿠션</div></td><td>설명 글 (홈 14/20 → 21로 맞춤)</td></tr>
+        <tr><td><code>--글자배지</code></td><td><code>700 13/20</code></td><td><div class="견본" style="font:var(--글자배지)">BEST</div></td><td>배지, 작은 버튼</td></tr>
+        <tr><td><code>--글자라벨</code></td><td><code>500 14/21 · Mono</code></td><td><div class="견본" style="font:var(--글자라벨)">01 / PRODUCT VIEW</div></td><td>작은 영어 라벨</td></tr>
+    </table>
+
+    <h3>큰 제목 (Barlow Condensed 800 Italic)</h3>
+    <table>
+        <tr><th>단계</th><th>크기 / 줄 높이 / 자간</th><th>견본</th><th>css로 쓰면</th><th>어디에</th></tr>
+        <tr><td>배너 제목</td><td><code>146 / 126 / -2px</code></td><td class="어두운칸"><div class="견본" style="font:italic 800 146px/126px var(--제목글꼴);letter-spacing:-2px">DAY RUN</div></td><td><code class="쓰는법">font: italic 800 146px/126px var(--제목글꼴); letter-spacing: -2px;</code></td><td>H01</td></tr>
+        <tr><td>섹션 큰 제목</td><td><code>64 / 63 / -0.7px</code></td><td><div class="견본" style="font:italic 800 64px/63px var(--제목글꼴);letter-spacing:-0.7px">SHOE FINDER</div></td><td><code class="쓰는법">font: italic 800 64px/63px var(--제목글꼴); letter-spacing: -0.7px;</code></td><td>H03</td></tr>
+        <tr><td>섹션 제목</td><td><code>52 / 63 / -0.7px</code></td><td><div class="견본" style="font:italic 800 52px/63px var(--제목글꼴);letter-spacing:-0.7px">달리는데 필요한 것만.</div></td><td><code class="쓰는법">font: italic 800 52px/63px var(--제목글꼴); letter-spacing: -0.7px;</code></td><td>H04, H05</td></tr>
+        <tr><td>모델명</td><td><code>29 / 33</code></td><td><div class="견본" style="font:italic 800 29px/33px var(--제목글꼴)">Terra Soft 01</div></td><td><code class="쓰는법">font: italic 800 29px/33px var(--제목글꼴);</code></td><td>H04 추천 카드</td></tr>
+    </table>
+
+    <h3>한글 (Noto Sans KR)</h3>
+    <table>
+        <tr><th>단계</th><th>굵기 · 크기 / 줄 높이</th><th>견본</th><th>css로 쓰면</th><th>어디에</th></tr>
+        <tr><td>배너 부제</td><td><code>700 · 30 / 41 · -0.7px</code></td><td class="어두운칸"><div class="견본" style="font:700 30px/41px var(--글꼴);letter-spacing:-0.7px">첫 러닝, 내 페이스로.</div></td><td><code class="쓰는법">font: 700 30px/41px var(--글꼴); letter-spacing: -0.7px;</code></td><td>H01</td></tr>
+        <tr><td>한글 섹션 제목</td><td><code>700 · 28 / 36 · -0.8px</code></td><td><div class="견본" style="font:700 28px/36px var(--글꼴);letter-spacing:-0.8px">주간 추천</div></td><td><code class="쓰는법">font: 700 28px/36px var(--글꼴); letter-spacing: -0.8px;</code></td><td>H02</td></tr>
+        <tr><td>작은 제목</td><td><code>700 · 20 / 30</code></td><td><div class="견본" style="font:700 20px/30px var(--글꼴)">내 러닝 조건</div></td><td><code class="쓰는법">font: 700 20px/30px var(--글꼴);</code></td><td>H03, 가이드 창</td></tr>
+        <tr><td>카드 이름</td><td><code>700 · 18 / 25</code></td><td><div class="견본" style="font:700 18px/25px var(--글꼴)">에어 플로우 티</div></td><td><code class="쓰는법">font: 700 18px/25px var(--글꼴);</code></td><td>H05 카드</td></tr>
+        <tr><td>메뉴</td><td><code>700 · 16 / 24</code></td><td><div class="견본" style="font:700 16px/24px var(--글꼴)">러닝 용품 · 러닝화 찾기 · 입문 가이드</div></td><td><code class="쓰는법">font: 700 16px/24px var(--글꼴);</code></td><td>C01</td></tr>
+        <tr><td>본문</td><td><code>400 · 16 / 24</code></td><td><div class="견본" style="font:400 16px/24px var(--글꼴);color:var(--보조글)">첫 러닝에 필요한 신발과 의류, 액세서리를 골라 보세요.</div></td><td><code class="쓰는법">font: 400 16px/24px var(--글꼴); color: var(--보조글);</code></td><td>섹션 설명</td></tr>
+        <tr><td>선택지 · 질문</td><td><code>700 · 15 / 23</code></td><td><div class="견본" style="font:700 15px/23px var(--글꼴)">포장도로 · 어디에서 달릴까요?</div></td><td><code class="쓰는법">font: 700 15px/23px var(--글꼴);</code></td><td>H03, 헤더 아이콘 글자</td></tr>
+        <tr><td>작은 본문</td><td><code>400 · 14 / 20</code></td><td><div class="견본" style="font:400 14px/20px var(--글꼴);color:var(--보조글)">첫 러닝을 위한 데일리 슈즈</div></td><td><code class="쓰는법">font: 400 14px/20px var(--글꼴); color: var(--보조글);</code></td><td>카드 설명, 바로가기</td></tr>
+        <tr><td>작은 링크</td><td><code>700 · 14 / 21</code></td><td><div class="견본" style="font:700 14px/21px var(--글꼴)">상품 상세 보기 ↗</div></td><td><code class="쓰는법">font: 700 14px/21px var(--글꼴);</code></td><td>H04 카드</td></tr>
+        <tr><td>버튼 글자</td><td><code>700 · 13 / 20</code></td><td><div class="견본" style="font:700 13px/20px var(--글꼴)">내 러닝화 찾기 ↓</div></td><td><code class="쓰는법">font: 700 13px/20px var(--글꼴);</code></td><td>배너·섹션 버튼</td></tr>
+        <tr><td>도움말</td><td><code>400 · 13 / 19</code></td><td><div class="견본" style="font:400 13px/19px var(--글꼴);color:var(--보조글)">신발 위의 ＋를 눌러 원하는 질문으로 가요</div></td><td><code class="쓰는법">font: 400 13px/19px var(--글꼴); color: var(--보조글);</code></td><td>H03</td></tr>
+        <tr><td>아주 작은 글</td><td><code>400 · 12 / 17</code></td><td><div class="견본" style="font:400 12px/17px var(--글꼴);color:var(--보조글)">추천은 선택한 네 가지 조건 기준</div></td><td><code class="쓰는법">font: 400 12px/17px var(--글꼴); color: var(--보조글);</code></td><td>H04 안내</td></tr>
+    </table>
+
+    <h3>숫자 · 라벨 (Roboto Mono 500)</h3>
+    <table>
+        <tr><th>단계</th><th>크기 / 줄 높이 / 자간</th><th>견본</th><th>css로 쓰면</th><th>어디에</th></tr>
+        <tr><td>바로가기 라벨</td><td><code>15 / 21</code></td><td><div class="견본" style="font:500 15px/21px var(--숫자글꼴)">GEAR · FINDER · GUIDE</div></td><td><code class="쓰는법">font: 500 15px/21px var(--숫자글꼴);</code></td><td>바로가기</td></tr>
+        <tr><td>가격</td><td><code>14 / 20</code></td><td><div class="견본" style="font:500 14px/20px var(--숫자글꼴)">₩189,000</div></td><td><code class="쓰는법">font: 500 14px/20px var(--숫자글꼴);</code></td><td>H05 카드</td></tr>
+        <tr><td>작은 가격</td><td><code>13 / 20</code></td><td><div class="견본" style="font:500 13px/20px var(--숫자글꼴);color:var(--보조글)">49,000원</div></td><td><code class="쓰는법">font: 500 13px/20px var(--숫자글꼴); color: var(--보조글);</code></td><td>H02</td></tr>
+        <tr><td>섹션 번호</td><td><code>12 / 17 / 1.4~1.8px</code></td><td><div class="견본" style="font:500 12px/17px var(--숫자글꼴);letter-spacing:1.5px;color:var(--color-olive)">02 / THE FIT LAB</div></td><td><code class="쓰는법">font: 500 12px/17px var(--숫자글꼴); letter-spacing: 1.5px; color: var(--color-olive);</code></td><td>섹션 위 작은 라벨</td></tr>
+        <tr><td>분류 라벨</td><td><code>10 / 14</code></td><td><div class="견본"><span class="피그마분류">01 / SHOES</span></div></td><td><code class="쓰는법">font: 500 10px/14px var(--숫자글꼴);</code></td><td>H05 사진 위</td></tr>
+    </table>
+    <p class="메모">Barlow Condensed엔 한글이 없어서 "달리는데 필요한 것만." 같은 한글 제목은 다른 글꼴(Noto)로 그려지고 기울임도 브라우저가 흉내 낸 거예요. 피그마 화면이랑 조금 다르게 보일 수 있음 <span class="딱지 확인">팀 확인</span></p>
+    <p class="메모">줄 높이는 피그마 값 그대로 (63, 41, 25, 23 처럼 4 단위 아닌 것도 있음). 섹션 번호 자간은 1.4 / 1.5 / 1.6 / 1.8px로 조금씩 다른데 1.5px로 맞춰도 눈으로는 거의 같음 <span class="딱지 확인">팀 확인</span></p>
+</section>
+
+
+<!-- ───────── 03 간격 · 폭 ───────── -->
+<section id="간격">
+    <h2><small>03</small>간격 · 폭</h2>
+    <p>common.css 간격 변수는 8 단위 네 개. 피그마 홈 화면에서 실제로 보인 값도 같이 적어요.</p>
+    <table>
+        <tr><th>변수</th><th>값</th><th>크기</th><th>피그마에서 보인 곳</th></tr>
+        <tr><td><code>--간격1</code></td><td>8px</td><td><i class="막대" style="width:8px"></i></td><td>섹션 제목 묶음 안 (Gear title gap 8)</td></tr>
+        <tr><td><code>--간격2</code></td><td>16px</td><td><i class="막대" style="width:16px"></i></td><td>입문 장비 카드 사이 16, 버튼 좌우 안쪽 16</td></tr>
+        <tr><td><code>--간격3</code></td><td>24px</td><td><i class="막대" style="width:24px"></i></td><td>입문 장비 제목 ↔ 카드 줄 24</td></tr>
+        <tr><td><code>--간격4</code></td><td>32px</td><td><i class="막대" style="width:32px"></i></td><td>다른 내용 묶음 사이</td></tr>
+    </table>
+    <p class="메모">변수 말고 피그마에 나온 값: 버튼 안 아이콘 사이 10, 선택지 사이 6, 카드 사진 ↔ 이름 11, 질문 묶음 사이 14, 배너 제목 묶음 19. 각자 영역 css에서 그대로 써도 됨.</p>
+
+    <h3>섹션 틀 (1440 기준)</h3>
+    <table>
+        <tr><th>항목</th><th><span class="딱지 피그마">피그마</span></th><th><span class="딱지 코드">지금 코드</span></th></tr>
+        <tr><td>양옆 여백</td><td>64px (1440에서 본문 폭 1312)</td><td><code>--여백: 64px</code> (작은 화면은 나중에)</td></tr>
+        <tr><td>섹션 위아래 안쪽</td><td>56px (입문 장비 섹션)</td><td>각자 영역 css</td></tr>
+        <tr><td>섹션 위 구분선</td><td>1px Border/Subtle</td><td>각자 영역 css</td></tr>
+        <tr><td>헤더 높이</td><td>76px, 배경 Canvas, 좌우 64, 아래 선 1px</td><td><code>--상단높이: 76px</code></td></tr>
+    </table>
+</section>
+
+
+<!-- ───────── 04 버튼 ───────── -->
+<section id="버튼">
+    <h2><small>04</small>버튼</h2>
+    <p>위 줄은 피그마 버튼을 그대로 옮긴 견본, 아래 줄은 지금 common.css <code class="코드">.버튼</code> 클래스로 그린 거예요. 12/22에 피그마 목록·상세 버튼 기준으로 맞춤.</p>
+
+    <h3><span class="딱지 피그마">피그마</span> 홈 · Day 버튼</h3>
+    <div class="견본줄">
+        <figure><span class="피그마버튼 연두">주간 러닝 용품 보기 →</span><figcaption>연두 · 높이 40 · 모서리 5 · 안쪽 10/16<br><code class="쓰는법">background: var(--강조); color: var(--글자);</code></figcaption></figure>
+        <figure><span class="피그마버튼 진한">내 러닝화 찾기 ↓</span><figcaption>진한 · 높이 42 · 선 1 Border/Strong<br><code class="쓰는법">background: var(--color-dark-surface); border-color: var(--버튼선);</code></figcaption></figure>
+        <figure><span class="피그마버튼 검정">러닝 용품 전체 보기 ↗</span><figcaption>검정 · 높이 42 · 선 1 Ink<br><code class="쓰는법">background: var(--글자); color: var(--흰색);</code></figcaption></figure>
+    </div>
+    <div class="견본줄">
+        <figure><span class="피그마선택지">포장도로</span><figcaption>선택지 · 43 · Surface/Subtle + Border/Subtle<br><code class="쓰는법">background: var(--color-surface); border-color: var(--구분선);</code></figcaption></figure>
+        <figure><span class="피그마배지">추천 01</span><figcaption>순위 배지 · 34 · #DEE3DA<br><code class="쓰는법">background: var(--color-surface-strong);</code></figcaption></figure>
+        <figure><span class="피그마분류">01 / SHOES</span><figcaption>분류 라벨 · 24 · Canvas<br><code class="쓰는법">background: var(--바탕); font-family: var(--숫자글꼴);</code></figcaption></figure>
+    </div>
+    <div class="견본줄">
+        <figure><span class="피그마버튼 결과">추천 러닝화 3켤레 보기 ↓</span><figcaption>결과 보기 · 폭 449 · 높이 46 · 안쪽 12/16<br><code class="쓰는법">background: var(--강조);</code></figcaption></figure>
+    </div>
+    <p class="메모">버튼 모서리는 전부 5px. 고른 상태는 목록 필터·상세 사이즈 둘 다 흰 바탕 + 회색 테두리 그대로 + 테두리 안쪽 아래 4px 연두(#B6DA2F) 밑줄 (밑줄은 버튼 모서리 따라 잘림, 12/23 수정). 검정 버튼(러닝 용품 전체 보기, 닫기 등)은 공통 클래스 없이 각자 만들고 나중에 합치기로 함.</p>
+
+    <h3><span class="딱지 코드">지금 코드</span> common.css .버튼</h3>
+    <div class="견본줄">
+        <figure><a class="버튼" href="#버튼">기본 .버튼</a><figcaption>높이 40 · 모서리 5 · 700 14/21<br><code class="쓰는법">--버튼높이 · --color-surface · --구분선</code></figcaption></figure>
+        <figure><a class="버튼 버튼--강조" href="#버튼" style="min-height:46px">.버튼--강조</a><figcaption>연두 · 높이는 각자 (여기선 46)<br><code class="쓰는법">--강조 · Hover --color-lime-hover</code></figcaption></figure>
+        <figure><button class="버튼" type="button" aria-pressed="true">고른 버튼</button><figcaption>aria-pressed="true"<br><code class="쓰는법">흰 바탕 + 회색 테두리 + 안쪽 밑줄 4px</code></figcaption></figure>
+        <figure><button class="버튼 버튼--옵션" type="button">255</button> <button class="버튼 버튼--옵션" type="button" aria-pressed="true">260</button><figcaption>.버튼--옵션 · 75 x 40 · 400 15/23<br><code class="쓰는법">고르면 700 + 밑줄</code></figcaption></figure>
+        <figure><button class="버튼" type="button" disabled>못 누름</button><figcaption>disabled<br><code class="쓰는법">--바탕 · --구분선 · --보조글</code></figcaption></figure>
+    </div>
+    <p class="메모">마우스 올리면 테두리 진하게 (연두는 BrandHover), Tab 키로 오면 파란 바깥 선 (<code class="코드">--초점</code>). 여기서 직접 눌러 볼 수 있어요.</p>
+</section>
+
+
+<!-- ───────── 05 카드 · 사진 칸 ───────── -->
+<section id="카드">
+    <h2><small>05</small>카드 · 사진 칸</h2>
+
+    <h3><span class="딱지 피그마">피그마</span> 입문 장비 카드 (H05)</h3>
+    <div class="견본줄">
+        <div class="장비카드">
+            <div class="사진칸">
+                <img src="../../km01-project/public/images/item/1.webp" alt="">
+                <span class="피그마분류">01 / SHOES</span>
+            </div>
+            <div>
+                <strong>Surge 01</strong>
+                <p>첫 러닝을 위한 데일리 슈즈</p>
+                <span>₩189,000</span>
+            </div>
+        </div>
+    </div>
+    <table>
+        <tr><th>부분</th><th>값</th><th>css로 쓰면</th></tr>
+        <tr><td>카드</td><td>폭 316 (1312 / 4줄, 사이 16), 사진 ↔ 글 11</td><td><code class="쓰는법">gap: 11px; (줄 사이 gap: var(--간격2))</code></td></tr>
+        <tr><td>사진 칸</td><td>316 x 224 (정사각형 아님), 배경 Surface/Subtle, 선 1 Border/Subtle, 모서리 5</td><td><code class="쓰는법">background: var(--color-surface); border: 1px solid var(--구분선); border-radius: 5px;</code></td></tr>
+        <tr><td>분류 라벨</td><td>사진 칸 왼쪽 위, Canvas 배경, Roboto Mono 10/14</td><td><code class="쓰는법">background: var(--바탕); font: 500 10px/14px var(--숫자글꼴);</code></td></tr>
+        <tr><td>이름 · 설명 · 가격</td><td>Noto 700 18/25 · Noto 400 14/20 Muted · Roboto Mono 500 14/20</td><td><code class="쓰는법">var(--글꼴) · 설명 color: var(--보조글) · 가격 var(--숫자글꼴)</code></td></tr>
+    </table>
+    <p class="메모">사진은 지금 저장소 임시 사진이에요. 피그마 이름(Surge 01)은 새 에셋 이름 기준이라 items.js 이름(Ghost Max 3)이랑 아직 달라요.</p>
+
+    <h3>사진 칸 공통 규칙 <span class="딱지 확인">팀 확인</span></h3>
+    <p class="메모">새 에셋이 main에 합쳐지면 정하기. 새 사진은 배경 없음 + 그림자 포함이라 칸 배경색만 깔고 <code class="코드">object-fit: contain</code>으로 넣으면 됨. 비율은 신발 1672 x 984, 용품 418 x 418 두 종류.</p>
+</section>
+
+
+<!-- ───────── 06 맞춰야 할 것 ───────── -->
+<section id="차이">
+    <h2><small>06</small>맞춰야 할 것</h2>
+    <p>피그마랑 지금 코드가 다른 곳이에요. 버튼·헤더·여백·글꼴은 12/22에 피그마대로 맞췄고, 남은 것만 적어둠.</p>
+    <table class="차이">
+        <tr><th>항목</th><th>피그마</th><th>지금 코드</th><th>파일 · 담당</th></tr>
+        <tr><td>오류 글자색</td><td>변수 #9D2523 / 상세 화면 실제 #A53416</td><td>--color-error #9D2523</td><td>디자이너 확인</td></tr>
+        <tr><td>검정 버튼</td><td>여러 영역 (Ink 바탕)</td><td>공통 클래스 없음, 각자 만들기</td><td>나중에 팀이 합치기</td></tr>
+        <tr><td>작은 화면 여백</td><td>Mobile 프레임 확인 필요</td><td>64px 그대로</td><td>common.css · WJ</td></tr>
+        <tr><td>Hover</td><td>새 Hover 동작 없음 (BrandHover는 가이드 색)</td><td>테두리 진하게, 연두는 BrandHover</td><td>팀 확인</td></tr>
+        <tr><td>비활성 버튼</td><td>없음</td><td>흐리게 (--바탕, --보조글)</td><td>팀 확인</td></tr>
+        <tr><td>입문 장비 분류 라벨</td><td>사진 위 01 / SHOES, 02 / APPAREL, 03 / ACCESSORIES, 04 / EYEWEAR</td><td>아직 없음 (items.js에 영어 분류 값 없음)</td><td>StarterGear · WJ (데이터 정하기)</td></tr>
+        <tr><td>야간 입문 장비 상품</td><td>홈 · Night도 주간이랑 같은 4개 (레이어 이름 Day gear assortment)</td><td>예전 야간 순서 그대로</td><td>디자이너 확인</td></tr>
+        <tr><td>모바일 배치</td><td>Mobile 402 프레임</td><td>아직 안 함 (1440 기준만)</td><td>반응형 때</td></tr>
+        <tr><td>피그마에 없는 것</td><td>키보드 초점 선, 못 누르는 버튼, 마우스 올림</td><td>--초점, :disabled, Hover 테두리</td><td>팀 확인 (접근성 때문에 둠)</td></tr>
+        <tr><td>화면 대표 제목</td><td>목록 ALL GEAR 78/88, 상세 Glide 01 67/76</td><td>각자 피그마 값</td><td>디자이너 확인 (같은 단계로 맞출지)</td></tr>
+        <tr><td>한글 섹션 제목</td><td>홈 주간 추천 28/36, 상세 함께 쓰기 좋은 용품 32/48</td><td>각자 피그마 값</td><td>디자이너 확인</td></tr>
+        <tr><td>한글 카드 이름</td><td>홈 입문 장비 18/25, 목록 · 상세 21/32</td><td>각자 피그마 값</td><td>디자이너 확인 (ItemCard 표시형태별인지)</td></tr>
+        <tr><td>홈 영어 섹션 제목 행간</td><td>SHOE FINDER 64/63, 섹션 52/63 (행간이 둘 다 63)</td><td>각자 피그마 값</td><td>디자이너 확인 (복사 흔적 같음)</td></tr>
+        <tr><td>홈 행간 비율</td><td>홈 1.4배 (18/25, 13/19), 목록 · 상세 1.5배</td><td>공통 변수는 1.5배로</td><td>디자이너 확인</td></tr>
+    </table>
+</section>
+
+
+<!-- ───────── 07 쓰는 규칙 ───────── -->
+<section id="규칙">
+    <h2><small>07</small>쓰는 규칙</h2>
+    <table>
+        <tr><th>규칙</th><th>예시</th></tr>
+        <tr><td>색은 HEX 직접 쓰지 말고 변수로</td><td><code>color: var(--글자);</code> · <code>background: var(--color-surface);</code></td></tr>
+        <tr><td>팀원 이름 변수 먼저, 없으면 --color-* </td><td><code>--강조 --바탕 --흰색 --글자 --보조글 --구분선 --버튼선</code></td></tr>
+        <tr><td>글꼴도 변수로</td><td><code>font: italic 800 52px/63px var(--제목글꼴);</code></td></tr>
+        <tr><td>글자 크기는 02 표에서 고르기</td><td>없는 크기 필요하면 WJ한테 말하기</td></tr>
+        <tr><td>버튼은 .버튼 클래스부터</td><td>높이·글자 크기 다르면 영역 css에서 덧씌우기</td></tr>
+        <tr><td>피그마 숫자 옮길 때</td><td>W/H는 padding 포함 (border-box). 테두리 있으면 padding에서 1 빼기 (10 + 선 1 → padding 9px)</td></tr>
+        <tr><td>밝은 연두 위 글자는 진한 색</td><td>연두 배경 + <code>--글자</code></td></tr>
+        <tr><td>Night 바뀌어도 본문·헤더는 흰색 유지</td><td>배너 사진·문구, 추천, 입문 장비만 교체</td></tr>
+    </table>
+    <p class="메모">이 페이지 값 바꾸고 싶으면 common.css 먼저 바꾸기. 견본은 common.css를 그대로 불러와서 자동으로 따라와요.</p>
+</section>
+
+</main>
+
+<script>
+    // 지금 값 칸 : common.css 변수 값을 읽어서 글자로 보여주기
+    const 루트 = getComputedStyle(document.documentElement);
+    document.querySelectorAll("[data-var]").forEach(function (칸) {
+        const 값 = 루트.getPropertyValue(칸.dataset.var).trim();
+        칸.querySelector("b").textContent = 값 || "(없음)";
+    });
+</script>
+</body>
+</html>

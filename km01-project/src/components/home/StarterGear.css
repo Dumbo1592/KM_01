@@ -1,47 +1,119 @@
 /* H05 입문 장비 · 담당 WJ · 공통 값은 src/styles/common.css 참고
-   1440px 기준 · 제목(왼쪽)과 조작 버튼(오른쪽) 한 줄 · 아래 카드 4개, 간격 16px
-   카드 사진은 정사각형, 사진 아래 12px부터 이름과 가격 */
+   피그마 홈 · Day > Starter gear 값 그대로 (1440 기준)
+
+   입문장비 (섹션)
+   ├ 설명칸
+   │ ├ 제목칸 : 섹션명 · 제목 · 소개
+   │ └ 전체보기버튼
+   └ 카드모음 : 상품카드 4개
+
+   설명칸, 카드모음에 .화면폭 → 내용은 1440 안, 섹션 배경은 화면 끝까지 */
+
+
+/* ───────── 섹션 ───────── */
+/* 배경 Canvas, 위 선 1px, 위아래 56, 설명칸이랑 카드모음 사이 24 */
 .입문장비 {
-  padding-block: var(--간격3);
-}
-.입문장비-머리 {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--간격2);
-  margin-bottom: var(--간격3);
-}
-.입문장비-머리 h2 {
-  font: italic 800 48px/48px var(--제목글꼴);
-}
-.입문장비-조작 {
-  display: flex;
-  align-items: center;
-  gap: var(--간격2);
-}
-.입문장비-조작 .버튼 {
-  min-height: var(--강조높이);
-}
-.입문장비-화살표 {
-  width: 48px;
-  padding: 0;
-}
-.입문장비-레일 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--간격2);
-}
-.입문장비 .상품카드 {
-  gap: 12px;
-}
-.입문장비 .상품카드 img {
-  aspect-ratio: 1 / 1;
+  flex-direction: column;
+  gap: 24px;
+
+  padding-block: 56px;
+
+  background: var(--바탕);
+  border-top: 1px solid var(--구분선);
 }
 
-/* 작은 화면 · 2개 노출 */
-@media (max-width: 767px) {
-  .입문장비-레일 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
+/* ───────── 설명칸 ───────── */
+/* 왼쪽 제목칸, 오른쪽 전체보기버튼 */
+.입문장비__설명칸 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 제목칸 : 섹션명, 제목, 소개 위아래로 8씩 */
+.입문장비__제목칸 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 섹션명 : 04 / THE GEAR RAIL */
+.입문장비__섹션명 {
+  color: var(--보조글);
+  font: 500 12px/17px var(--숫자글꼴);
+  letter-spacing: 1.4px;
+}
+
+/* 제목 : 달리는데 필요한 것만. */
+.입문장비__제목 {
+  font: italic 800 52px/63px var(--제목글꼴);
+  letter-spacing: -0.8px;
+}
+
+/* 소개 : 첫 러닝에 필요한 ~ */
+.입문장비__소개 {
+  color: var(--보조글);
+}
+
+/* 전체보기버튼 : 검정 버튼 158 x 42 (안쪽 10 / 16 + 선 1) */
+.입문장비__전체보기버튼 {
+  padding: 10px 16px;
+
+  color: var(--흰색);
+  background: var(--글자);
+  border-color: var(--글자);
+
+  font: var(--글자배지);
+}
+
+
+/* ───────── 카드모음 ───────── */
+/* 카드 4개, 사이 16 (1312 = 316 x 4 + 16 x 3) */
+.입문장비__카드모음 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+
+/* ───────── 상품카드 (기어 레일만 다른 것) ───────── */
+/* 기본 모양은 ItemCard.css (목록 카드), 피그마 Starter gear 카드 316 x 308 이랑 다른 것만 덮어씀
+   디자이너한테 목록 카드랑 맞춰도 되는지 물어보는 중 → 맞추면 여기 지우기 */
+
+/* 글자끼리 4, 아래 24 비워서 가격 자리 (4 + 가격 20) */
+.입문장비__카드모음 .상품카드 {
+  position: relative;
+  gap: 4px;
+  padding-bottom: 24px;
+}
+/* 사진칸 316 x 224, 선 1px, 안에 사진 258 x 174 가운데, 이름이랑 사이 11 (7 + 4) */
+.입문장비__카드모음 .상품카드__사진칸 {
+  aspect-ratio: 316 / 224;
+  padding: 24px 28px; /* (224-174)/2 - 선 1, (316-258)/2 - 선 1 */
+  margin-bottom: 7px;
+  border: 1px solid var(--구분선);
+}
+/* 이름 → 설명 → 가격 순서
+   제목줄엔 이름만 남기고, 가격은 카드 맨 아래로 (position absolute) */
+.입문장비__카드모음 .상품카드__제목줄 {
+  min-height: 0;
+}
+/* 이름 : 한글 영문 둘 다 700 18/25 */
+.입문장비__카드모음 .상품카드__이름,
+.입문장비__카드모음 .상품카드__이름--영문 {
+  font: 700 18px/25px var(--글꼴);
+}
+.입문장비__카드모음 .상품카드__설명 {
+  margin-top: 0;
+  font: 400 14px/20px var(--글꼴);
+}
+/* 가격 : 숫자 글꼴 500 14/20 (피그마는 ₩189,000, 지금은 원으로 통일) */
+.입문장비__카드모음 .상품카드__가격 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin-top: 0;
+  font: 500 14px/20px var(--숫자글꼴);
 }
