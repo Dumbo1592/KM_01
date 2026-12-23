@@ -23,7 +23,7 @@ const 뒤꿈치글자 = { 자유롭게: "자유로운 착용감", 든든하게: 
 export default function ItemCard({ 상품정보, 배지, 특징, 평점, 설명 }) {
   // 상품정보에서 항상 쓰는 것만 꺼내기 (구조분해)
   const { id, name, category, imageUrl, description, price } = 상품정보;
-  // 러닝화는 이름이 영문이라 영문 제목 글꼴
+  // 러닝화는 이름이 영문이라 영문 제목 글꼴, 사진도 가로로 길어서 사진칸 여백이 다름
   const 러닝화 = category === "러닝화";
 
   // 특징 줄
@@ -44,7 +44,7 @@ export default function ItemCard({ 상품정보, 배지, 특징, 평점, 설명 
 
   return (
     <Link to={"/items/" + id} className="상품카드">
-      <div className="상품카드__사진칸">
+      <div className={러닝화 ? "상품카드__사진칸 상품카드__사진칸--러닝화" : "상품카드__사진칸"}>
         <img src={imageUrl} alt={name} />
         {배지 && 상품정보.배지 && <span className="상품카드__배지">{상품정보.배지}</span>}
       </div>
