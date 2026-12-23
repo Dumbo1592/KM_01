@@ -1,24 +1,27 @@
-/* D03 상품 정보와 함께 쓰기 · 담당 WJ · 공통 값은 src/styles/common.css 참고 */
+/* D03 상품 정보 · 배송 및 반품 · 함께 쓰기 · 담당 WJ · 공통 값은 src/styles/common.css 참고 */
 /* 피그마 Drift 01 상세 > 상품 정보부터 푸터까지 */
 
 /* ───────── 상품정보 : 1312 x 176 ───────── */
+/* 피그마는 섹션마다 맨 위에 회색 선 (의류는 사용 팁 다음에 배송이 와서 위쪽 선이어야 맞음) */
 .상품정보__안 {
     display: flex;
     min-height: 176px;
-    border-bottom: 1px solid var(--구분선);   /* 아래 줄 #D4D7CB */
+    border-top: 1px solid var(--구분선);   /* 위 줄 #D4D7CB */
 }
 
 /* 왼쪽 제목칸 : 405 폭, 오른쪽 끝에 세로선 */
 .상품정보__제목칸 {
     width: 405px;
     flex-shrink: 0;
-    padding-top: 54px;   /* 라벨 위 */
+    padding-top: 53px;   /* 라벨 위 (54 - 위 선 1) */
 }
 
 .상품정보__라벨 {
     margin-bottom: 5px;   /* 라벨 → 제목 (80 - 54 - 21) */
     font: var(--글자라벨);   /* Roboto Mono 500 14/21 */
+    white-space: pre;   /* 띄어쓰기 여러 칸 그대로 (피그마 / 양옆 3칸) */
 }
+/* 띄어쓰기 3칸 썼는데 화면엔 왜 한 칸? → 글자엔 3칸 그대로 있는데, 화면에 그릴 때 기본(normal)이 여러 칸을 한 칸으로 합침. pre 쓰면 친 그대로 나옴 (AI 사용) */
 
 .상품정보__제목 {
     font: 700 28px/42px var(--글꼴);
@@ -32,7 +35,7 @@
 
     align-self: flex-start;
     min-height: 124px;
-    margin-top: 26px;
+    margin-top: 25px;   /* 세로선 위 (26 - 위 선 1) */
     padding-left: 32px;   /* 세로선 → 표 (438 - 406) */
     border-left: 1px solid var(--구분선);
 }
@@ -49,6 +52,44 @@
 
 .상품정보__값 {
     font: var(--글자본문);   /* 400 16/24 */
+}
+
+/* ───────── 배송 : 1312 x 170 ───────── */
+.배송__안 {
+    display: flex;
+    min-height: 170px;
+    border-top: 1px solid var(--구분선);   /* 위 줄 #D4D7CB */
+}
+
+/* 왼쪽 제목칸 : 405 폭 */
+.배송__제목칸 {
+    width: 405px;
+    flex-shrink: 0;
+    padding-top: 50px;   /* 라벨 위 (51 - 위 선 1) */
+}
+
+.배송__라벨 {
+    margin-bottom: 5px;   /* 라벨 → 제목 (77 - 51 - 21) */
+    font: var(--글자라벨);   /* Roboto Mono 500 14/21 */
+    white-space: pre;   /* 띄어쓰기 여러 칸 그대로 (피그마 / 양옆 3칸) */
+}
+
+.배송__제목 {
+    font: 700 28px/42px var(--글꼴);
+}
+
+/* 오른쪽 안내 : 세로선 위 26, 높이 118 / 글은 왼쪽 438, 위 57 */
+.배송__안내 {
+    flex: 1;   /* 남은 폭 다 (874) */
+    align-self: flex-start;
+    min-height: 118px;
+    margin-top: 25px;   /* 세로선 위 (26 - 위 선 1) */
+    padding-top: 31px;    /* 세로선 위 → 글 (57 - 26) */
+    padding-left: 32px;   /* 세로선 → 글 (438 - 406) */
+    border-left: 1px solid var(--구분선);
+
+    font: 400 18px/28px var(--글꼴);
+    white-space: pre-line;   /* \n 을 줄바꿈으로 */
 }
 
 /* ───────── 함께쓰기 ───────── */
