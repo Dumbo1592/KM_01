@@ -30,7 +30,7 @@
 
 .Shoe_Finder_Main {
   display: grid;
-  grid-template-columns: 812px minmax(0, 1fr);
+  grid-template-columns: 812px minmax(476px, 1fr);
   gap: var(--간격3);
 }
 
