@@ -1,0 +1,260 @@
+/* 장바구니 패널 (X02) · 담당 WJ · 공통 값은 src/styles/common.css 참고
+   피그마 Web / 장바구니 · 담은 상품 2개 (1440 x 460, 흰 바탕, 테두리 1, 그림자)
+   빈 상태 글자는 피그마에 없어서 WJ 이미지에서 잰 값
+
+   장바구니 (패널)
+   ├ 헤더 > 헤더줄 : 영문제목 · 한글제목 · 닫기버튼
+   └ 내용 : 목록칸 (01 / ITEMS) | 요약칸 (02 / SUMMARY)
+
+   피그마에만 있는 색 (공통 변수에 없음)
+   #5E635A 라벨 · 옵션 · 담은 수량 글자 / #DADDD6 안쪽 선 / #F0F2EC 수량 버튼 */
+
+
+/* ───────── 패널 ───────── */
+/* 상단 메뉴 바로 아래에서 페이지 위에 겹쳐 열림
+   top을 안 줘서 원래 자리(헤더 밑) 그대로, absolute라 아래 내용은 안 밀림 */
+.장바구니 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 20;
+
+    background: var(--흰색);
+    border: 1px solid var(--구분선);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.24);   /* 피그마 0 16 28, 검정 24% */
+}
+
+
+/* ───────── 헤더 ───────── */
+/* 아래 선 1, 높이 71 (위아래 16 + 닫기 38 + 선 1) */
+.장바구니__헤더 {
+    border-bottom: 1px solid var(--구분선);
+}
+.장바구니__헤더줄 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+/* YOUR BAG : Barlow Condensed 기울임 800 25 / 135% */
+.장바구니__영문제목 {
+    font: italic 800 25px/1.35 var(--제목글꼴);
+}
+/* 장바구니 : 남은 폭 다 차지해서 닫기를 오른쪽 끝으로 */
+.장바구니__한글제목 {
+    flex: 1;
+    color: var(--보조글);
+    font: 400 13px/1.35 var(--글꼴);
+}
+/* 닫기 : 검은 바탕, 위아래 6 양옆 12, 글자 → × 10 */
+.장바구니__닫기버튼 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+
+    color: var(--흰색);
+    background: var(--글자);
+    border: none;
+    border-radius: 5px;
+
+    font: 700 13px/1.35 var(--글꼴);
+    cursor: pointer;
+}
+.장바구니__닫기표시 {
+    font: 400 19px/1.35 var(--글꼴);
+}
+
+
+/* ───────── 내용 ───────── */
+/* 헤더 아래(72) → 라벨(105) 33, 세로선 끝(419) → 패널 끝(459) 40 */
+.장바구니__내용 {
+    display: flex;
+    padding-top: 33px;
+    padding-bottom: 40px;
+}
+
+/* 01 / ITEMS · 02 / SUMMARY : Roboto Mono 500 13, 슬래시 양옆 2칸 */
+.장바구니__라벨 {
+    color: #5E635A;
+    font: 500 13px/17px var(--숫자글꼴);
+    white-space: pre;   /* 띄어쓰기 여러 칸 그대로 */
+}
+
+
+/* ───────── 목록칸 ───────── */
+/* 폭 766, 라벨 → 목록 20 */
+.장바구니__목록칸 {
+    width: 766px;
+}
+/* 목록 : 높이 280 넘으면 안에서 스크롤 (피그마 세로 스크롤) */
+.장바구니__목록 {
+    height: 280px;
+    margin-top: 20px;
+    overflow-y: auto;
+}
+
+/* 상품 한 줄 : 140 (내용 139 + 아래 선 1) */
+.장바구니__상품 {
+    position: relative;
+    display: flex;
+    height: 140px;
+    border-bottom: 1px solid #DADDD6;
+}
+/* 사진칸 120 x 106, 위 15. 안에 사진 106 x 83 가운데 */
+.장바구니__사진칸 {
+    width: 120px;
+    height: 106px;
+    margin-top: 15px;
+    padding: 11.5px 7px;
+
+    background: var(--color-surface);
+    border-radius: 5px;
+}
+.장바구니__사진칸 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* 글자칸 : 사진 → 글자 23 (피그마 왼쪽 143) */
+.장바구니__글자칸 {
+    display: flex;
+    flex-direction: column;
+    margin-left: 23px;
+}
+/* 이름 위 13 · 700 18/27 */
+.장바구니__이름 {
+    margin-top: 13px;
+    font: 700 18px/27px var(--글꼴);
+}
+/* 옵션 위 49 · 700 15/23 */
+.장바구니__옵션 {
+    margin-top: 9px;
+    color: #5E635A;
+    font: 700 15px/23px var(--글꼴);
+}
+/* 가격 위 87 · 700 16/24 */
+.장바구니__가격 {
+    margin-top: 15px;
+    font: 700 16px/24px var(--글꼴);
+}
+
+/* 수량 : − 1 + , 위 77, 오른쪽 끝에서 17 (− 608, + 707) */
+.장바구니__수량 {
+    position: absolute;
+    top: 77px;
+    right: 17px;
+    display: flex;
+    align-items: center;
+}
+/* − · + 버튼 42 x 38 */
+.장바구니__수량버튼 {
+    width: 42px;
+    height: 38px;
+
+    color: var(--글자);
+    background: #F0F2EC;
+    border: none;
+    border-radius: 5px;
+
+    font: 700 16px/24px var(--글꼴);
+    cursor: pointer;
+}
+/* 가운데 숫자 칸 57 (650 ~ 707) · 700 16/24 */
+.장바구니__수량글자 {
+    width: 57px;
+    text-align: center;
+    font: 700 16px/24px var(--글꼴);
+}
+
+
+/* ───────── 빈바구니칸 (이미지 기준) ───────── */
+/* 목록칸 가운데, 빈바구니제목 → 빈바구니내용 */
+.장바구니__빈바구니칸 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    padding-top: 90px;   /* 라벨 아래 → 제목 */
+}
+.장바구니__빈바구니제목 {
+    font: 700 22px/33px var(--글꼴);
+}
+.장바구니__빈바구니내용 {
+    color: var(--보조글);
+    font: var(--글자작은본문);   /* 400 14/21 */
+}
+
+
+/* ───────── 요약칸 ───────── */
+/* 왼쪽 세로선 (피그마 882, 높이 313), 선 → 글자 47 (930) */
+.장바구니__요약칸 {
+    display: flex;
+    flex-direction: column;
+    height: 313px;
+    margin-top: 1px;     /* 세로선은 라벨보다 1 아래에서 시작 */
+    margin-left: 52px;   /* 목록칸 끝(830) → 세로선(882) */
+    padding-left: 47px;
+    border-left: 1px solid #DADDD6;
+    flex: 1;
+}
+.장바구니__요약칸 .장바구니__라벨 {
+    margin-top: -1px;    /* 라벨은 목록칸 라벨이랑 같은 높이 (105) */
+}
+/* 합계 (원) : 위 160 · 700 19/29 */
+.장바구니__합계제목 {
+    margin-top: 38px;
+    font: 700 19px/29px var(--글꼴);
+}
+/* 합계 숫자 : 위 200 · 700 39 */
+.장바구니__합계금액표시 {
+    margin-top: 11px;
+    font: 700 39px/47px var(--글꼴);
+}
+/* 담은 수량 줄 : 위 선(270) → 줄(284.5) 높이 30 */
+.장바구니__담은수량줄 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 44.5px;   /* 선 1 + 13.5 + 30 */
+    margin-top: 23px;
+    padding-top: 13.5px;
+    border-top: 1px solid #DADDD6;
+}
+.장바구니__담은수량제목 {
+    color: #5E635A;
+    font: 400 16px/19px var(--글꼴);
+}
+/* 2 개 : 숫자 700 20, 개 400 16, 사이 2 */
+.장바구니__전체수량 {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font: 400 16px/19px var(--글꼴);
+}
+.장바구니__전체수량 strong {
+    font: 700 20px/24px var(--글꼴);
+}
+/* 계속 둘러보기 : 446 x 62 연두, 위 350, 글자 가운데 화살표 오른쪽 */
+.장바구니__계속둘러보기버튼 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 62px;
+    margin-top: 35.5px;
+
+    color: var(--글자);
+    background: var(--강조);
+    border: none;
+    border-radius: 5px;
+
+    font: 700 18px/27px var(--글꼴);
+    cursor: pointer;
+}
+/* 화살표 : 오른쪽 끝에서 24 (피그마 화면에서 잰 값) */
+.장바구니__화살표 {
+    position: absolute;
+    right: 24px;
+}
