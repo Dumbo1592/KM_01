@@ -1,12 +1,24 @@
 import './ItemDetail.css'
 
-// D03 상품 정보와 함께 쓰기 · 담당 WJ · 부모가 넘기는 이름은 유지
+// D03 상품 정보 · 배송 및 반품 · 함께 쓰기 · 담당 WJ · 부모가 넘기는 이름은 유지
 // 피그마 Drift 01 상세 > 상품 정보부터 푸터까지
+// 배송 및 반품은 원래 D05(PSY)였는데 12/23부터 WJ가 가져옴 (PSY는 바로가기 탭만)
+//
+// 쓰는 법 (DetailPage)
+// 러닝화 : <ItemDetail 상품정보={상품정보} 상품목록={items} 정보표 배송 함께쓰기 />
+// 의류 · 액세서리 : 상품 정보 → 사용 팁(JS) → 배송 순서라 두 번 나눠 씀
+//   <ItemDetail 상품정보={상품정보} 정보표 />
+//   <Review 상품정보={상품정보} />
+//   <ItemDetail 상품정보={상품정보} 상품목록={items} 배송 함께쓰기 />
+// 셋 다 안 쓰면 전부 보여줌 (지금 DetailPage 그대로 둬도 나오게)
 //
 // 구조
 // 상품정보 (섹션)
 // ├ 제목칸 : 라벨(02 / PRODUCT) · 상품 정보
 // └ 표 : 브랜드 · 제품명 · 분류 · 발 너비
+// 배송 (섹션)
+// ├ 제목칸 : 라벨(03 / DELIVERY) · 배송 및 반품
+// └ 안내 : 배송안내 두 줄
 // 함께쓰기 (섹션)
 // ├ 제목줄 : 함께 쓰기 좋은 용품 · 옵션으로 돌아가기
 // └ 카드모음 : 상품카드 3개
@@ -21,9 +33,13 @@ import './ItemDetail.css'
 // 표 왼쪽 이름 (러닝화 기준)
 const 표이름 = ['브랜드', '제품명', '분류', '발 너비']
 
-export default function ItemDetail({ 상품정보, 상품목록 }) {
+export default function ItemDetail({ 상품정보, 상품목록, 정보표, 배송, 함께쓰기 }) {
+  // 하나도 안 골랐으면 전부 보여주기
+  const 전부보기 = !정보표 && !배송 && !함께쓰기
+
   return (
     <>
+      {(정보표 || 전부보기) && (
       <section className="상품정보" id="info">
         <div className="화면폭">
           <div className="상품정보__안">
@@ -44,7 +60,25 @@ export default function ItemDetail({ 상품정보, 상품목록 }) {
           </div>
         </div>
       </section>
+      )}
 
+      {(배송 || 전부보기) && (
+      <section className="배송" id="shipping">
+        <div className="화면폭">
+          <div className="배송__안">
+            <div className="배송__제목칸">
+              <p className="배송__라벨">03   /   DELIVERY</p>
+              <h2 className="배송__제목">배송 및 반품</h2>
+            </div>
+
+            {/* 안내 : items.js 배송안내 (두 줄은 \n으로 나뉘어 있음) */}
+            <p className="배송__안내">{상품정보 && 상품정보.배송안내}</p>
+          </div>
+        </div>
+      </section>
+      )}
+
+      {(함께쓰기 || 전부보기) && (
       <section className="함께쓰기">
         <div className="화면폭">
           <div className="함께쓰기__안">
@@ -59,8 +93,10 @@ export default function ItemDetail({ 상품정보, 상품목록 }) {
           </div>
         </div>
       </section>
+      )}
     </>
   )
 }
-// 배송 및 반품(D05)은 피그마에서 상품 정보랑 함께 쓰기 사이에 있음. 지금 DetailPage 순서는 D03 다음 Review, Delivery라 JS랑 맞춰야 함 (AI 사용)
+// {상품정보 && 상품정보.배송안내} 왜 &&? → 지금 DetailPage가 상품정보를 아직 안 넘겨서(undefined) 그냥 쓰면 화면 오류남. 있을 때만 꺼냄 (AI 사용)
+// 정보표 · 배송 · 함께쓰기는 true/false 값. 카드의 배지 · 특징처럼 이름만 쓰면 true (AI 사용)
 // 옵션으로 돌아가기 → 가이드는 D02 옵션 위치로 이동. D02 id 정해지면 # 뒤에 붙이기 (AI 사용)
