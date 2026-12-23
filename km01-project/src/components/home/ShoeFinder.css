@@ -59,7 +59,6 @@
 .Shoe_Finder_Options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 7px;
   gap: 6px;
 }
 
