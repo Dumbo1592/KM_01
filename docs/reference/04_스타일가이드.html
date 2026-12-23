@@ -216,7 +216,7 @@ figcaption .쓰는법 { margin-top: 4px; }
         <tr><td><code>.버튼</code></td><td><code class="쓰는법">--버튼높이 · --color-surface · --구분선 · --글자 · --간격1 · --글꼴</code></td><td>a, button 둘 다</td></tr>
         <tr><td><code>.버튼--강조</code></td><td><code class="쓰는법">--강조</code> (높이는 각자 영역 css)</td><td>장바구니 담기 같은 연두 버튼</td></tr>
         <tr><td><code>.버튼--옵션</code></td><td><code class="쓰는법">--버튼높이</code></td><td>사이즈 고르기</td></tr>
-        <tr><td><code>[aria-pressed="true"]</code></td><td><code class="쓰는법">--흰색 바탕 · 밑줄 --color-lime-hover</code></td><td>고른 필터, 사이즈, 발 너비</td></tr>
+        <tr><td><code>[aria-pressed="true"]</code></td><td><code class="쓰는법">--흰색 바탕 · 회색 테두리 유지 · 안쪽 밑줄 --color-lime-hover</code></td><td>고른 필터, 사이즈, 발 너비</td></tr>
         <tr><td><code>:disabled</code></td><td><code class="쓰는법">--바탕 · --구분선 · --보조글</code></td><td>못 누르는 버튼</td></tr>
         <tr><td><code>:focus-visible</code></td><td><code class="쓰는법">--초점 · --흰색</code></td><td>Tab 키로 왔을 때</td></tr>
     </table>
@@ -378,13 +378,13 @@ figcaption .쓰는법 { margin-top: 4px; }
     <div class="견본줄">
         <figure><span class="피그마버튼 결과">추천 러닝화 3켤레 보기 ↓</span><figcaption>결과 보기 · 폭 449 · 높이 46 · 안쪽 12/16<br><code class="쓰는법">background: var(--강조);</code></figcaption></figure>
     </div>
-    <p class="메모">버튼 모서리는 전부 5px. 고른 상태는 목록 필터·상세 사이즈 둘 다 흰 바탕 + 아래 4px 연두(#B6DA2F) 밑줄. 검정 버튼(러닝 용품 전체 보기, 닫기 등)은 공통 클래스 없이 각자 만들고 나중에 합치기로 함.</p>
+    <p class="메모">버튼 모서리는 전부 5px. 고른 상태는 목록 필터·상세 사이즈 둘 다 흰 바탕 + 회색 테두리 그대로 + 테두리 안쪽 아래 4px 연두(#B6DA2F) 밑줄 (밑줄은 버튼 모서리 따라 잘림, 12/23 수정). 검정 버튼(러닝 용품 전체 보기, 닫기 등)은 공통 클래스 없이 각자 만들고 나중에 합치기로 함.</p>
 
     <h3><span class="딱지 코드">지금 코드</span> common.css .버튼</h3>
     <div class="견본줄">
         <figure><a class="버튼" href="#버튼">기본 .버튼</a><figcaption>높이 40 · 모서리 5 · 700 14/21<br><code class="쓰는법">--버튼높이 · --color-surface · --구분선</code></figcaption></figure>
         <figure><a class="버튼 버튼--강조" href="#버튼" style="min-height:46px">.버튼--강조</a><figcaption>연두 · 높이는 각자 (여기선 46)<br><code class="쓰는법">--강조 · Hover --color-lime-hover</code></figcaption></figure>
-        <figure><button class="버튼" type="button" aria-pressed="true">고른 버튼</button><figcaption>aria-pressed="true"<br><code class="쓰는법">흰 바탕 + 밑줄 4px --color-lime-hover</code></figcaption></figure>
+        <figure><button class="버튼" type="button" aria-pressed="true">고른 버튼</button><figcaption>aria-pressed="true"<br><code class="쓰는법">흰 바탕 + 회색 테두리 + 안쪽 밑줄 4px</code></figcaption></figure>
         <figure><button class="버튼 버튼--옵션" type="button">255</button> <button class="버튼 버튼--옵션" type="button" aria-pressed="true">260</button><figcaption>.버튼--옵션 · 75 x 40 · 400 15/23<br><code class="쓰는법">고르면 700 + 밑줄</code></figcaption></figure>
         <figure><button class="버튼" type="button" disabled>못 누름</button><figcaption>disabled<br><code class="쓰는법">--바탕 · --구분선 · --보조글</code></figcaption></figure>
     </div>

@@ -190,11 +190,14 @@ a.버튼--강조:hover {
     border-color: transparent;
 }
 
-/* 고른 버튼 : 흰 바탕 + 아래 연두 밑줄 4px (필터, 사이즈, 발 너비 다 같음) */
+/* 고른 버튼 : 흰 바탕 + 회색 테두리 그대로 + 테두리 안쪽 아래 연두 밑줄 4px (필터, 사이즈, 발 너비 다 같음) */
+/* 목록 필터는 피그마에 테두리 없는데, 12/23 팀 확인으로 테두리 있는 걸로 통일 */
 /* [수업 이상] aria-pressed="true" = 눌려 있는(선택된) 버튼 */
 .버튼[aria-pressed="true"] {
     background: var(--흰색);
-    border-color: transparent;
+
+    /* 밑줄이 버튼 둥근 모서리 따라 잘리게 */
+    overflow: hidden;
 
     font-weight: 700;
 }
@@ -209,8 +212,8 @@ a.버튼--강조:hover {
 
     height: 4px;
 
+    /* 밑줄 자체엔 모서리 없음. 버튼 overflow로 모서리 따라 잘림 */
     background: var(--color-lime-hover);
-    border-radius: 2px;
 }
 
 /* 못 누르는 버튼 (슬라이드 끝 화살표 등) : 피그마엔 없음, 일단 흐리게 */
