@@ -28,11 +28,16 @@
   min-height: 401px;
 }
 
-/* 0개 안내 : 피그마에 없음. 공통 값만 씀 */
+/* 0개 안내 : 피그마에 없음. WJ 수정 이미지 기준 (12/23)
+   가운데 정렬, 큰 글자 → 아래 전체 보기 버튼
+   간격은 이미지에서 잰 값 (1440 기준으로 환산) */
 .상품목록__없음 {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--간격2);
-    font: var(--글자본문);
+    align-items: center;
+    gap: 36px;              /* 글자 → 버튼 */
+    padding: 160px 0;       /* 필터 → 글자, 버튼 → 아래 (위아래 같게) */
+}
+.상품목록__없음글자 {
+    font: 700 28px/42px var(--글꼴);   /* 배송 및 반품 제목이랑 같은 크기 */
 }

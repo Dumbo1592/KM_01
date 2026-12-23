@@ -48,14 +48,26 @@
 
 /* ───────── 분류줄 · 아래줄 ───────── */
 /* 버튼 모양은 common.css .버튼 (57 x 40, 고르면 흰 바탕 + 연두 밑줄) */
-.상품필터__분류줄,
-.상품필터__시간대 {
+.상품필터__분류줄 {
     display: flex;
     gap: var(--간격1);   /* 버튼 사이 8 */
+    margin-top: 20px;   /* 구분선 → 분류줄 (262 - 242) */
 }
 
-.상품필터__분류줄 {
-    margin-top: 20px;   /* 구분선 → 분류줄 (262 - 242) */
+/* 하위분류 : 분류 버튼 옆 같은 줄 (피그마 400 x 40, 왼쪽 380)
+   액세서리 버튼 끝(358) → 세로선 22 = 줄 사이 8 + 14 */
+.상품필터__하위분류 {
+    display: flex;
+    align-items: center;
+    gap: var(--간격1);   /* 버튼 사이 8 */
+    margin-left: 14px;
+}
+/* 세로선 1 x 22, 세로선 → 첫 버튼 22 (1 + 8 + 13) */
+.상품필터__하위구분선 {
+    width: 1px;
+    height: 22px;
+    margin-right: 13px;
+    background: #B8BCB2;   /* 피그마 값 그대로 (공통 변수에 없음) */
 }
 
 /* 왼쪽 시간대, 오른쪽 끝 정렬 */
@@ -69,6 +81,63 @@
 .상품필터__정렬 {
     display: flex;
     gap: 2px;   /* 정렬 버튼 사이 (1148 - 1034 - 112) */
+    margin-left: auto;   /* 러닝화라 시간대 박스 없어도 오른쪽 끝 */
+}
+
+/* ───────── 시간대 박스 ───────── */
+/* 176 x 40, 테두리 1, 모서리 5. 안에 버튼 84 x 34 두 개 (테두리 안쪽 여백 2) */
+.상품필터__시간대 {
+    position: relative;   /* 가운데 세로선 자리 잡으려고 */
+    display: flex;
+    gap: 2px;
+    width: 176px;
+    height: 40px;
+    padding: 2px;   /* 피그마 3 - 테두리 1 */
+
+    background: var(--color-surface);
+    border: 1px solid var(--구분선);
+    border-radius: 5px;
+}
+/* 가운데 세로선 1 x 16 (피그마 위 12, 왼쪽 87.5 → 테두리 1 빼고) */
+.상품필터__시간대구분선 {
+    position: absolute;
+    top: 11px;
+    left: 86.5px;
+    width: 1px;
+    height: 16px;
+    background: #B8BCB2;
+}
+/* 버튼 84 x 34 : 아이콘 왼쪽 18, 아이콘 → 글자 8 */
+.상품필터__시간대버튼 {
+    display: flex;
+    align-items: center;
+    gap: var(--간격1);
+    width: 84px;
+    height: 34px;
+    padding: 0 0 0 18px;
+
+    color: var(--글자);
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+
+    font: var(--글자필터);   /* 700 14/21 */
+    cursor: pointer;
+}
+/* 마우스 올리면 흰 바탕 (피그마 '호버 · 회색 배경' 레이어) */
+.상품필터__시간대버튼:hover {
+    background: var(--흰색);
+}
+/* 고르면 검은 바탕 + 흰 글자 (다른 버튼이랑 다름) */
+.상품필터__시간대버튼[aria-pressed="true"] {
+    color: var(--흰색);
+    background: var(--글자);
+}
+/* 아이콘 14 칸 가운데 (해 14, 달 11) · 700 12.86/21.44 */
+.상품필터__시간대아이콘 {
+    width: 14px;
+    text-align: center;
+    font: 700 12.86px/21.44px var(--글꼴);
 }
 
 /* 정렬 버튼 : 112 x 39 */
