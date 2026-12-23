@@ -9,6 +9,10 @@ import ItemCard from '../components/common/ItemCard.jsx'
 const 분류글자 = { shoes: '러닝화', wear: '의류', acc: '액세서리' }
 const 시간대글자 = { day: '주간', night: '야간' }
 const 정렬글자 = { low: '낮은 가격순', high: '높은 가격순' }
+// 하위분류 주소 (헤더 Gear Index 메뉴랑 같은 주소, 12/23 확정)
+// 러닝화는 노면(road), 의류·액세서리는 하위분류(sub)
+const 노면글자 = { paved: '포장도로', trail: '흙길·자갈길' }
+const 하위글자 = { top: '상의', bottom: '하의', wearable: '착용 소품', belt: '벨트·물병', safety: '야간 안전' }
 
 export default function ListPage() {
   // [수업 이상] useSearchParams = 주소 ? 뒤 값 읽고 바꾸기
@@ -17,6 +21,8 @@ export default function ListPage() {
   const 선택분류 = 분류글자[주소값.get('category')]
   const 선택시간대 = 시간대글자[주소값.get('time')]
   const 선택정렬 = 정렬글자[주소값.get('sort')] || '추천순'
+  const 선택노면 = 노면글자[주소값.get('road')]
+  const 선택하위 = 하위글자[주소값.get('sub')]
 
   // 필터변경('time', 'night') → 주소 바꿈. 빈 값이면 그 조건 지움
   function 필터변경(종류, 값) {
@@ -25,16 +31,23 @@ export default function ListPage() {
     } else {
       주소값.delete(종류)
     }
+    // 분류 바꾸면 하위분류는 지움 (의류 상의 고른 채로 러닝화 가면 0개 나옴)
+    if (종류 === 'category') {
+      주소값.delete('road')
+      주소값.delete('sub')
+    }
     set주소값(주소값)
   }
 
   // 보이는 상품
   // 1. 누구를? 상품 23개
-  // 2. 무엇을? 고른 분류 + 고른 시간대 둘 다 맞는 것만 (안 골랐으면 통과)
-  // 3. 어떻게? filter 두 번. 시간대는 배열이라 filter로 찾아서 1개 이상이면 통과
+  // 2. 무엇을? 고른 분류 + 시간대 + 노면 + 하위분류 다 맞는 것만 (안 골랐으면 통과)
+  // 3. 어떻게? filter 네 번. 시간대는 배열이라 filter로 찾아서 1개 이상이면 통과
   const 걸러낸상품 = items
     .filter((상품) => !선택분류 || 상품.category === 선택분류)
     .filter((상품) => !선택시간대 || 상품.시간대.filter((시간) => 시간 === 선택시간대).length > 0)
+    .filter((상품) => !선택노면 || 상품.노면 === 선택노면)
+    .filter((상품) => !선택하위 || 상품.하위분류 === 선택하위)
 
   // 정렬 : 추천순은 items.js 순서 그대로
   // [수업 이상] sort = 두 개씩 비교해서 순서 바꾸기. 앞 - 뒤 가 음수면 앞이 먼저 (AI 사용)
@@ -59,4 +72,5 @@ export default function ListPage() {
   )
 }
 // 주소에 모르는 값(category=abc)이 오면? → 글자표에 없어서 빈 값 → 그 조건만 풀림 (AI 사용)
+// 노면은 러닝화에만 있음 → 의류에 road 붙으면 0개 나옴. 그래서 분류 바꿀 때 지움 (AI 사용)
 // 전체수에 보이는 개수 넘김 → 화면 '전체 / 23개', 주간만 고르면 '주간 / 20개' (AI 사용)
