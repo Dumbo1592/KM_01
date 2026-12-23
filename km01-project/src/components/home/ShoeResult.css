@@ -1,0 +1,69 @@
+/* H04 추천 결과와 비교 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
+.shortlist_section{
+    font-family: 'Roboto Mono';
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 17px;
+    letter-spacing: 1.5px;
+    color: var(--color-muted);
+}
+
+.shortlist_title{
+    
+}
+
+.first_option {
+    width: 426px;
+    height: 3px;
+    background-color: var(--color-ink);
+}
+
+.shortlist_box{
+    outline: 1px solid red;
+    width: 434px;
+    height: 309px;
+}
+
+.product_photo{
+    width: 224px;
+    height: 109px;
+    margin-top: 12px;
+    margin-left: 101px;
+}
+
+.recommend_bar{
+    padding-left: 16px;
+    padding-right: 15px;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.recommend_reason{
+    font-weight: 500;
+    font-family: 'Noto Sans KR', monospace;
+    font-size: 14px;
+}
+
+.recommend{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 34px;
+    font-family: 'Roboto Mono', 'Noto Sans KR', monospace;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-ink);
+    background-color: var(--color-lime);
+    border-radius: 5px;
+}
+
+.product_name{
+    font-family: 'Barlow Condensed',monospace;
+    font-size: 29px;
+    line-height: 33px;
+    font-weight: 800;
+    margin-left: 16px;
+}
