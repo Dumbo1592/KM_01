@@ -19,7 +19,8 @@ export default function ListPage() {
   // 기어 레일 전체보기(/items?time=day)로 오면 주간이 골라진 채로 보이게 하려고 씀 (AI 사용)
   const [주소값, set주소값] = useSearchParams()
   const 선택분류 = 분류글자[주소값.get('category')]
-  const 선택시간대 = 시간대글자[주소값.get('time')]
+  // 러닝화는 주간 · 야간 다 돼서 시간대 안 봄 (화면에도 시간대 박스 없음)
+  const 선택시간대 = 선택분류 === '러닝화' ? undefined : 시간대글자[주소값.get('time')]
   const 선택정렬 = 정렬글자[주소값.get('sort')] || '추천순'
   const 선택노면 = 노면글자[주소값.get('road')]
   const 선택하위 = 하위글자[주소값.get('sub')]
@@ -32,9 +33,13 @@ export default function ListPage() {
       주소값.delete(종류)
     }
     // 분류 바꾸면 하위분류는 지움 (의류 상의 고른 채로 러닝화 가면 0개 나옴)
+    // 러닝화로 가면 시간대도 지움 (박스가 안 보이는데 주소에 남지 않게)
     if (종류 === 'category') {
       주소값.delete('road')
       주소값.delete('sub')
+      if (값 === 'shoes') {
+        주소값.delete('time')
+      }
     }
     set주소값(주소값)
   }
@@ -62,8 +67,15 @@ export default function ListPage() {
   // 상품카드 깔기 : map으로 하나씩, key는 상품 id
   return (
     <>
-      <ItemFilter 선택분류={선택분류} 선택시간대={선택시간대} 선택정렬={선택정렬} 필터변경={필터변경} 전체수={보이는상품.length} />
-      <ItemList>
+      <ItemFilter
+        선택분류={선택분류}
+        선택시간대={선택시간대}
+        선택하위={선택노면 || 선택하위}
+        선택정렬={선택정렬}
+        필터변경={필터변경}
+        전체수={보이는상품.length}
+      />
+      <ItemList 없는조건={선택시간대}>
         {보이는상품.map((상품) => (
           <ItemCard key={상품.id} 상품정보={상품} 배지 특징 평점 />
         ))}
@@ -73,4 +85,6 @@ export default function ListPage() {
 }
 // 주소에 모르는 값(category=abc)이 오면? → 글자표에 없어서 빈 값 → 그 조건만 풀림 (AI 사용)
 // 노면은 러닝화에만 있음 → 의류에 road 붙으면 0개 나옴. 그래서 분류 바꿀 때 지움 (AI 사용)
+// 선택하위에 노면 || 하위 왜 같이 넘김? → 러닝화는 노면, 나머지는 하위라 둘 중 하나만 있음. 필터 버튼은 하나로 받으면 됨 (AI 사용)
+// 주소로 바로 /items?category=shoes&time=day 오면? → 러닝화는 시간대 안 봐서 9개 다 나옴 (AI 사용)
 // 전체수에 보이는 개수 넘김 → 화면 '전체 / 23개', 주간만 고르면 '주간 / 20개' (AI 사용)
