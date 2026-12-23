@@ -182,10 +182,6 @@
   color: var(--글자);
 }
 
-.Shoe_Finder_Question_Active h3 {
-  color: var(--color-olive);
-}
-
 .Shoe_Finder_Pin_Cushion {
   left: 321px;
   top: 334px;
@@ -202,4 +198,14 @@
   left: 501px;
   top: 406px;
   width: 76px;
+}
+
+.Shoe_Finder_Full {
+  position: absolute;
+  z-index: 2;
+  left: 640px;
+  top: 440px;
+  display: flex;
+  background: var(--글자);
+  color: var(--흰색);
 }
