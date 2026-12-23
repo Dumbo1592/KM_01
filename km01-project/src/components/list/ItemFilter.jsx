@@ -42,7 +42,7 @@ export default function ItemFilter({ 선택분류, 선택시간대, 선택정렬
       <div className="화면폭">
         <div className="상품필터__제목줄">
           <div className="상품필터__제목칸">
-            <p className="상품필터__라벨">KM:01 / GEAR INDEX</p>
+            <p className="상품필터__라벨">KM:01   /   GEAR INDEX</p>
             <div className="상품필터__제목묶음">
               <h1 className="상품필터__제목">{제목글자[선택분류] || 'ALL GEAR'}</h1>
               <span className="상품필터__개수">{지금조건 + ' / ' + 전체수 + '개'}</span>

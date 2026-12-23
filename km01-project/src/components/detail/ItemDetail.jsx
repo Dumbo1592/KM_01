@@ -28,7 +28,7 @@ export default function ItemDetail({ 상품정보, 상품목록 }) {
         <div className="화면폭">
           <div className="상품정보__안">
             <div className="상품정보__제목칸">
-              <p className="상품정보__라벨">02 / PRODUCT</p>
+              <p className="상품정보__라벨">02   /   PRODUCT</p>
               <h2 className="상품정보__제목">상품 정보</h2>
             </div>
 
