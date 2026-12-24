@@ -31,7 +31,7 @@ components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다.
 | PSY | H01 | C01·C02·C04·D05, 발표 |
 | SH | H03 | D02, GitHub·PR·README |
 | JS | H04 | D01·D04, 에셋 |
-| WJ | H05 | C03·main·App·HomePage·common.css·items.js·배포 |
+| WJ | H02·H05 | L01·L02·C03·main·App·HomePage·common.css·items.js·배포 |
 
 공통 props와 한글 데이터 필드명은 원본 명세를 따릅니다. 같은 상태는 공통 부모에서 관리하고 자식은 값과 콜백을 받습니다.
 
