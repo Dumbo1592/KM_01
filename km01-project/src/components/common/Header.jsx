@@ -4,7 +4,7 @@ import "./Header.css";
 // 로고 · 홈 · 러닝화 찾기 · 러닝 용품 · 입문 가이드 · 검색 · 장바구니(0)
 // 검색과 장바구니 동작은 3순위 선택 · 우선 화면만
 // 아래 작업칸 표시를 담당 화면으로 교체
-export default function Header({ 가이드열기 }) {
+export default function Header({ 가이드열기, 장바구니열기, 담은수 }) {
   return (
     <header className="헤더">
       <div className="로고">KM:01</div>
@@ -17,8 +17,10 @@ export default function Header({ 가이드열기 }) {
       </nav>
       <div className="우측메뉴">
         <button></button>
-        <button></button>
-        <span className="장바구니수량"></span>
+        {/* 이 부분 지우지 마세요 · WJ 장바구니 구현 */}
+        <button type="button" onClick={장바구니열기}>
+          장바구니 <span className="장바구니수량">{담은수}</span>
+        </button>
       </div>
     </header>
   );
