@@ -1,1 +1,103 @@
 /* H01 메인 배너 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
+.main-banner {
+  height: 572px;
+  background-image: url("/images/banner/day.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-top: 56px;
+  padding-left: 64px;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+.main {
+  color: white;
+  letter-spacing: -0.7px;
+}
+
+.main-banner h1 {
+  letter-spacing: -2px;
+  margin-top: 60px;
+  margin-bottom: 19px;
+  font: italic 800 146px / 126px var(--제목글꼴);
+}
+.main-banner h2 {
+  letter-spacing: -0.7px;
+  font: 700 30px / 41px var(--글꼴);
+  font-weight: bold;
+  margin-bottom: 19px;
+}
+.main-banner p {
+  font: 400 16px / 24px var(--글꼴);
+  letter-spacing: 0;
+  margin-bottom: 19px;
+}
+.라네모 {
+  margin-right: 10px;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--color-lime);
+}
+.상단 {
+  font: 500 12px / 17px var(--숫자글꼴);
+  width: 161px;
+  height: 17px;
+  letter-spacing: 1.8px;
+  margin-bottom: 66.5px;
+}
+.소개 {
+  font: 400 16px / 24px var(--글꼴);
+  margin-right: 10px;
+}
+.러닝화찾기 {
+  font: 700 13px / 0px var(--글꼴);
+  width: 131px;
+  height: 42px;
+  color: white;
+  padding: 10px 16px;
+  margin: 0 10 0 0px;
+  margin-right: 10px;
+  background-color: #20221e;
+  border: 1px solid #85897b;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.시간대선택 {
+  border: 1px solid var(--버튼선);
+  display: flex;
+  gap: 4px;
+  background-color: var(--글자);
+  position: absolute;
+  bottom: 36px;
+  right: var(--여백);
+  border-radius: 5px;
+  padding: 4px;
+}
+.시간대선택 .버튼:not(.버튼--강조) {
+  background-color: transparent;
+  color: var(--흰색);
+  border-color: transparent;
+}
+
+.시간대선택 .버튼 {
+  align-items: center;
+  justify-content: center;
+  font: 500 12px / 17px var(--숫자글꼴);
+  min-height: 0;
+  width: auto;
+  height: 33px;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  gap: 13px;
+  white-space: nowrap;
+}
+.하단 {
+  position: absolute;
+  bottom: 49px;
+  left: var(--여백);
+  color: var(--흰색);
+  font: 500 10px / 15px var(--숫자글꼴);
+  letter-spacing: 1.35px;
+}
