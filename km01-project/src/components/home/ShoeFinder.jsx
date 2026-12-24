@@ -33,11 +33,11 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
     신발이미지 = "/images/finder/cushion.png";
     신발설명 = "푹신한 쿠션의 러닝화";
   } else if (선택부위 === "발너비") {
-    if (선택조건.발너비 === "딱 맞게") {
-      신발이미지 = "/images/finder/regular.png";
-      신발설명 = "발 앞쪽이 딱 맞는 러닝화";
-    } else if (선택조건.발너비 === "여유 있게") {
+    if (선택조건.발너비 === "여유 있게") {
       신발이미지 = "/images/finder/wide.png";
+      신발설명 = "발 앞쪽이 여유 있는 러닝화";
+    } else {
+      신발이미지 = "/images/finder/regular.png";
       신발설명 = "발 앞쪽이 여유 있는 러닝화";
     }
   } else if (선택부위 === "뒤꿈치") {
@@ -48,12 +48,12 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
       신발설명 = "뒤꿈치를 든든하게 잡아주는 러닝화";
     }
   } else if (선택부위 === "노면") {
-    if (선택조건.노면 === "포장도로") {
-      신발이미지 = "/images/finder/road.png";
-      신발설명 = "포장도로용 러닝화";
-    } else if (선택조건.노면 === "흙길·자갈길") {
+    if (선택조건.노면 === "흙길·자갈길") {
       신발이미지 = "/images/finder/trail.png";
       신발설명 = "흙길·자갈길용 러닝화";
+    } else {
+      신발이미지 = "/images/finder/road.png";
+      신발설명 = "러닝화 바닥";
     }
   }
 
@@ -72,69 +72,76 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
         <div className="Shoe_Finder_Main">
           <div className="Shoe_Finder_Img">
             <p>FIT. 01 //</p>
-            <img
-              src={신발이미지}
-              alt={신발설명}
-              width={760}
-              height={570}
-            />
+            <img src={신발이미지} alt={신발설명} width={760} height={570} />
 
-            <button
-              type="button"
-              className={
-                선택부위 === "뒤꿈치"
-                  ? "Shoe_Finder_Pin Shoe_Finder_Pin_Heel Shoe_Finder_Pin_Active"
-                  : "Shoe_Finder_Pin Shoe_Finder_Pin_Heel"
-              }
-              aria-pressed={선택부위 === "뒤꿈치"}
-              onClick={() => set선택부위("뒤꿈치")}
-            >
-              <span className="Shoe_Finder_Pin_Plus">+</span>
-              <span>뒤꿈치</span>
-            </button>
+            {선택부위 !== "노면" && 선택부위 !== "발너비" && (
+              <>
+                <button
+                  type="button"
+                  className={
+                    선택부위 === "뒤꿈치"
+                      ? "Shoe_Finder_Pin Shoe_Finder_Pin_Heel Shoe_Finder_Pin_Active"
+                      : "Shoe_Finder_Pin Shoe_Finder_Pin_Heel"
+                  }
+                  aria-pressed={선택부위 === "뒤꿈치"}
+                  onClick={() => set선택부위("뒤꿈치")}
+                >
+                  <span className="Shoe_Finder_Pin_Plus">+</span>
+                  <span>뒤꿈치</span>
+                </button>
 
-            <button
-              type="button"
-              className={
-                선택부위 === "쿠션"
-                  ? "Shoe_Finder_Pin Shoe_Finder_Pin_Cushion Shoe_Finder_Pin_Active"
-                  : "Shoe_Finder_Pin Shoe_Finder_Pin_Cushion"
-              }
-              aria-pressed={선택부위 === "쿠션"}
-              onClick={() => set선택부위("쿠션")}
-            >
-              <span className="Shoe_Finder_Pin_Plus">+</span>
-              <span>발밑</span>
-            </button>
+                <button
+                  type="button"
+                  className={
+                    선택부위 === "쿠션"
+                      ? "Shoe_Finder_Pin Shoe_Finder_Pin_Cushion Shoe_Finder_Pin_Active"
+                      : "Shoe_Finder_Pin Shoe_Finder_Pin_Cushion"
+                  }
+                  aria-pressed={선택부위 === "쿠션"}
+                  onClick={() => set선택부위("쿠션")}
+                >
+                  <span className="Shoe_Finder_Pin_Plus">+</span>
+                  <span>발밑</span>
+                </button>
 
-            <button
-              type="button"
-              className={
-                선택부위 === "발너비"
-                  ? "Shoe_Finder_Pin Shoe_Finder_Pin_Front Shoe_Finder_Pin_Active"
-                  : "Shoe_Finder_Pin Shoe_Finder_Pin_Front"
-              }
-              aria-pressed={선택부위 === "발너비"}
-              onClick={() => set선택부위("발너비")}
-            >
-              <span className="Shoe_Finder_Pin_Plus">+</span>
-              <span>발 앞쪽</span>
-            </button>
+                <button
+                  type="button"
+                  className={
+                    선택부위 === "발너비"
+                      ? "Shoe_Finder_Pin Shoe_Finder_Pin_Front Shoe_Finder_Pin_Active"
+                      : "Shoe_Finder_Pin Shoe_Finder_Pin_Front"
+                  }
+                  aria-pressed={선택부위 === "발너비"}
+                  onClick={() => set선택부위("발너비")}
+                >
+                  <span className="Shoe_Finder_Pin_Plus">+</span>
+                  <span>발 앞쪽</span>
+                </button>
 
-            <button
-              type="button"
-              className={
-                선택부위 === "노면"
-                  ? "Shoe_Finder_Pin Shoe_Finder_Pin_Sole Shoe_Finder_Pin_Active"
-                  : "Shoe_Finder_Pin Shoe_Finder_Pin_Sole"
-              }
-              aria-pressed={선택부위 === "노면"}
-              onClick={() => set선택부위("노면")}
-            >
-              <span className="Shoe_Finder_Pin_Plus">+</span>
-              <span>신발 바닥</span>
-            </button>
-
+                <button
+                  type="button"
+                  className={
+                    선택부위 === "노면"
+                      ? "Shoe_Finder_Pin Shoe_Finder_Pin_Sole Shoe_Finder_Pin_Active"
+                      : "Shoe_Finder_Pin Shoe_Finder_Pin_Sole"
+                  }
+                  aria-pressed={선택부위 === "노면"}
+                  onClick={() => set선택부위("노면")}
+                >
+                  <span className="Shoe_Finder_Pin_Plus">+</span>
+                  <span>신발 바닥</span>
+                </button>
+              </>
+            )}
+            {(선택부위 === "노면" || 선택부위 === "발너비") && (
+              <button
+                type="button"
+                className="버튼 Shoe_Finder_Full"
+                onClick={() => set선택부위("")}
+              >
+                신발 전체 보기 ↗
+              </button>
+            )}
             <p>신발 위의 +를 눌러 원하는 느낌을 골라보세요</p>
           </div>
 

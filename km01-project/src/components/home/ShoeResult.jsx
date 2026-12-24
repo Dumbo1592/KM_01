@@ -1,35 +1,32 @@
 import './ShoeResult.css'
-
+import ShoeResultCard from './ShoeResultCard'
 
 // H04 추천 결과와 비교 · 담당 JS · 부모가 넘기는 이름은 유지
 // 추천 상품 3개 · 일치 조건 · 전체 비교 · 상세 링크
 // 아래 작업칸 표시를 담당 화면으로 교체
 export default function ShoeResult({ 선택조건, 상품목록 }) {
-    const foot_fit = '넓은 발볼'
-    const foot_free = '자유로운 착화감'
-    const foot_cusion = '쿠션 많음'
-    const foot_road = '로드'
-    const star = 4.8
-    const review = 128
-  
+  const 추천목록 = 상품목록
+    .filter((상품)=>상품.category === '러닝화')
+    .map((상품)=>{
+      let 일치수 = 0
+      if (상품.노면 === 선택조건.노면) 일치수 += 1
+      if (상품.쿠션 === 선택조건.쿠션) 일치수 += 1
+      if (상품.뒤꿈치 === 선택조건.뒤꿈치) 일치수 += 1
+      if (상품.발너비 === 선택조건.발너비) 일치수 += 1
+      return { ...상품, 일치수 }
+    })
+    .sort((a,b) => b.일치수 - a.일치수 || b.평점 - a.평점 || b.리뷰수 - a.리뷰수)
+    .slice(0, 3)
+
   return (
-    <section >
+    <section id="shoe-results">
       
       <p className='shortlist_section'>03 / THE SHORTLIST</p>
       <h1 className='shortlist_title'>나에게 맞는 러닝화</h1>
-      <p className=''>{foot_fit} · {foot_free} · {foot_cusion} · {foot_road}</p>
-      <div className='first_option'></div>
-        <div className='shortlist_box'>
-          <div className='recommend_bar'>
-            <p className='recommend_reason'>4 / 4 일치</p>
-            <p className='recommend'>추천 01</p>
-          </div>
-            <img className='product_photo' src="" alt="" /> 
-            <h3 className='product_name'>Glide 01</h3>
-            <p>{foot_road} · {foot_cusion} · {foot_free}</p>
-            <p>★{star} 리뷰 {review}개</p>
-            <p>상품 상세 보기</p>
-        </div>       
+      
+      {추천목록.map((신발, index) =>(
+        <ShoeResultCard key={신발.id} 신발={신발} 순위={index +1} />
+      ))}  
            
     </section>
   )
