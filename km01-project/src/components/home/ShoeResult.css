@@ -1,19 +1,49 @@
 /* H04 추천 결과와 비교 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
-.shortlist_section{
-    font-family: 'Roboto Mono';
-    font-weight: 500;
+.shoe_result {
+    padding: 56px max(64px, calc((100% - 1312px) / 2)) 32px;
+    background-color: #ebede5;
+    border-top: 1px solid #d4d7cb;
+}
+
+.shoe_result .shortlist_section {
+    margin: 0;
+    font-family: 'Roboto Mono', monospace;
     font-size: 12px;
+    font-weight: 500;
     line-height: 17px;
     letter-spacing: 1.5px;
     color: var(--color-muted);
 }
 
-.shortlist_title{
-    
+.shoe_result .shortlist_title {
+    margin: 8px 0 0;
+    font-family: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    font-style: normal;
+    line-height: 63px;
+    letter-spacing: -0.7px;
+    color: var(--color-ink);
 }
 
-.first_option {
-    width: 426px;
-    height: 3px;
-    background-color: var(--color-ink);
+/* 카드 3개를 가로로 */
+.shortlist_list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 24px;
+}
+
+.shoe_result .shortlist_note {
+    margin: 24px 0 0;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--color-muted);
+}
+
+.shoe_result .shortlist_condition {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-muted);
 }
