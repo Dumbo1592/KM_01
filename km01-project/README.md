@@ -29,7 +29,6 @@ components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다.
 | 담당 | 홈 | 관련 영역·업무 |
 | --- | --- | --- |
 | PSY | H01 | C01·C02·C04·D05, 발표 |
-| MJ | H02 | L01·L02·D03, 발표 자료 |
 | SH | H03 | D02, GitHub·PR·README |
 | JS | H04 | D01·D04, 에셋 |
 | WJ | H05 | C03·main·App·HomePage·common.css·items.js·배포 |
