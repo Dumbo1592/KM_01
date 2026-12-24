@@ -38,7 +38,7 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
       신발설명 = "발 앞쪽이 여유 있는 러닝화";
     } else {
       신발이미지 = "/images/finder/regular.png";
-      신발설명 = "발 앞쪽이 여유 있는 러닝화";
+      신발설명 = "발 앞쪽이 딱 맞는 러닝화";
     }
   } else if (선택부위 === "뒤꿈치") {
     if (선택조건.뒤꿈치 === "자유롭게") {
@@ -68,7 +68,6 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
             드려요.
           </p>
         </div>
-
         <div className="Shoe_Finder_Main">
           <div className="Shoe_Finder_Img">
             <p>FIT. 01 //</p>
