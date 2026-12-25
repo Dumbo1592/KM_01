@@ -71,16 +71,14 @@ export default function ItemInfo({ 상품정보 }) {
 
           <div className='size_title'>
             <p className='option_label'>{상품.category === '러닝화' ? '사이즈 (mm)' : '사이즈'}</p>
-            {상품.사이즈.length > 0 && (
-              <p className='size_value'>{선택사이즈 === '' ? '사이즈 선택' : 선택사이즈}</p>
-            )}
+            <p className='size_value'>
+              {상품.사이즈.length === 0 ? 'FREE' : 선택사이즈 || '사이즈 선택'}
+            </p>
           </div>
 
-          <div className='size_list'>
-            {상품.사이즈.length === 0 ? (
-              <p>FREE</p>
-            ) : (
-              상품.사이즈.map((사이즈) => (
+          {상품.사이즈.length > 0 && (
+            <div className='size_list'>
+              {상품.사이즈.map((사이즈) => (
                 <button
                   key={사이즈}
                   type='button'
@@ -90,9 +88,9 @@ export default function ItemInfo({ 상품정보 }) {
                 >
                   {사이즈}
                 </button>
-              ))
-            )}
-          </div>
+              ))}
+            </div>
+          )}
 
           <p className='size_notice' role='alert'>
             {담기시도 && 사이즈필요 && '사이즈를 선택해 주세요.'}
