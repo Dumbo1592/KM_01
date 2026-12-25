@@ -14,6 +14,9 @@
   color: white;
   letter-spacing: -0.7px;
 }
+.main-banner.야간 {
+  background-image: url("/images/banner/night.webp");
+}
 
 .main-banner h1 {
   letter-spacing: -2px;
@@ -100,4 +103,12 @@
   color: var(--흰색);
   font: 500 10px / 15px var(--숫자글꼴);
   letter-spacing: 1.35px;
+}
+.페이지번호 {
+  color: var(--흰색);
+  font: 500 12px / 17px var(--숫자글꼴);
+  position: absolute;
+  right: var(--여백);
+  top: 56px;
+  letter-spacing: 1.6px;
 }
