@@ -14,8 +14,8 @@ km01-project/
     ├── pages/ → HomePage.jsx · ListPage.jsx · DetailPage.jsx
     ├── styles/common.css · data/items.js
     └── components/
-        ├── common/ → Header · Footer · ItemCard · RunGuide
-        ├── home/ → MainBanner · DayNightList · ShoeFinder · ShoeResult · StarterGear
+        ├── common/ → Header · Footer · ItemCard · ItemCardWide · CartPanel · RunGuide
+        ├── home/ → MainBanner · DayNightList · ShoeFinder · ShoeResult · ShoeResultCard · StarterGear
         ├── list/ → ItemFilter · ItemList
         └── detail/ → ItemInfo · ItemDetail · Review · Delivery
 ```
