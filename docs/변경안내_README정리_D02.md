@@ -69,7 +69,25 @@ main(86c1b72)의 코드를 읽고 어림잡은 값입니다. 화면을 직접 �
 - 상세 정보 표 (70%): 브랜드·제품명·분류·발 너비 값 칸이 비어 있음. 배송 안내와 함께 쓰기 카드는 완료
 - 배포: 아직
 
-## 4. 같이 정할 것
+## 4. 계획에 없던 컴포넌트 (README 폴더 구조에 추가함)
+
+처음 계획(12/21 폴더 구조와 명세)에는 없었는데, 작업하면서 새로 생긴 컴포넌트가 세 개 있습니다. README 폴더 구조에는 그동안 빠져 있어서 이번에 넣었습니다.
+
+| 파일 | 생긴 날 | 하는 일 | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `common/ItemCardWide.jsx` | 12/22 | 가로형 상품 카드 | 아직 연결 전 (사용 예정) |
+| `common/CartPanel.jsx` | 12/23 | 장바구니 패널 (담은 목록, 수량 바꾸기, 지우기) | `App.jsx`, 헤더 장바구니 버튼으로 열림 |
+| `home/ShoeResultCard.jsx` | 12/23 | 추천 러닝화 카드 한 장 | `ShoeResult.jsx` |
+
+바뀐 README 폴더 구조:
+
+```
+common/ → Header · Footer · ItemCard · ItemCardWide · CartPanel · RunGuide
+home/ → MainBanner · DayNightList · ShoeFinder · ShoeResult · ShoeResultCard · StarterGear
+```
+
+## 5. 같이 정할 것
+
 
 - `ItemDetail.jsx` 102줄의 "옵션으로 돌아가기 ↑" 버튼은 지금 `href="#"`라서 맨 위로 갑니다. 옵션은 이제 ItemInfo 안에 있으니, ItemInfo의 옵션 칸에 id(예: `id="option"`)를 붙이고 버튼을 `href="#option"`으로 바꿀지 정해야 합니다.
 - 팀 작업 기록 표와 담당표의 D02 칸은 "ItemInfo에 합쳐짐"으로 적어 주세요.
