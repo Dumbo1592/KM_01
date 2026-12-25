@@ -1,7 +1,6 @@
 // 상세 페이지 · 담당 JS (D01) · 섹션 순서와 상품 연결은 WJ가 수정 (12/23)
 import { items } from '../data/items.js'
 import ItemInfo from '../components/detail/ItemInfo.jsx'
-import ItemOption from '../components/detail/ItemOption.jsx'
 import ItemDetail from '../components/detail/ItemDetail.jsx'
 import Review from '../components/detail/Review.jsx'
 import Delivery from '../components/detail/Delivery.jsx'
@@ -14,7 +13,6 @@ export default function DetailPage({ 상품정보 }) {
   return (
     <>
       <ItemInfo 상품정보={상품정보} />
-      <ItemOption 상품정보={상품정보} />
       <Delivery 상품정보={상품정보} />
       {러닝화인가 && (
         <>
