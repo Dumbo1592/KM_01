@@ -2,9 +2,11 @@
 
 .Shoe_Finder {
   width: 100%;
+  background: var(--color-canvas);
+}
+.Shoe_Finder_Inner {
   max-width: var(--최대폭);
   margin-inline: auto;
-  background: var(--color-canvas);
 }
 
 .Shoe_Finder_Header {
