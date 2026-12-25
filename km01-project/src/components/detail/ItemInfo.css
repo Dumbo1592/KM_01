@@ -1,7 +1,26 @@
 /* D01 상품 정보 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
-.detail_history{
+/* 내용은 가운데 1312px */
+.item_info {
+    padding: 12px max(64px, calc((100% - 1312px) / 2)) 0;
+}
+
+.detail_history {
     display: flex;
+    align-items: center;
     gap: 16px;
+    height: 40px;
+    margin-bottom: 19px;
+    font-size: 15px;
+    line-height: 24px;
+}
+
+.detail_history a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.detail_history a:first-child {
+    font-weight: 700;
 }
 
 .detail_box{

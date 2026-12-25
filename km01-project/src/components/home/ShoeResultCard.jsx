@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import './ShoeResultCard.css'
 
 export default function ShoeResultCard({ 신발, 순위 , 답한수 }) {
@@ -13,7 +14,7 @@ export default function ShoeResultCard({ 신발, 순위 , 답한수 }) {
         <h3 className='product_name'>{신발.name}</h3>
         <p className='product_feature'>{신발.노면} · {신발.쿠션} · {신발.뒤꿈치}</p>
         <p className='product_review'>★{신발.평점} 리뷰 {신발.리뷰수}개</p>
-        <p className='product_link'>상품 상세 보기</p>
+        <Link className='product_link' to={`/items/${신발.id}`}>상품 상세 보기</Link>
     </div>
   )
 }
