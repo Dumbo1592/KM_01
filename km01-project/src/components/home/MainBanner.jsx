@@ -5,38 +5,57 @@ import "./MainBanner.css";
 // 아래 작업칸 표시를 담당 화면으로 교체
 export default function MainBanner({ 선택시간대, 시간대변경 }) {
   return (
-    <section className="main-banner">
+    <section
+      className={선택시간대 === "야간" ? "main-banner 야간" : "main-banner"}
+    >
       <div className="main">
         <span className="상단">
           <span className="라네모"></span>
           THE FIRST RUN CLUB
         </span>
-        <h1 className="h1">DAY RUN</h1>
-        <h2>첫 러닝, 내 페이스로!</h2>
+        <span className="페이지번호">
+          {선택시간대 === "야간" ? "02 / 02" : "01 / 02"}
+        </span>
+        <h1 className="h1">
+          {선택시간대 === "야간" ? "NIGHT RUN" : "DAY RUN"}
+        </h1>
+        <h2>
+          {선택시간대 === "야간"
+            ? "해가 져도, 내 페이스로"
+            : "첫 러닝, 내 페이스로"}
+        </h2>
         <p className="소개">
-          햇살 아래 가볍게, 눈부심을 덜어줄 러닝 용품을 만나보세요.
+          {선택시간대 === "야간"
+            ? "어두운 길을 밝히는 조명과 반사 장비를 만나보세요"
+            : "햇살 아래 가볍게, 눈부심을 덜어줄 러닝 용품을 만나보세요."}
         </p>
-        <span className="하단">01 / DAYLIGHT EDITION</span>
+        <span className="하단">
+          {선택시간대 === "야간"
+            ? "02 / AFTER DARK EDITION"
+            : "01 / DAYLIGHT EDITION"}
+        </span>
         <div>
           <button className="버튼 러닝화찾기">내 러닝화 찾기 ↓</button>
-          <button className="버튼 버튼--강조">주간 용품 보기</button>
+          <button className="버튼 버튼--강조">
+            {선택시간대 === "야간" ? "야간 용품 보기" : "주간 용품 보기"}
+          </button>
         </div>
       </div>
       <div className="시간대선택">
         <button
           className={
-            선택시간대 === "day" ? "버튼 버튼--강조 데이" : "버튼 데이"
+            선택시간대 === "주간" ? "버튼 버튼--강조 데이" : "버튼 데이"
           }
-          onClick={() => 시간대변경("day")}
+          onClick={() => 시간대변경("주간")}
         >
           <span>☀</span>
           <span>DAY</span>
         </button>
         <button
           className={
-            선택시간대 === "night" ? "버튼 버튼--강조 나이트" : "버튼 나이트"
+            선택시간대 === "야간" ? "버튼 버튼--강조 나이트" : "버튼 나이트"
           }
-          onClick={() => 시간대변경("night")}
+          onClick={() => 시간대변경("야간")}
         >
           <span>☾</span>
           <span>NIGHT</span>
