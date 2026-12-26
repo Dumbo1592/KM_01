@@ -1,5 +1,6 @@
 import "./Header.css";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 // C01 상단 메뉴 · 담당 PSY · 부모가 넘기는 이름은 유지
 // 로고 · 홈 · 러닝화 찾기 · 러닝 용품 · 입문 가이드 · 검색 · 장바구니(0)
@@ -25,24 +26,26 @@ export default function Header({
       />
 
       <nav className="메뉴">
-        <button
+        <Link
+          to="/"
           className={선택메뉴 === "홈" ? "현재메뉴" : ""}
           onClick={() => set선택메뉴("홈")}
         >
           홈
-        </button>
+        </Link>
         <button
           className={선택메뉴 === "러닝화찾기" ? "현재메뉴" : ""}
           onClick={() => set선택메뉴("러닝화찾기")}
         >
           러닝화 찾기
         </button>
-        <button
+        <Link
+          to="/items"
           className={선택메뉴 === "용품메뉴" ? "현재메뉴" : ""}
           onClick={() => set선택메뉴("용품메뉴")}
         >
           러닝 용품
-        </button>
+        </Link>
         <button
           className={선택메뉴 === "입문가이드" ? "현재메뉴" : ""}
           onClick={() => set선택메뉴("입문가이드")}
