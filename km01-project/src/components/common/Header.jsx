@@ -39,15 +39,26 @@ export default function Header({
   return (
     <header className={선택시간대 === "야간" ? "헤더 야간" : "헤더"}>
       <div className="헤더내용 화면폭">
-        <img
-          className="로고"
-          src={
-            선택시간대 === "야간"
-              ? "/images/logo/km01-night.png"
-              : "/images/logo/km01-day.png"
-          }
-          alt="KM:01"
-        />
+        <Link
+          to="/"
+          onClick={() => {
+            set선택메뉴("홈");
+
+            if (주소.pathname === "/" && 주소.hash === "") {
+              window.scrollTo(0, 0);
+            }
+          }}
+        >
+          <img
+            className="로고"
+            src={
+              선택시간대 === "야간"
+                ? "/images/logo/km01-night.png"
+                : "/images/logo/km01-day.png"
+            }
+            alt="KM:01"
+          />
+        </Link>
 
         <nav className="메뉴">
           <Link
