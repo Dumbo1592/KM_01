@@ -4,11 +4,15 @@
   background-image: url("/images/banner/day.webp");
   background-repeat: no-repeat;
   background-size: cover;
-  padding-top: 56px;
-  padding-left: 64px;
+
   width: 100%;
   position: relative;
   box-sizing: border-box;
+}
+.배너내용 {
+  height: 100%;
+  padding-top: 56px;
+  position: relative;
 }
 .main {
   color: white;
