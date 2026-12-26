@@ -14,11 +14,9 @@
 }
 .메뉴 {
   justify-content: space-between;
-  /* width: 146px;
-  height: 76px; */
   display: flex;
   align-items: center;
-  gap: 71px;
+  gap: 31px;
   font: var(--글자메뉴);
 }
 .우측메뉴 {
@@ -52,4 +50,13 @@
 .현재메뉴 {
   height: var(--상단높이);
   border-bottom: 4px solid var(--강조);
+}
+.메뉴 button,
+.메뉴 a {
+  height: var(--상단높이);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
 }
