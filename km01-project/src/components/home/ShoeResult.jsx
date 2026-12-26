@@ -19,7 +19,7 @@ export default function ShoeResult({ 선택조건, 상품목록 }) {
     .slice(0, 3)
   const 답한수 = Object.values(선택조건).filter((값)=>값 !== '').length
   const 조건문구 = [선택조건.발너비, 선택조건.뒤꿈치, 선택조건.쿠션, 선택조건.노면]
-    .filter((값) => 값 != '')
+    .filter((값) => 값 !== '')
     .join(' · ')
   
   return (
