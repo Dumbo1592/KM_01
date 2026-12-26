@@ -1,1 +1,41 @@
-/* C02 하단 안내 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
+/* C02 하단 안내 · 담당 PSY (12/26 화면은 WJ) · 공통 값은 src/styles/common.css 참고
+   피그마 Glide 01 상세 > Footer 1440 x 105
+
+   푸터 (어두운 띠, 화면 끝까지)
+   └ 안 (.화면폭) : 왼쪽 로고 ··· 오른쪽 입문 가이드 ↗ */
+
+
+/* ───────── 푸터 ───────── */
+/* 바탕 기본 글자색(진한 검정), 높이 105 */
+.푸터 {
+  color: var(--흰색);
+  background: var(--글자);
+}
+
+/* 안 : 로고 왼쪽, 가이드버튼 오른쪽, 위아래 가운데 */
+.푸터__안 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 105px;
+}
+
+
+/* ───────── 로고 ───────── */
+/* 141 x 30 (헤더 로고랑 같은 크기) */
+.푸터__로고 img {
+  width: 141px;
+  height: 30px;
+}
+
+
+/* ───────── 가이드버튼 ───────── */
+/* 연두 글자 700 15/23, 마우스 올리면 밑줄 */
+.푸터__가이드버튼 {
+  color: var(--강조);
+  font: var(--글자버튼);
+}
+.푸터__가이드버튼:hover {
+  text-decoration: underline;
+}
