@@ -30,6 +30,12 @@ export default function Header({
       set선택메뉴(주소.pathname.startsWith("/items") ? "용품메뉴" : "홈");
     }
   }, [주소]);
+  // 페이지 이동 시 화면 맨 위로 이동
+  useEffect(() => {
+    if (주소.hash === "") {
+      window.scrollTo(0, 0);
+    }
+  }, [주소.pathname, 주소.hash]);
   return (
     <header className={선택시간대 === "야간" ? "헤더 야간" : "헤더"}>
       <div className="헤더내용 화면폭">
@@ -47,7 +53,13 @@ export default function Header({
           <Link
             to="/"
             className={선택메뉴 === "홈" ? "현재메뉴" : ""}
-            onClick={() => set선택메뉴("홈")}
+            onClick={() => {
+              set선택메뉴("홈");
+
+              if (주소.pathname === "/" && 주소.hash === "") {
+                window.scrollTo(0, 0);
+              }
+            }}
           >
             홈
           </Link>
@@ -61,7 +73,13 @@ export default function Header({
           <Link
             to="/items"
             className={선택메뉴 === "용품메뉴" ? "현재메뉴" : ""}
-            onClick={() => set선택메뉴("용품메뉴")}
+            onClick={() => {
+              set선택메뉴("용품메뉴");
+
+              if (주소.pathname === "/items") {
+                window.scrollTo(0, 0);
+              }
+            }}
           >
             러닝 용품
           </Link>

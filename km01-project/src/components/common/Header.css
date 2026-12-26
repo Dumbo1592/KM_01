@@ -2,6 +2,9 @@
 .헤더 {
   background-color: var(--바탕);
   height: var(--상단높이);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 .헤더내용 {
   height: 100%;
@@ -60,4 +63,7 @@
   align-items: center;
   justify-content: center;
   color: inherit;
+}
+#shoe-finder {
+  scroll-margin-top: var(--상단높이);
 }

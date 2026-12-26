@@ -1,5 +1,5 @@
 import "./MainBanner.css";
-
+import { Link } from "react-router-dom";
 // H01 메인 배너 · 담당 PSY · 부모가 넘기는 이름은 유지
 // 배경 사진 · 제목 · 설명 · 이동 버튼 · 주간과 야간 전환
 // 아래 작업칸 표시를 담당 화면으로 교체
@@ -36,10 +36,17 @@ export default function MainBanner({ 선택시간대, 시간대변경 }) {
               : "01 / DAYLIGHT EDITION"}
           </span>
           <div>
-            <button className="버튼 러닝화찾기">내 러닝화 찾기 ↓</button>
-            <button className="버튼 버튼--강조">
+            <Link to="/#shoe-finder" className="버튼 러닝화찾기">
+              내 러닝화 찾기 ↓
+            </Link>
+            <Link
+              to={
+                선택시간대 === "야간" ? "/items?time=night" : "/items?time=day"
+              }
+              className="버튼 버튼--강조"
+            >
               {선택시간대 === "야간" ? "야간 용품 보기" : "주간 용품 보기"}
-            </button>
+            </Link>
           </div>
         </div>
         <div className="시간대선택">
