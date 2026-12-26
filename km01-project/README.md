@@ -14,10 +14,10 @@ km01-project/
     ├── pages/ → HomePage.jsx · ListPage.jsx · DetailPage.jsx
     ├── styles/common.css · data/items.js
     └── components/
-        ├── common/ → Header · Footer · ItemCard · RunGuide
-        ├── home/ → MainBanner · DayNightList · ShoeFinder · ShoeResult · StarterGear
+        ├── common/ → Header · Footer · ItemCard · ItemCardWide · CartPanel · RunGuide
+        ├── home/ → MainBanner · DayNightList · ShoeFinder · ShoeResult · ShoeResultCard · StarterGear
         ├── list/ → ItemFilter · ItemList
-        └── detail/ → ItemInfo · ItemOption · ItemDetail · Review · Delivery
+        └── detail/ → ItemInfo · ItemDetail · Review · Delivery
 ```
 
 components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다.
@@ -54,7 +54,7 @@ npm run dev
 
 등록된 스크립트는 dev·build·preview입니다. check·lint·test는 아직 없습니다. Node 지원 범위는 package.json의 engines를 확인하고 팀에서 같은 버전을 사용합니다.
 
-## 5인 팀 Git 협업 규칙
+## 4인 팀 Git 협업 규칙
 
 
 모든 Git 작업은 기본적으로 자신의 담당 브랜치에서 진행합니다. **main 직접 Push는 금지하며 PR → 코드 리뷰 → main 병합 순서를 따릅니다.**

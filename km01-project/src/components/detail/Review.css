@@ -1,1 +1,168 @@
 /* D04 AI 리뷰 요약 · 사용 팁 · 담당 JS · 선택 개발 · 공통 값은 src/styles/common.css 참고 */
+/* D04 AI 리뷰 요약 · 사용 팁 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
+.review,
+.review_tip {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: calc(100% - 128px);
+    max-width: 1312px;
+    margin: 0 auto;
+    border-top: 1px solid #d4d7cb;
+    color: var(--color-ink);
+}
+
+.review p, .review h2,
+.review_tip p, .review_tip h2 { margin: 0; }
+
+/* ---------- 러닝화 · AI 리뷰 요약 ---------- */
+.review {
+    gap: 42px;
+    padding: 24px 0 25px;
+}
+
+.review_card {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 396px;
+    height: 148px;
+    padding: 15px 22px 0;
+    border-radius: 5px;
+    background-color: #181b15;
+    color: #c6cabd;
+}
+
+.review_card_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #373d31;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.review .review_card_head h2 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 26px;
+    color: #f6f5ef;
+}
+
+.review_card_body {
+    display: flex;
+    height: 62px;
+    margin-top: 13px;
+}
+
+.review .review_score {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 161px;
+    margin-top: -4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 84px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 62px;
+    color: #c9f03c;
+}
+
+.review_score span {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 21px;
+    color: #c6cabd;
+}
+
+.review_star_box {
+    padding-left: 22px;
+    border-left: 1px solid #373d31;
+}
+
+.review_star_box p {
+    font-size: 14px;
+    line-height: 17px;
+}
+
+.review_stars {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.review_star {
+    position: relative;
+    width: 27px;
+    font-size: 27px;
+    line-height: 32px;
+    color: #545b50;              /* 빈 별 */
+}
+
+.review_star_fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;            /* 너비만큼만 보임 */
+    white-space: nowrap;
+    color: #c9f03c;              /* 채운 별 */
+}
+
+.review_text { max-width: 828px; }
+
+.review_summary {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 34px;
+}
+
+.review .review_bad {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.review_bad b { flex-shrink: 0; }
+
+/* ---------- 의류·액세서리 · 사용 팁 ---------- */
+.review_tip { min-height: 170px; }
+
+.review_tip_title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 406px;
+    height: 118px;
+    border-right: 1px solid #d4d7cb;
+}
+
+.review_tip_title p {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+}
+
+.review_tip .review_tip_title h2 {
+    margin-top: 5px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 42px;
+}
+
+.review_tip .review_tip_text {
+    max-width: 790px;
+    margin-left: 32px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 34px;
+}
