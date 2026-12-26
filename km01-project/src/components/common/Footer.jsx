@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import './Footer.css'
+import { Link } from "react-router-dom";
+import "./Footer.css";
 
 // C02 하단 안내 · 담당 PSY (12/26 화면은 WJ가 피그마 보고 만듦) · 부모가 넘기는 이름은 유지
 // 피그마 Glide 01 상세 > 상품 정보부터 푸터까지 > Footer (1440 x 105)
@@ -20,10 +20,11 @@ export default function Footer({ 가이드열기 }) {
         </Link>
         <button type="button" className="푸터__가이드버튼" onClick={가이드열기}>
           입문 가이드 ↗
-        </button>
+        </button>{" "}
+        {/**/}
       </div>
     </footer>
-  )
+  );
 }
 // 왜 야간 로고? → 푸터 바탕이 어두워서 흰 글자 로고가 맞음. 주간 · 야간 상관없이 같음 (피그마 홈 · 상세 다 같음) (AI 사용)
 // 가이드버튼은 왜 button? → 다른 화면으로 가는 게 아니라 창을 여는 거라 Link 말고 button (AI 사용)
