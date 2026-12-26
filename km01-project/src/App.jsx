@@ -26,11 +26,13 @@ function 장바구니불러오기() {
 
 export default function App() {
   const [선택시간대, set선택시간대] = useState("주간");
+  const [장바구니열림, set장바구니열림] = useState(false);
+  const [담은목록, set담은목록] = useState(장바구니불러오기);
 
   function 시간대변경(시간대) {
     set선택시간대(시간대);
   }
-  const [가이드열림, set가이드열림] = useState(false);
+  const [가이드열림, set가이드열림] = useState(true);
 
   function 가이드열기() {
     set가이드열림(true);
@@ -42,8 +44,6 @@ export default function App() {
 
   // 장바구니 (X02) · 담당 WJ
   // 담은목록 한 칸 : { 상품번호, 옵션, 수량 }
-  const [장바구니열림, set장바구니열림] = useState(false);
-  const [담은목록, set담은목록] = useState(장바구니불러오기);
 
   // 담은목록이 바뀔 때마다 저장
   useEffect(() => {
@@ -158,12 +158,18 @@ export default function App() {
             path="*"
             element={
               <section className="없는페이지 화면폭">
-                <p className="없는페이지__라벨">404   /   NOT FOUND</p>
+                <p className="없는페이지__라벨">404 / NOT FOUND</p>
                 <h1 className="없는페이지__글자">없는 페이지예요.</h1>
-                <p className="없는페이지__설명">주소가 잘못됐거나 지금은 없는 상품이에요.</p>
+                <p className="없는페이지__설명">
+                  주소가 잘못됐거나 지금은 없는 상품이에요.
+                </p>
                 <div className="없는페이지__버튼줄">
-                  <Link to="/items" className="버튼">러닝 용품 전체 보기</Link>
-                  <Link to="/" className="버튼">홈으로</Link>
+                  <Link to="/items" className="버튼">
+                    러닝 용품 전체 보기
+                  </Link>
+                  <Link to="/" className="버튼">
+                    홈으로
+                  </Link>
                 </div>
               </section>
             }
