@@ -234,6 +234,43 @@ a.버튼--강조:hover {
 }
 
 
+/* ───────── 4-1. 없는 페이지 (App path="*") ───────── */
+/* 피그마에 없음. 목록 0개 안내(ItemList.css 상품목록__없음)랑 같은 모양
+   App.jsx엔 css 파일이 없어서 여기 둠 (/items/999, /items/abc 같은 주소) */
+.없는페이지 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--간격1);
+
+    padding-block: 160px;   /* 목록 0개 안내랑 같게 */
+    text-align: center;
+}
+
+/* 라벨 : 404 / NOT FOUND (상세 02 / PRODUCT 라벨이랑 같은 글자) */
+.없는페이지__라벨 {
+    color: var(--보조글);
+    font: var(--글자라벨);
+    white-space: pre;   /* / 양옆 3칸 그대로 */
+}
+
+/* 큰 글자 : 목록 '해당하는 상품이 없습니다'랑 같은 크기 */
+.없는페이지__글자 {
+    font: 700 28px/42px var(--글꼴);
+}
+
+.없는페이지__설명 {
+    color: var(--보조글);
+}
+
+/* 버튼줄 : 글자 → 버튼 36 (목록 0개 안내랑 같게, 위 gap 8 + 28) */
+.없는페이지__버튼줄 {
+    display: flex;
+    gap: var(--간격1);
+    margin-top: 28px;
+}
+
+
 /* ───────── 5. 반응형 ───────── */
 /* 다 같이 쓸 값 생기면 여기에 */
 

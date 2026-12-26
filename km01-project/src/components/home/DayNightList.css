@@ -1,1 +1,103 @@
-/* H02 시간대별 추천 · 담당 MJ · 공통 값은 src/styles/common.css 참고 */
+/* H02 시간대별 추천 · 담당 WJ · 공통 값은 src/styles/common.css 참고
+   와이어프레임 기준 추천 띠 높이 128 (위아래 11 + 가로카드 106)
+
+   시간대추천 (섹션)
+   └ 안 (.화면폭)
+     ├ 제목칸 : 라벨 · 제목
+     ├ 카드모음 : 가로카드 3개 (352 x 106, ItemCardWide.css)
+     └ 전체보기
+
+   야간은 헤더 야간이랑 같은 어두운 배경 (시간대추천--야간) */
+
+
+/* ───────── 섹션 ───────── */
+/* 흰 배경, 아래 선 1px */
+.시간대추천 {
+  background: var(--흰색);
+  border-bottom: 1px solid var(--구분선);
+}
+
+/* 안 : 제목칸 · 카드모음 · 전체보기 가로로, 높이 128 */
+.시간대추천__안 {
+  display: flex;
+  align-items: center;
+  gap: var(--간격3);
+
+  min-height: 128px;
+  padding-block: 11px;
+}
+
+
+/* ───────── 제목칸 ───────── */
+/* 라벨, 제목 위아래로 4. 줄어들지 않게 */
+.시간대추천__제목칸 {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 라벨 : 01 / DAY PICKS (입문 장비 섹션명이랑 같은 모양) */
+.시간대추천__라벨 {
+  color: var(--보조글);
+  font: 500 12px/17px var(--숫자글꼴);
+  letter-spacing: 1.4px;
+}
+
+/* 제목 : 주간 추천 */
+.시간대추천__제목 {
+  font: var(--글자작은제목);
+}
+
+
+/* ───────── 카드모음 ───────── */
+/* 카드 3개 같은 폭, 남는 폭은 카드모음이 차지 → 전체보기는 오른쪽 끝 */
+.시간대추천__카드모음 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 카드 이름 길면 … 로 줄임 (한 줄 띠라서) */
+.시간대추천__카드모음 .가로카드 {
+  min-width: 0;
+}
+.시간대추천__카드모음 .가로카드__글자칸 {
+  min-width: 0;
+}
+.시간대추천__카드모음 .가로카드__이름 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+/* ───────── 전체보기 ───────── */
+/* 작은 링크, 마우스 올리면 밑줄 */
+.시간대추천__전체보기 {
+  flex-shrink: 0;
+  font: var(--글자필터);
+}
+.시간대추천__전체보기:hover {
+  text-decoration: underline;
+}
+
+
+/* ───────── 야간 ───────── */
+/* 헤더 야간이랑 같은 어두운 배경, 글자 흰색, 선은 어두운 선 */
+.시간대추천--야간 {
+  color: var(--흰색);
+  background: var(--글자);
+  border-bottom-color: var(--color-border-dark);
+}
+.시간대추천--야간 .시간대추천__라벨,
+.시간대추천--야간 .가로카드__가격 {
+  color: var(--color-muted-inverse);
+}
+.시간대추천--야간 .가로카드 {
+  color: var(--흰색);
+  border-left-color: var(--color-border-dark);
+}
+.시간대추천--야간 .가로카드__사진칸 {
+  background: var(--color-dark-surface);
+}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { items } from "../data/items.js";
 import MainBanner from "../components/home/MainBanner.jsx"; // H01 · PSY
-import DayNightList from "../components/home/DayNightList.jsx"; // H02 · MJ
+import DayNightList from "../components/home/DayNightList.jsx"; // H02 · WJ
 import ShoeFinder from "../components/home/ShoeFinder.jsx"; // H03 · SH
 import ShoeResult from "../components/home/ShoeResult.jsx"; // H04 · JS
 import StarterGear from "../components/home/StarterGear.jsx"; // H05 · WJ
