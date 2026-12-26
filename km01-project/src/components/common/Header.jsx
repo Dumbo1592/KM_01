@@ -16,7 +16,7 @@ export default function Header({ 가이드열기, 장바구니열기, 담은수 
         <button>입문가이드</button>
       </nav>
       <div className="우측메뉴">
-        <button></button>
+        <button>검색</button>
         {/* 이 부분 지우지 마세요 · WJ 장바구니 구현 */}
         <button type="button" onClick={장바구니열기}>
           장바구니 <span className="장바구니수량">{담은수}</span>

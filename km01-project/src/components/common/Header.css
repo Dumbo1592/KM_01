@@ -9,4 +9,19 @@
   justify-content: space-between;
 }
 .로고 {
+  width: 141.39px;
+  height: 30px;
+  font: italic 800 40px / 48px var(--제목글꼴);
+  color: var(--글자);
+  gap: 9px;
+}
+.메뉴 {
+  display: flex;
+  align-items: center;
+  gap: 71px;
+  font: var(--글자메뉴);
+}
+.우측메뉴 {
+}
+.장바구니수량 {
 }
