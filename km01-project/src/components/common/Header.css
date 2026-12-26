@@ -11,17 +11,45 @@
 .로고 {
   width: 141.39px;
   height: 30px;
-  font: italic 800 40px / 48px var(--제목글꼴);
-  color: var(--글자);
-  gap: 9px;
 }
 .메뉴 {
+  justify-content: space-between;
+  /* width: 146px;
+  height: 76px; */
   display: flex;
   align-items: center;
   gap: 71px;
   font: var(--글자메뉴);
 }
 .우측메뉴 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--글자메뉴);
 }
 .장바구니수량 {
+  width: 34px;
+  height: 28px;
+  border-radius: 10%;
+  background: var(--color-lime);
+  font: var(--글자필터);
+  color: var(--글자);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.헤더.야간 {
+  background-color: var(--글자);
+  color: var(--흰색);
+}
+.검색 {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.현재메뉴 {
+  height: var(--상단높이);
+  border-bottom: 4px solid var(--강조);
 }
