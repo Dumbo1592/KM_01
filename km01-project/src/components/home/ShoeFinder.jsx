@@ -58,7 +58,8 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
   }
 
   return (
-    <section className="Shoe_Finder">
+    <section className="Shoe_Finder" id="shoe-finder">
+      {/*⭐ PSY: 헤더 러닝화 찾기 이동 기능을 위해 id 추가함⭐ */}
       <div className="Shoe_Finder_Inner">
         <header className="Shoe_Finder_Header">
           <div>
