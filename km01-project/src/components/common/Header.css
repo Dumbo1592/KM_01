@@ -2,8 +2,9 @@
 .헤더 {
   background-color: var(--바탕);
   height: var(--상단높이);
-  padding-left: var(--여백);
-  padding-right: var(--여백);
+}
+.헤더내용 {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
