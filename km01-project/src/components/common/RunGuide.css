@@ -1,1 +1,79 @@
 /* C04 입문 가이드 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
+.가이드창 {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+
+  width: 760px;
+  height: 630px;
+  padding: 32px 42px;
+  background: var(--바탕);
+  z-index: 11;
+}
+
+.가이드배경 {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0; /* 헤더는 가리지 않음 */
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.24); /* 24% 어둡게 */
+  z-index: 10; /* 창(11)보다 아래 */
+}
+
+.가이드__제목줄 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 29px;
+  border-bottom: 1px solid var(--글자);
+}
+
+.가이드__제목줄 h2 {
+  font: italic 800 42px / 48px var(--제목글꼴);
+}
+
+.가이드창__닫기 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 82px;
+  height: 38px;
+
+  border-radius: 4px;
+  background: var(--글자);
+  color: var(--흰색);
+}
+
+.가이드__번호 {
+  font: 500 16px / 28px var(--숫자글꼴);
+}
+
+.가이드__줄 {
+  display: flex;
+  gap: 35px;
+  padding: 14px 0 31px;
+  border-bottom: 1px solid var(--구분선);
+}
+
+.가이드__줄 h3 {
+  font: 700 20px / 30px var(--글꼴);
+  font-weight: bold;
+}
+
+.가이드__줄 p {
+  font: 400 15px / 23px var(--글꼴);
+  margin-top: 4px;
+  color: var(--보조글);
+}
+
+.가이드__찾기 {
+  display: flex; /* 공통은 inline-flex라 한 줄 전체로 늘림 */
+  width: 100%;
+  height: 53px;
+  margin-top: 31px; /* 마지막 회색 선과 버튼 사이 */
+  font: 700 15px / 23px var(--글꼴);
+}

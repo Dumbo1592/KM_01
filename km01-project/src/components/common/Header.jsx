@@ -97,7 +97,6 @@ export default function Header({
           <button
             className={선택메뉴 === "입문가이드" ? "현재메뉴" : ""}
             onClick={() => {
-              set선택메뉴("입문가이드");
               가이드열기();
             }}
           >
