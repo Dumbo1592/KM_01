@@ -25,6 +25,11 @@ function 장바구니불러오기() {
 }
 
 export default function App() {
+  const [선택시간대, set선택시간대] = useState("주간");
+
+  function 시간대변경(시간대) {
+    set선택시간대(시간대);
+  }
   const [가이드열림, set가이드열림] = useState(false);
 
   function 가이드열기() {
@@ -58,12 +63,16 @@ export default function App() {
   // 2. 무엇을? 같은 상품 · 같은 옵션이 이미 있으면 수량 +1, 없으면 새 줄 추가
   // 3. 어떻게? filter로 같은 줄이 있는지 보고, map으로 수량만 바꾼 새 목록을 만듦
   function 장바구니담기(상품번호, 옵션) {
-    const 같은줄 = 담은목록.filter((담은것) => 담은것.상품번호 === 상품번호 && 담은것.옵션 === 옵션);
+    const 같은줄 = 담은목록.filter(
+      (담은것) => 담은것.상품번호 === 상품번호 && 담은것.옵션 === 옵션,
+    );
     if (같은줄.length > 0) {
       set담은목록(
         담은목록.map((담은것) =>
-          담은것.상품번호 === 상품번호 && 담은것.옵션 === 옵션 ? { ...담은것, 수량: 담은것.수량 + 1 } : 담은것
-        )
+          담은것.상품번호 === 상품번호 && 담은것.옵션 === 옵션
+            ? { ...담은것, 수량: 담은것.수량 + 1 }
+            : 담은것,
+        ),
       );
     } else {
       set담은목록([...담은목록, { 상품번호: 상품번호, 옵션: 옵션, 수량: 1 }]);
@@ -80,7 +89,7 @@ export default function App() {
         }
         const 새수량 = 담은것.수량 + 더할값;
         return { ...담은것, 수량: 새수량 < 1 ? 1 : 새수량 };
-      })
+      }),
     );
   }
 
@@ -106,19 +115,43 @@ export default function App() {
           0번 담기 (확인용)
         </button>
       </nav>
-      <Header 가이드열기={가이드열기} 장바구니열기={장바구니열기} 담은수={담은목록.length} />
+      <Header
+        가이드열기={가이드열기}
+        장바구니열기={장바구니열기}
+        담은수={담은목록.length}
+        선택시간대={선택시간대}
+      />
       {/* 장바구니 : 헤더 바로 아래에서 열림 */}
-      {장바구니열림 && <CartPanel 담은목록={담은목록} 수량바꾸기={수량바꾸기} 상품지우기={상품지우기} 장바구니닫기={장바구니닫기} />}
+      {장바구니열림 && (
+        <CartPanel
+          담은목록={담은목록}
+          수량바꾸기={수량바꾸기}
+          상품지우기={상품지우기}
+          장바구니닫기={장바구니닫기}
+        />
+      )}
       <main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/"
+            element={
+              <HomePage 선택시간대={선택시간대} 시간대변경={시간대변경} />
+            }
+          />
           <Route path="/items" element={<ListPage />} />
           {/* 상품마다 상세 주소 하나씩 (/items/0, /items/1 ...) · 그 상품을 DetailPage에 바로 넘김 */}
           {items.map((상품) => (
-            <Route key={상품.id} path={"/items/" + 상품.id} element={<DetailPage 상품정보={상품} />} />
+            <Route
+              key={상품.id}
+              path={"/items/" + 상품.id}
+              element={<DetailPage 상품정보={상품} />}
+            />
           ))}
           {/* C04 확인용 임시 주소 · 창 구현 후 삭제 */}
-          <Route path="/guide" element={<RunGuide 가이드닫기={가이드닫기} 상품목록={items} />} />
+          <Route
+            path="/guide"
+            element={<RunGuide 가이드닫기={가이드닫기} 상품목록={items} />}
+          />
           <Route
             path="*"
             element={

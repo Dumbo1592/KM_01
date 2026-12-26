@@ -10,15 +10,15 @@ import StarterGear from "../components/home/StarterGear.jsx"; // H05 · WJ
 
 // 네 질문 모두 '모름' = 빈 문자열
 const 빈조건 = { 노면: "", 쿠션: "", 발너비: "", 뒤꿈치: "" };
-
-export default function HomePage() {
-  const [선택시간대, set선택시간대] = useState("주간");
+// 선택시간대,시간대변경 추가함-psy
+export default function HomePage({ 선택시간대, 시간대변경 }) {
+  // const [선택시간대, set선택시간대] = useState("주간");⭐psy 주석처리 확인후 삭제요청
   const [선택조건, set선택조건] = useState(빈조건);
 
   // 시간대 한 값(주간 · 야간)을 받아 바꾼다
-  function 시간대변경(시간대) {
-    set선택시간대(시간대);
-  }
+  // function 시간대변경(시간대) {
+  //   set선택시간대(시간대);
+  // }  ⭐psy 주석처리 확인후 삭제요청⭐
 
   // 항목 하나만 바꾸고 나머지 세 조건은 그대로 둔다
   function 조건변경(항목, 값) {
