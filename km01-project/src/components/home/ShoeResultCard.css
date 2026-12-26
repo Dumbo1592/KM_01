@@ -1,15 +1,10 @@
 /* H04 추천 카드 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
 .shortlist_box {
     position: relative;
-    box-sizing: border-box;
-    min-height: 332px;
-    padding: 13px 15px 23px 16px;
-    box-shadow: inset 0 1px 0 #85897b;               /* 위쪽 얇은 줄 */
-    color: var(--color-ink);
+    min-height: 20.75rem;
+    padding: 0.8125rem 0.9375rem 1.4375rem 1rem;
+    box-shadow: inset 0 1px 0 var(--color-border-strong);   /* 위쪽 얇은 줄 */
 }
-
-.shortlist_box p,
-.shortlist_box h3 { margin: 0; }
 
 /* 1위 카드만 두꺼운 검은 줄 */
 .shortlist_box:first-child {
@@ -20,11 +15,11 @@
 .shortlist_box:not(:first-child)::before {
     content: '';
     position: absolute;
-    top: 20px;
-    bottom: 20px;
+    top: 1.25rem;
+    bottom: 1.25rem;
     left: -9px;
     width: 1px;
-    background-color: #d4d7cb;
+    background-color: var(--구분선);
 }
 
 .recommend_bar {
@@ -34,22 +29,22 @@
 }
 
 .recommend_reason {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 1.43;
 }
 
 .recommend {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 84px;
-    height: 34px;
+    width: 5.25rem;
+    height: 2.125rem;
     font-family: 'Roboto Mono', 'Noto Sans KR', monospace;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.2px;
-    background-color: #dee3da;
+    background-color: var(--color-surface-strong);
     border-radius: 5px;
 }
 
@@ -59,73 +54,119 @@
 }
 
 .product_photo {
-    display: block;
-    width: 224px;
-    height: 109px;
-    margin: 12px auto 0;
+    width: 14rem;
+    height: 6.8125rem;
+    margin: 0.75rem auto 0;
     object-fit: contain;
 }
 
-.shortlist_box .product_name {
-    margin-top: 17px;
+.product_name {
+    margin-top: 1.0625rem;
     font-family: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
-    font-size: 29px;
+    font-size: 1.8125rem;
     font-weight: 800;
     font-style: italic;
-    line-height: 36px;
+    line-height: 1.241;
 }
 
-.shortlist_box .product_feature {
-    margin-top: 8px;
-    font-size: 15px;
+.product_feature {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 1.6;
 }
 
-.shortlist_box .product_review {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 20px;
+.product_review {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.43;
 }
 
-.shortlist_box .product_link {
+.product_link {
     display: inline-block;
-    color: inherit;
-    text-decoration: none;
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    line-height: 20px;
-}
-
-.shortlist_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.버튼.shortlist_change {
-    box-sizing: border-box;
-    flex-shrink: 0;
-    width: 110px;
-    min-height: 37px;
-    padding: 0;
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffffff;
-    background: var(--color-ink);
-    border-color: var(--color-ink);
+    line-height: 1.43;
 }
 
 /* 링크의 클릭 영역을 카드 전체로 넓힘 */
-.shortlist_box .product_link::after {
+.product_link::after {
     content: '';
     position: absolute;
     inset: 0;
 }
 
-
 /* 카드에 마우스를 올리면 밑줄 */
 .shortlist_box:hover .product_link {
     text-decoration: underline;
+}
+
+/* 조건 바꾸기 버튼 */
+.버튼.shortlist_change {
+    flex-shrink: 0;
+    width: 6.875rem;
+    min-height: 2.3125rem;
+    padding: 0;
+    font-size: 0.8125rem;
+    color: var(--흰색);
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+}
+
+/* ───────── 태블릿 ───────── */
+@media (max-width: 1199px) {
+    .shortlist_box {
+        padding-inline: 0.5rem;
+    }
+
+    .shortlist_box:not(:first-child) {
+        box-shadow: inset 0 1px 0 var(--구분선);
+    }
+
+    /* 세로줄 없음 */
+    .shortlist_box:not(:first-child)::before {
+        display: none;
+    }
+}
+
+/* ───────── 모바일 ───────── */
+@media (max-width: 959px) {
+    .shortlist_box {
+        min-height: 0;
+        padding: 0.7rem 0 1rem;
+    }
+
+    .recommend {
+        width: 5.65rem;             /* 79px */
+        height: 1.85rem;            /* 26px */
+    }
+
+    .product_photo {
+        width: 17.15rem;            /* 240px */
+        height: 9.5rem;             /* 133px */
+        margin-top: 0.45rem;
+    }
+
+    .product_name {
+        margin-top: 0.25rem;
+        font-size: 2rem;            /* 28px */
+        line-height: 1.42;
+    }
+
+    .product_feature {
+        margin-top: 0.3rem;
+    }
+
+    .product_review {
+        color: var(--color-muted);
+    }
+
+    /* 시안에 글자가 없어서 감춤. 카드를 누르면 그대로 이동 */
+    .product_link {
+        display: block;
+        margin-top: 0;
+        font-size: 0;
+        line-height: 0;
+    }
 }

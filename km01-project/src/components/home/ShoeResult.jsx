@@ -30,7 +30,6 @@ export default function ShoeResult({ 선택조건, 상품목록 }) {
           <h1 className='shortlist_title'>나에게 맞는 러닝화</h1>
           <p className='shortlist_condition'> {조건문구 || '평점이 높은 순으로 추천해요'}</p>
         </div>
-        <a href="#shoe-finder" className='버튼 shortlist_change'>조건 바꾸기 ↑</a>
       </div>
       
       <div className='shortlist_list'>
@@ -42,3 +41,4 @@ export default function ShoeResult({ 선택조건, 상품목록 }) {
     </section>
   )
 }
+        
