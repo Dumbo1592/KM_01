@@ -6,13 +6,14 @@ import Review from '../components/detail/Review.jsx'
 import Delivery from '../components/detail/Delivery.jsx'
 
 // 상품정보 : App에서 주소(/items/번호)에 맞는 상품 하나를 넘겨줌
-export default function DetailPage({ 상품정보 }) {
+// 장바구니담기 : App에서 받아서 ItemInfo로 넘김 · WJ 추가 (12/27)
+export default function DetailPage({ 상품정보, 장바구니담기 }) {
   // 러닝화인지
   const 러닝화인가 = 상품정보.category === '러닝화'
 
   return (
     <>
-      <ItemInfo 상품정보={상품정보} />
+      <ItemInfo 상품정보={상품정보} 장바구니담기={장바구니담기} />
       <Delivery 상품정보={상품정보} />
       {러닝화인가 && (
         <>

@@ -1,5 +1,13 @@
 /* D05 바로가기 탭과 배송 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
 .상세탭 {
+  padding-bottom: 28px;
+}
+
+#info,
+#shipping,
+#review,
+#tip {
+  scroll-margin-top: var(--상단높이);
 }
 
 .상세메뉴 {
@@ -14,6 +22,12 @@
   justify-content: center;
   align-items: center;
   font: var(--글자메뉴);
+  gap: 10px;
+  border-left: 1px solid var(--구분선);
+}
+
+.상세메뉴 a:first-child {
+  border-left: none;
 }
 .선택탭 {
   border-bottom: 4px solid var(--강조);

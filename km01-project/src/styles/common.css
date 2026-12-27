@@ -92,7 +92,7 @@
 
 body {
     color: var(--글자);
-    background-color: var(--흰색);
+    background-color: var(--바탕);   /* 목록 · 상세 배경 #F6F5EF (12/26 JS 확인) */
 
     font: var(--글자본문);
 
@@ -177,13 +177,8 @@ img {
     line-height: 23px;
 }
 
-/* 마우스 올렸을 때 */
+/* 마우스 올렸을 때 : 검은 테두리는 뺌 (12/26 팀 확인), 연두 버튼만 색 바뀜 */
 /* [수업 이상] :enabled = 비활성 아닌 버튼만 */
-.버튼:enabled:hover,
-a.버튼:hover {
-    border-color: var(--글자);
-}
-
 .버튼--강조:enabled:hover,
 a.버튼--강조:hover {
     background: var(--color-lime-hover);
@@ -235,124 +230,60 @@ a.버튼--강조:hover {
 
 
 /* ───────── 4-1. 없는 페이지 (App path="*") ───────── */
-/* 피그마에 없음. 목록 0개 안내(ItemList.css 상품목록__없음)랑 같은 모양
+/* 피그마 KM:01 / 404 · 없는 페이지 (1080-4395) · 헤더랑 푸터 사이 500, 글자 묶음 가운데
    App.jsx엔 css 파일이 없어서 여기 둠 (/items/999, /items/abc 같은 주소) */
 .없는페이지 {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: var(--간격1);
 
-    padding-block: 160px;   /* 목록 0개 안내랑 같게 */
+    min-height: 500px;
     text-align: center;
 }
 
-/* 라벨 : 404 / NOT FOUND (상세 02 / PRODUCT 라벨이랑 같은 글자) */
+/* 라벨 : 404  /  NOT FOUND · 숫자 글꼴 500 13/20 */
 .없는페이지__라벨 {
     color: var(--보조글);
-    font: var(--글자라벨);
-    white-space: pre;   /* / 양옆 3칸 그대로 */
+    font: 500 13px/20px var(--숫자글꼴);
+    white-space: pre;   /* / 양옆 2칸 그대로 (피그마) */
 }
 
-/* 큰 글자 : 목록 '해당하는 상품이 없습니다'랑 같은 크기 */
+/* 큰 글자 : 700 26/36, 글자 사이 살짝 좁게 · 라벨 아래 13 */
 .없는페이지__글자 {
-    font: 700 28px/42px var(--글꼴);
+    margin-top: 13px;
+    font: 700 26px/36px var(--글꼴);
+    letter-spacing: -0.7px;
 }
 
+/* 설명 : 본문 16/24 보조색 · 큰 글자 아래 15 */
 .없는페이지__설명 {
+    margin-top: 15px;
     color: var(--보조글);
 }
 
-/* 버튼줄 : 글자 → 버튼 36 (목록 0개 안내랑 같게, 위 gap 8 + 28) */
+/* 버튼줄 : 설명 아래 24, 버튼 사이 10 */
 .없는페이지__버튼줄 {
     display: flex;
-    gap: var(--간격1);
-    margin-top: 28px;
+    gap: 10px;
+    margin-top: 24px;
+}
+/* 버튼 : 글자 700 13/20, 양옆 24 (높이 40은 .버튼 그대로) */
+.없는페이지__버튼 {
+    padding-inline: 23px;   /* 피그마 24 - 테두리 1 */
+    font: var(--글자배지);
+}
+/* 러닝 용품 전체 보기 : 검은 바탕 흰 글자 */
+.없는페이지__버튼--진하게 {
+    color: var(--흰색);
+    background: var(--글자);
+    border-color: var(--글자);
+}
+a.없는페이지__버튼--진하게:hover {
+    background: var(--color-border-dark);
+    border-color: var(--color-border-dark);
 }
 
 
 /* ───────── 5. 반응형 ───────── */
 /* 다 같이 쓸 값 생기면 여기에 */
-
-
-/* ───────── 개발용 (제출 전에 아래 다 지우기) ───────── */
-/* 작업칸, 위쪽 이동 메뉴 */
-/* 폭은 안 묶음. 각 영역이 .화면폭으로 1440 맞춤 (예전엔 1160으로 묶여서 피그마랑 크기 달랐음) */
-.뼈대 {
-    padding-block: 12px;
-}
-
-/* 위쪽 이동 메뉴 */
-.이동 {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-
-    margin: 0 12px 20px;
-    padding: 12px 16px;
-
-    color: white;
-    background: #18201b;
-    border-radius: 8px;
-}
-
-.이동 strong {
-    margin-right: auto;
-    color: var(--강조);
-}
-
-.이동 a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-/* 작업칸 (팀원 영역 자리) */
-.작업칸 {
-    margin: 12px 0;
-    padding: 16px 24px;
-
-    background: white;
-    border: 1px dashed #98a39a;
-    border-radius: 8px;
-}
-
-.작업칸 > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-}
-
-/* 영역 번호 (H01 등) */
-.작업칸 b {
-    padding: 0 8px;
-
-    background: #e7f6c7;
-    border-radius: 4px;
-
-    font: 700 13px/24px monospace;
-}
-
-.작업칸 strong {
-    font-size: 18px;
-}
-
-/* 파일 이름 */
-.작업칸 code {
-    margin-left: auto;
-
-    color: #566159;
-    font-size: 13px;
-}
-
-.작업칸 p {
-    margin-top: 4px;
-    color: #525c54;
-}
-
-.작업칸 .작업칸 {
-    margin-bottom: 0;
-    background: var(--바탕);
-}

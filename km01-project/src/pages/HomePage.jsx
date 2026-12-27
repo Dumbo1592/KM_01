@@ -1,5 +1,5 @@
 // 홈 페이지 · 담당 WJ
-// 선택시간대(H01 · H02 · H05)와 선택조건(H03 · H04)을 이 페이지 한 곳에서 관리한다
+// 선택조건(H03 · H04)은 이 페이지에서 관리, 선택시간대(H01 · H02 · H05)는 헤더도 써서 App에서 받아 옴
 import { useState } from "react";
 import { items } from "../data/items.js";
 import MainBanner from "../components/home/MainBanner.jsx"; // H01 · PSY
@@ -12,13 +12,7 @@ import StarterGear from "../components/home/StarterGear.jsx"; // H05 · WJ
 const 빈조건 = { 노면: "", 쿠션: "", 발너비: "", 뒤꿈치: "" };
 // 선택시간대,시간대변경 추가함-psy
 export default function HomePage({ 선택시간대, 시간대변경 }) {
-  // const [선택시간대, set선택시간대] = useState("주간");⭐psy 주석처리 확인후 삭제요청
   const [선택조건, set선택조건] = useState(빈조건);
-
-  // 시간대 한 값(주간 · 야간)을 받아 바꾼다
-  // function 시간대변경(시간대) {
-  //   set선택시간대(시간대);
-  // }  ⭐psy 주석처리 확인후 삭제요청⭐
 
   // 항목 하나만 바꾸고 나머지 세 조건은 그대로 둔다
   function 조건변경(항목, 값) {

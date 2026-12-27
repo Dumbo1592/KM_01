@@ -161,6 +161,25 @@
     font: 700 16px/24px var(--글꼴);
     cursor: pointer;
 }
+/* 1일 때 − : 피그마는 모양 그대로, 눌러도 1 밑으로 안 내려감 */
+.장바구니__수량버튼:disabled {
+    cursor: default;
+}
+/* 삭제 : 피그마 장바구니 (547-1811) · 오른쪽 위, 이름 줄 높이, 글자 + 밑줄 */
+.장바구니__삭제버튼 {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+
+    color: var(--글자);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    font: 700 13px/20px var(--글꼴);
+}
+.장바구니__삭제버튼:hover {
+    color: var(--보조글);
+}
 /* 가운데 숫자 칸 57 (650 ~ 707) · 700 16/24 */
 .장바구니__수량글자 {
     width: 57px;

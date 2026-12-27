@@ -12,7 +12,8 @@ const 너비이름 = { '딱 맞게': '일반', '여유 있게': '넓게' }
 const 쿠션이름 = { '적당히': '적당한 쿠션', '푹신하게': '푹신한 쿠션' }
 const 뒤꿈치이름 = { '자유롭게': '자유로운 착용감', '든든하게': '든든한 지지' }
 
-export default function ItemInfo({ 상품정보 }) {
+// 장바구니담기 : App에서 DetailPage 거쳐 받음 · WJ 추가 (12/27)
+export default function ItemInfo({ 상품정보, 장바구니담기 }) {
   const 상품 = 상품정보
   const [선택사이즈, set선택사이즈] = useState('')
   const [선택너비, set선택너비] = useState('딱 맞게')
@@ -40,6 +41,16 @@ export default function ItemInfo({ 상품정보 }) {
       return
     }
     // 장바구니에 담는 코드가 들어갈 자리
+    // ↓ 장바구니 담기 연결 · WJ 추가 (12/27)
+    // 옵션 글자 : 러닝화 '일반 · 260 mm' / 의류 · 액세서리 'M' / 사이즈 없으면 'FREE'
+    let 옵션 = 'FREE'
+    if (상품.발너비) {
+      옵션 = 너비이름[선택너비] + ' · ' + 선택사이즈 + ' mm'
+    } else if (선택사이즈 !== '') {
+      옵션 = 선택사이즈
+    }
+    장바구니담기(상품.id, 옵션)
+    // ↑ WJ 추가 끝
   }
 
   return (
@@ -50,7 +61,8 @@ export default function ItemInfo({ 상품정보 }) {
         <span>{상품.name}</span>
       </div>
 
-      <div className='detail_box'>
+      {/* id='option' : 옵션으로 돌아가기(ItemDetail) 버튼이 이 위치로 옴 · WJ 추가 (12/27) */}
+      <div className='detail_box' id='option'>
         <div className='detail_photo_box'>
           <img className='detail_photo' src={상품.imageUrl} alt={상품.name} />
           {상품.배지 && <p className='best_tag'>{상품.배지}</p>}
