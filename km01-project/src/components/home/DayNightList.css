@@ -98,6 +98,7 @@
   color: var(--흰색);
   border-left-color: var(--color-border-dark);
 }
+/* 야간 사진 뒤 칸 : 어두운 사진이 묻히지 않게 밝은 회색 (12/26 팀 확인) */
 .시간대추천--야간 .가로카드__사진칸 {
-  background: var(--color-dark-surface);
+  background: var(--color-muted-inverse);
 }
