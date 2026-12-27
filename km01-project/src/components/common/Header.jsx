@@ -115,7 +115,7 @@ export default function Header({
           </button>
         </div>
       </div>
-      {검색열림 && <SearchPanel />}
+      {검색열림 && <SearchPanel 검색닫기={() => set검색열림(false)} />}
     </header>
   );
 }

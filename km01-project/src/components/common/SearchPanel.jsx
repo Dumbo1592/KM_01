@@ -2,14 +2,54 @@
 //psy 검색기능 구현
 
 import "./SearchPanel.css";
+import { useState } from "react";
+import { items } from "../../data/items.js";
+import ItemCardWide from "./ItemCardWide.jsx";
 
-export default function SearchPanel() {
+export default function SearchPanel({ 검색닫기 }) {
+  const [검색어, set검색어] = useState("");
+  const 검색상품 = items.filter((상품) => 상품.name.includes(검색어));
   return (
     <section className="검색패널">
       <div className="검색상단 화면폭">
         <h2>SEARCH</h2>
         <span>상품 검색</span>
-        <button>닫기 ×</button>
+        <button onClick={검색닫기}>닫기 ×</button>
+      </div>
+      <div className="검색본문 화면폭">
+        <div className="검색왼쪽">
+          <span>01 / SEARCH</span>
+          <div className="검색입력칸">
+            <input
+              type="text"
+              placeholder="상품명 또는 키워드 검색"
+              value={검색어}
+              onChange={(e) => set검색어(e.target.value)}
+            />
+            <button onClick={() => set검색어("")}>×</button>
+          </div>
+          <h3>추천 검색어</h3>
+          <div className="추천검색어">
+            <button onClick={() => set검색어("러닝화")}>러닝화</button>
+            <button onClick={() => set검색어("포장도로")}>포장도로</button>
+            <button onClick={() => set검색어("흙길·자갈길")}>
+              흙길·자갈길
+            </button>
+            <button onClick={() => set검색어("의류")}>의류</button>
+            <button onClick={() => set검색어("액세서리")}>액세서리</button>
+            <button onClick={() => set검색어("야간 안전")}>야간 안전</button>
+          </div>
+          <p>검색창을 눌러 상품을 고르거나 추천 검색어를 선택하세요.</p>
+        </div>
+
+        <div className="검색오른쪽">
+          <span>02 / RESULTS</span>
+          <div className="검색결과">
+            {검색상품.map((상품) => (
+              <ItemCardWide key={상품.id} 상품정보={상품} 특징 가격오른쪽 />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
