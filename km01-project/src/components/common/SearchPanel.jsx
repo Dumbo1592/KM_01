@@ -8,7 +8,13 @@ import ItemCardWide from "./ItemCardWide.jsx";
 
 export default function SearchPanel({ 검색닫기 }) {
   const [검색어, set검색어] = useState("");
-  const 검색상품 = items.filter((상품) => 상품.name.includes(검색어));
+  const 검색상품 = items.filter(
+    (상품) =>
+      상품.name.toLowerCase().includes(검색어.toLowerCase()) ||
+      상품.category.includes(검색어) ||
+      (상품.노면 || "").includes(검색어) ||
+      (상품.하위분류 || "").includes(검색어),
+  );
   return (
     <section className="검색패널">
       <div className="검색상단 화면폭">
@@ -43,10 +49,16 @@ export default function SearchPanel({ 검색닫기 }) {
         </div>
 
         <div className="검색오른쪽">
-          <span>02 / RESULTS</span>
+          <div className="검색결과상단">
+            <span>02 / RESULTS</span>
+            <span>전체 상품 {검색상품.length}</span>
+          </div>
           <div className="검색결과">
+            {검색상품.length === 0 && <p>검색 결과가 없습니다.</p>}
             {검색상품.map((상품) => (
-              <ItemCardWide key={상품.id} 상품정보={상품} 특징 가격오른쪽 />
+              <div key={상품.id} onClick={검색닫기}>
+                <ItemCardWide 상품정보={상품} 특징 가격오른쪽 />
+              </div>
             ))}
           </div>
         </div>
