@@ -63,7 +63,7 @@
     /* 글꼴 : index.html에서 구글폰트로 불러옴 */
     --글꼴: "Noto Sans KR", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 한글, 본문 */
     --제목글꼴: "Barlow Condensed", "Arial Narrow", sans-serif; /* 큰 영어 제목 (DAY RUN, SHOE FINDER) */
-    --숫자글꼴: "Roboto Mono", ui-monospace, monospace; /* 가격, 작은 라벨 (₩189,000) */
+    --숫자글꼴: "Roboto Mono", "Noto Sans KR", ui-monospace, monospace; /* 가격, 작은 라벨 (₩189,000) */
 
     /* 글자 : 피그마 홈, 목록, 상세에서 여러 번 나오는 것만 */
     /* 쓸 때는 font: var(--글자본문); 한 줄로 */

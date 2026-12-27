@@ -1,9 +1,33 @@
 import "./MainBanner.css";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 // H01 메인 배너 · 담당 PSY · 부모가 넘기는 이름은 유지
 // 배경 사진 · 제목 · 설명 · 이동 버튼 · 주간과 야간 전환
 // 아래 작업칸 표시를 담당 화면으로 교체
 export default function MainBanner({ 선택시간대, 시간대변경 }) {
+
+  // 화면이 맨 위에 있는지
+const [맨위, set맨위] = useState(true);
+
+useEffect(() => {
+  const 스크롤확인 = () => set맨위(window.scrollY < 50);
+
+  스크롤확인();
+  window.addEventListener("scroll", 스크롤확인);
+  return () => window.removeEventListener("scroll", 스크롤확인);
+}, []);
+
+// 맨 위에 있을 때만 5초마다 주간 ↔ 야간
+useEffect(() => {
+  if (!맨위) return;
+
+  const 타이머 = setTimeout(() => {
+    시간대변경(선택시간대 === "주간" ? "야간" : "주간");
+  }, 5000);
+
+  return () => clearTimeout(타이머);
+}, [선택시간대, 맨위]);
+
   return (
     <section
       className={선택시간대 === "야간" ? "main-banner 야간" : "main-banner"}
