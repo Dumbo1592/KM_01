@@ -8,13 +8,13 @@ import { useState, useEffect } from "react";
 const 배너문구 = {
   주간: {
     제목: "DAY RUN",
-    소제목: "첫 러닝, 내 페이스로",
-    소개: "햇살 아래 가볍게, 눈부심을 덜어줄 러닝 용품을 만나보세요.",
+    소제목: "첫 러닝, 내 페이스로.",
+    소개: "햇살 아래 가볍게, 눈부심을 덜어 줄 러닝 용품을 만나보세요.",
   },
   야간: {
     제목: "NIGHT RUN",
     소제목: "해가 져도, 내 페이스로",
-    소개: "어두운 길을 밝히는 조명과 반사 장비를 만나보세요",
+    소개: "어두운 길을 밝히는 조명과 반사 장비를 만나보세요.",
   },
 };
 
@@ -76,10 +76,10 @@ useEffect(() => {
           
           <span className="하단">
             {선택시간대 === "야간"
-              ? "02 / AFTER DARK EDITION"
-              : "01 / DAYLIGHT EDITION"}
+              ? "02  /  AFTER DARK EDITION"
+              : "01  /  DAYLIGHT EDITION"}
           </span>
-          <div>
+          <div className="배너버튼줄">
             <Link to="/#shoe-finder" className="버튼 러닝화찾기">
               내 러닝화 찾기 ↓
             </Link>
@@ -87,7 +87,7 @@ useEffect(() => {
               to={
                 선택시간대 === "야간" ? "/items?time=night" : "/items?time=day"
               }
-              className="버튼 버튼--강조"
+              className="버튼 버튼--강조 용품보기"
             >
               {선택시간대 === "야간" ? "야간 용품 보기" : "주간 용품 보기"}
             </Link>

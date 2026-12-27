@@ -27,9 +27,22 @@
 
 .배너내용 {
   height: 100%;
-  padding-top: 56px;
+  padding-top: 54px;
   position: relative;
 }
+
+.배너버튼줄 {
+  display: flex;
+  align-items: flex-start;   /* 두 버튼 위쪽을 맞춤 */
+  letter-spacing: 0;
+}
+.용품보기 {
+  width: 129px;
+  height: 40px;
+  padding: 0;
+  font: 700 13px / 20px var(--글꼴);
+}
+
 .main {
   color: white;
   letter-spacing: -0.7px;
@@ -52,7 +65,7 @@
 
 .main-banner h1 {
   letter-spacing: -2px;
-  margin-top: 60px;
+  margin-top: 0px;
   margin-bottom: 19px;
   font: italic 800 146px / 126px var(--제목글꼴);
 }
@@ -76,7 +89,7 @@
 }
 .상단 {
   font: 500 12px / 17px var(--숫자글꼴);
-  width: 161px;
+  display:block;
   height: 17px;
   letter-spacing: 1.8px;
   margin-bottom: 66.5px;
@@ -164,14 +177,15 @@
   bottom: 49px;
   left: var(--여백);
   color: var(--흰색);
-  font: 500 10px / 15px var(--숫자글꼴);
+  font: 500 11px / 15px var(--숫자글꼴);
   letter-spacing: 1.35px;
+  white-space: pre;
 }
 .페이지번호 {
   color: var(--흰색);
   font: 500 12px / 17px var(--숫자글꼴);
   position: absolute;
   right: var(--여백);
-  top: 56px;
+  top: 54px;
   letter-spacing: 1.6px;
 }
