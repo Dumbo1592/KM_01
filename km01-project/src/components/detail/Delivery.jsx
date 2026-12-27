@@ -5,13 +5,37 @@ import { useState } from "react";
 // 배송 및 반품 문구
 // 아래 작업칸 표시를 담당 화면으로 교체
 export default function Delivery({ 상품정보 }) {
-  const [선택탭, set선택탭] = useState("리뷰");
+  const [선택탭, set선택탭] = useState("01");
+  const 러닝화 = 상품정보.category === "러닝화";
+
+  const 러닝화탭 = [
+    { 번호: "01", 이름: "AI 리뷰 요약", 주소: "#review" },
+    { 번호: "02", 이름: "상품 정보", 주소: "#info" },
+    { 번호: "03", 이름: "배송 및 반품", 주소: "#shipping" },
+  ];
+
+  const 용품탭 = [
+    { 번호: "01", 이름: "상품 정보", 주소: "#info" },
+    { 번호: "02", 이름: "사용 팁", 주소: "#tip" },
+    { 번호: "03", 이름: "배송 및 반품", 주소: "#shipping" },
+  ];
+
+  const 보여줄탭 = 러닝화 ? 러닝화탭 : 용품탭;
+
   return (
     <section className="상세탭 화면폭">
       <nav className="상세메뉴">
-        <a href="#review">01　AI 리뷰 요약</a>
-        <a href="#info">02　상품 정보</a>
-        <a href="#shipping">03　배송 및 반품</a>
+        {보여줄탭.map((탭) => (
+          <a
+            key={탭.번호}
+            href={탭.주소}
+            className={선택탭 === 탭.번호 ? "선택탭" : ""}
+            onClick={() => set선택탭(탭.번호)}
+          >
+            <span>{탭.번호}</span>
+            {탭.이름}
+          </a>
+        ))}
       </nav>
     </section>
   );
