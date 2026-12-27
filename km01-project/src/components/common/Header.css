@@ -5,13 +5,20 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  transition: background-color 0.5s ease, color 0.5s ease;
 }
 .헤더내용 {
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+/* 전환 효과는 홈에서만. 다른 페이지로 가면 바로 바뀜 */
+.헤더--홈 {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+.헤더--홈 .로고 {
+  transition: opacity 0.5s ease;
 }
 /* 주간 · 야간 로고를 겹쳐 두고 고른 쪽만 보이게 */
 .로고칸 {
@@ -22,7 +29,6 @@
   width: 141.39px;
   height: 30px;
   opacity: 0;
-  transition: opacity 0.5s ease;
 }
 .로고--보임 {
   opacity: 1;

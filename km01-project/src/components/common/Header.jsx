@@ -44,12 +44,13 @@ export default function Header({
       window.scrollTo(0, 0);
     }
   }, [주소.pathname, 주소.hash]);
-  const 야간헤더 = 선택시간대 === "야간" && 주소.pathname === "/";
+  const 홈 = 주소.pathname === "/";
+  const 야간헤더 = 선택시간대 === "야간" && 홈;
   let 표시메뉴 = 선택메뉴;
   if (검색열림) 표시메뉴 = "검색";
   if (장바구니열림) 표시메뉴 = "장바구니";
   return (
-    <header className={야간헤더 ? "헤더 야간" : "헤더"}>
+    <header className={`헤더 ${야간헤더 ? "야간" : ""} ${홈 ? "헤더--홈" : ""}`}>
       <div className="헤더내용 화면폭">
         <Link
           to="/"

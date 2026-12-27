@@ -42,6 +42,11 @@ useEffect(() => {
   return () => clearTimeout(타이머);
 }, [선택시간대, 맨위]);
 
+// 홈을 떠날 때 주간으로 되돌려 둠 → 돌아오면 항상 주간부터
+useEffect(() => {
+  return () => 시간대변경("주간");
+}, []);
+
   return (
     <section
       className={선택시간대 === "야간" ? "main-banner 야간" : "main-banner"}
