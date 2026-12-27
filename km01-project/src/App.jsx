@@ -58,7 +58,7 @@ export default function App() {
     set장바구니열림(false);
   }
 
-  // 담기 : 상세 담기 버튼에서 부를 함수 (아직 연결 안 함)
+  // 담기 : 상세 '장바구니에 담기' 버튼에서 부름 (App → DetailPage → ItemInfo, 12/27 연결)
   // 1. 누구를? 담으려는 상품 (상품번호 + 옵션)
   // 2. 무엇을? 같은 상품 · 같은 옵션이 이미 있으면 수량 +1, 없으면 새 줄 추가
   // 3. 어떻게? filter로 같은 줄이 있는지 보고, map으로 수량만 바꾼 새 목록을 만듦
@@ -93,7 +93,7 @@ export default function App() {
     );
   }
 
-  // 상품 지우기 : 수량 1일 때 휴지통 버튼. 그 순서 줄만 빼고 새 목록
+  // 상품 지우기 : 상품 줄 오른쪽 위 빨간 삭제 버튼. 그 순서 줄만 빼고 새 목록
   function 상품지우기(순서) {
     set담은목록(담은목록.filter((담은것, 지금순서) => 지금순서 !== 순서));
   }
@@ -144,7 +144,7 @@ export default function App() {
             <Route
               key={상품.id}
               path={"/items/" + 상품.id}
-              element={<DetailPage 상품정보={상품} />}
+              element={<DetailPage 상품정보={상품} 장바구니담기={장바구니담기} />}
             />
           ))}
           {/* C04 확인용 임시 주소 · 창 구현 후 삭제 */}
