@@ -152,22 +152,23 @@ export default function App() {
             path="/guide"
             element={<RunGuide 가이드닫기={가이드닫기} 상품목록={items} />}
           />
-          {/* 없는 페이지 : 피그마에 없음. 목록 0개 안내(ItemList)랑 같은 모양으로 맞춤
-              와이어프레임 D01 '없으면 목록 복귀를 안내' → 전체 보기 버튼 */}
+          {/* 없는 페이지 : 피그마 KM:01 / 404 · 없는 페이지 (1080-4395) 시안대로 (12/27)
+              와이어프레임 D01 '없으면 목록 복귀를 안내' → 전체 보기 버튼
+              라벨은 {"..."}로 감쌈 : / 양옆 2칸(피그마)이 코드 정리할 때 한 칸으로 줄어들지 않게 */}
           <Route
             path="*"
             element={
               <section className="없는페이지 화면폭">
-                <p className="없는페이지__라벨">404 / NOT FOUND</p>
+                <p className="없는페이지__라벨">{"404  /  NOT FOUND"}</p>
                 <h1 className="없는페이지__글자">없는 페이지예요.</h1>
                 <p className="없는페이지__설명">
                   주소가 잘못됐거나 지금은 없는 상품이에요.
                 </p>
                 <div className="없는페이지__버튼줄">
-                  <Link to="/items" className="버튼">
+                  <Link to="/items" className="버튼 없는페이지__버튼 없는페이지__버튼--진하게">
                     러닝 용품 전체 보기
                   </Link>
-                  <Link to="/" className="버튼">
+                  <Link to="/" className="버튼 없는페이지__버튼">
                     홈으로
                   </Link>
                 </div>
