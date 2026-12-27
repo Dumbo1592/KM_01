@@ -16,14 +16,16 @@ export default function DayNightList({ 선택시간대, 상품목록 }) {
   // 2. 무엇을? 순번 1, 2, 3 상품 하나씩
   // 3. 어떻게? map으로 순번 돌면서 filter로 찾고 [0]으로 하나 꺼냄 → [1번, 2번, 3번]
   // 예상되는 경우(없는 순번)는 filter로 빼고, 예상 못 한 오류는 try/catch로 받음
-  let 보이는상품 = [];
-  try {
-    const 추천상품 = 상품목록.filter((상품) => 상품.추천순서[선택시간대] !== undefined);
-    보이는상품 = [1, 2, 3]
-      .map((순번) => 추천상품.filter((상품) => 상품.추천순서[선택시간대] === 순번)[0])
-      .filter((상품) => 상품 !== undefined);
-  } catch {
-    보이는상품 = [];
+  function 추천찾기(시간대) {
+
+    try {
+      const 추천상품 = 상품목록.filter((상품) => 상품.추천순서[시간대] !== undefined);
+      return ([1, 2, 3]
+        .map((순번) => 추천상품.filter((상품) => 상품.추천순서[시간대] === 순번)[0])
+        .filter((상품) => 상품 !== undefined));
+    } catch {
+      return [];
+    }
   }
 
   const 야간 = 선택시간대 === "야간";
@@ -40,10 +42,14 @@ export default function DayNightList({ 선택시간대, 상품목록 }) {
         </div>
 
         {/* 카드모음 : 추천 상품 가로카드 3개 */}
-        <div className="시간대추천__카드모음">
-          {보이는상품.map((상품) => (
-            <ItemCardWide key={상품.id} 상품정보={상품} />
-          ))}
+        <div className="시간대추천__카드겹침">
+        {["주간","야간"].map((시간대)=>(
+          <div key={시간대} className={시간대 === 선택시간대 ? "시간대추천__카드모음 시간대추천__카드모음--보임" : "시간대추천__카드모음"}>
+            {추천찾기(시간대).map((상품) => (
+              <ItemCardWide key={상품.id} 상품정보={상품} />
+            ))}
+          </div>
+        ))}
         </div>
 
         {/* 전체 보기 : 지금 시간대가 골라진 목록으로 */}

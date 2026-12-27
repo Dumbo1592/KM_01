@@ -10,6 +10,8 @@ import SearchPanel from "./SearchPanel.jsx";
 export default function Header({
   가이드열기,
   장바구니열기,
+  장바구니열림,
+  장바구니닫기,
   담은수,
   선택시간대,
 }) {
@@ -51,15 +53,18 @@ export default function Header({
             }
           }}
         >
-          <img
-            className="로고"
-            src={
-              선택시간대 === "야간"
-                ? "/images/logo/km01-night.png"
-                : "/images/logo/km01-day.png"
-            }
-            alt="KM:01"
-          />
+          <span className="로고칸">
+  <img
+    className={선택시간대 === "야간" ? "로고" : "로고 로고--보임"}
+    src="/images/logo/km01-day.svg"
+    alt="KM:01"
+  />
+  <img
+    className={선택시간대 === "야간" ? "로고 로고--보임" : "로고"}
+    src="/images/logo/km01-night.svg"
+    alt=""
+  />
+</span>
         </Link>
 
         <nav className="메뉴">
@@ -115,7 +120,7 @@ export default function Header({
           </button>
         </div>
       </div>
-      {검색열림 && <SearchPanel />}
+      {검색열림 && <SearchPanel 검색닫기={() => set검색열림(false)} />}
     </header>
   );
 }

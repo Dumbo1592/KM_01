@@ -18,8 +18,20 @@
   color: white;
   letter-spacing: -0.7px;
 }
-.main-banner.야간 {
-  background-image: url("/images/banner/night.webp");
+/* 야간 사진을 주간 사진 위에 투명하게 깔아 둠 */
+.main-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/banner/night.webp") no-repeat;
+  background-size: cover;
+  opacity: 0.001;          /* 눈에는 안 보이지만 미리 그려 두게 함 */
+  will-change: opacity;    /* 전환용 층을 처음부터 만들어 둠 */
+  transition: opacity 0.5s ease;
+}
+/* 야간이 되면 서서히 나타남 */
+.main-banner.야간::before {
+  opacity: 1;
 }
 
 .main-banner h1 {

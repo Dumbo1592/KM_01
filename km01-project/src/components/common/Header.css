@@ -5,6 +5,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 .헤더내용 {
   height: 100%;
@@ -12,9 +13,19 @@
   align-items: center;
   justify-content: space-between;
 }
+/* 주간 · 야간 로고를 겹쳐 두고 고른 쪽만 보이게 */
+.로고칸 {
+  display: grid;
+}
 .로고 {
+  grid-area: 1 / 1;
   width: 141.39px;
   height: 30px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.로고--보임 {
+  opacity: 1;
 }
 .메뉴 {
   justify-content: space-between;

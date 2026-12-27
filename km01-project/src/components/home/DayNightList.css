@@ -15,6 +15,7 @@
 .시간대추천 {
   background: var(--흰색);
   border-bottom: 1px solid var(--구분선);
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 /* 안 : 제목칸 · 카드모음 · 전체보기 가로로, 높이 128 */
@@ -32,6 +33,7 @@
 /* 라벨, 제목 위아래로 4. 줄어들지 않게 */
 .시간대추천__제목칸 {
   flex-shrink: 0;
+  width: 140px;   /* 02 / NIGHT PICKS 길이. 주간 · 야간 카드 위치를 같게 */
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -53,9 +55,18 @@
 /* ───────── 카드모음 ───────── */
 /* 카드 3개 같은 폭, 남는 폭은 카드모음이 차지 → 전체보기는 오른쪽 끝 */
 .시간대추천__카드모음 {
-  flex: 1;
+  grid-area: 1/1;
+  opacity: 0;
+  visibility: hidden;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  transition: opacity 0.5s ease, visibility 0.5s;
+  will-change: opacity;
+}
+
+.시간대추천__카드모음--보임{
+  opacity: 1;
+  visibility:visible;
 }
 
 /* 카드 이름 길면 … 로 줄임 (한 줄 띠라서) */
@@ -71,6 +82,11 @@
   text-overflow: ellipsis;
 }
 
+.시간대추천__카드겹침{
+  flex:1;
+  display: grid;
+  min-width:0;
+}
 
 /* ───────── 전체보기 ───────── */
 /* 작은 링크, 마우스 올리면 밑줄 */
@@ -102,3 +118,8 @@
 .시간대추천--야간 .가로카드__사진칸 {
   background: var(--color-muted-inverse);
 }
+
+.시간대추천 .가로카드, .시간대추천 .가로카드__사진칸, .시간대추천 .가로카드__가격, .시간대추천__라벨{
+  transition: color 0.5s, background-color 0.5s, border-color 0.5s ease;
+}
+
