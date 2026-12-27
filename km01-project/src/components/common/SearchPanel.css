@@ -1,0 +1,29 @@
+/* SearchPanel.css / psy 검색기능 css */
+
+.검색패널 {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  left: 0;
+  background-color: var(--흰색);
+  color: var(--글자);
+}
+
+.검색상단 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 70px;
+}
+.검색상단 button {
+  margin-left: auto;
+  width: 77px;
+  height: 38px;
+  border-radius: 5px;
+  padding: 6px 12px;
+}
+
+.검색상단 h2 {
+  font: italic 800 25px / 33.75px var(--제목글꼴);
+  letter-spacing: 0;
+}

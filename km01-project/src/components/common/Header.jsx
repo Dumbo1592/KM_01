@@ -1,11 +1,12 @@
-import "./Header.css";
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-
 // C01 상단 메뉴 · 담당 PSY · 부모가 넘기는 이름은 유지
 // 로고 · 홈 · 러닝화 찾기 · 러닝 용품 · 입문 가이드 · 검색 · 장바구니(0)
 // 검색과 장바구니 동작은 3순위 선택 · 우선 화면만
 // 아래 작업칸 표시를 담당 화면으로 교체
+import "./Header.css";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import SearchPanel from "./SearchPanel.jsx";
+
 export default function Header({
   가이드열기,
   장바구니열기,
@@ -16,6 +17,7 @@ export default function Header({
   const [선택메뉴, set선택메뉴] = useState(
     주소.pathname.startsWith("/items") ? "용품메뉴" : "홈",
   );
+  const [검색열림, set검색열림] = useState(false);
   // 주소가 바뀌면 선택 메뉴와 스크롤 위치를 맞춤 (AI 도움)
   useEffect(() => {
     if (주소.hash === "#shoe-finder") {
@@ -104,13 +106,16 @@ export default function Header({
           </button>
         </nav>
         <div className="우측메뉴">
-          <button className="검색">검색</button>
+          <button className="검색" onClick={() => set검색열림(!검색열림)}>
+            검색
+          </button>
           {/* 이 부분 지우지 마세요 · WJ 장바구니 구현 */}
           <button type="button" onClick={장바구니열기}>
             장바구니 <span className="장바구니수량">{담은수}</span>
           </button>
         </div>
       </div>
+      {검색열림 && <SearchPanel />}
     </header>
   );
 }
