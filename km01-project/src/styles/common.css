@@ -92,7 +92,7 @@
 
 body {
     color: var(--글자);
-    background-color: var(--흰색);
+    background-color: var(--바탕);   /* 목록 · 상세 배경 #F6F5EF (12/26 JS 확인) */
 
     font: var(--글자본문);
 
@@ -177,13 +177,8 @@ img {
     line-height: 23px;
 }
 
-/* 마우스 올렸을 때 */
+/* 마우스 올렸을 때 : 검은 테두리는 뺌 (12/26 팀 확인), 연두 버튼만 색 바뀜 */
 /* [수업 이상] :enabled = 비활성 아닌 버튼만 */
-.버튼:enabled:hover,
-a.버튼:hover {
-    border-color: var(--글자);
-}
-
 .버튼--강조:enabled:hover,
 a.버튼--강조:hover {
     background: var(--color-lime-hover);
