@@ -11,7 +11,7 @@
   height: 630px;
   padding: 32px 42px;
   background: var(--바탕);
-  z-index: 11;
+  z-index: 21;
 }
 
 .가이드배경 {
