@@ -18,7 +18,7 @@ export default function Review({ 상품정보 }) {
   // 의류 · 액세서리
   if (상품정보.category !== '러닝화') {
     return (
-      <section className='review_tip'>
+      <section className='review_tip' id="tip">
         <div className='review_tip_title'>
           <p>02   /   RUNNER NOTES</p>
           <h2>사용 팁</h2>
@@ -30,7 +30,7 @@ export default function Review({ 상품정보 }) {
 
   // 러닝화
   return (
-    <section className='review'>
+    <section className='review' id="review">
       <div className='review_card'>
         <div className='review_card_head'>
           <h2>AI 리뷰 요약</h2>
