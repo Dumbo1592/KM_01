@@ -9,6 +9,7 @@ import SearchPanel from "./SearchPanel.jsx";
 
 export default function Header({
   가이드열기,
+  가이드열림,
   장바구니열기,
   장바구니열림,
   장바구니닫기,
@@ -49,14 +50,13 @@ export default function Header({
   let 표시메뉴 = 선택메뉴;
   if (검색열림) 표시메뉴 = "검색";
   if (장바구니열림) 표시메뉴 = "장바구니";
+  if (가이드열림) 표시메뉴 = "입문가이드";
   return (
     <header className={`헤더 ${야간헤더 ? "야간" : ""} ${홈 ? "헤더--홈" : ""}`}>
       <div className="헤더내용 화면폭">
         <Link
           to="/"
           onClick={() => {
-            set선택메뉴("홈");
-
             if (주소.pathname === "/" && 주소.hash === "") {
               window.scrollTo(0, 0);
             }
@@ -81,8 +81,6 @@ export default function Header({
             to="/"
             className={표시메뉴 === "홈" ? "현재메뉴" : ""}
             onClick={() => {
-              set선택메뉴("홈");
-
               if (주소.pathname === "/" && 주소.hash === "") {
                 window.scrollTo(0, 0);
               }
@@ -93,16 +91,13 @@ export default function Header({
           <Link
             to="/#shoe-finder"
             className={표시메뉴 === "러닝화찾기" ? "현재메뉴" : ""}
-            onClick={() => set선택메뉴("러닝화찾기")}
-          >
+            >
             러닝화 찾기
           </Link>
           <Link
             to="/items"
             className={표시메뉴 === "용품메뉴" ? "현재메뉴" : ""}
             onClick={() => {
-              set선택메뉴("용품메뉴");
-
               if (주소.pathname === "/items") {
                 window.scrollTo(0, 0);
               }
