@@ -21,9 +21,74 @@
   height: 38px;
   border-radius: 5px;
   padding: 6px 12px;
+  background-color: var(--글자);
+  color: var(--흰색);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .검색상단 h2 {
   font: italic 800 25px / 33.75px var(--제목글꼴);
   letter-spacing: 0;
+}
+.검색본문 {
+  display: flex;
+  padding-block: 32px;
+  gap: 40px;
+}
+
+.검색왼쪽 {
+  width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.검색왼쪽 input {
+  height: 62px;
+  font: var(--글자작은제목);
+  color: var(--글자);
+  padding: 0 0 0 20px;
+  width: 100%;
+  background-color: #f0f2ec;
+  border: none;
+  border-bottom: solid 2px var(--글자);
+  border-radius: 5px;
+}
+.검색오른쪽 {
+  flex: 1;
+  border-left: solid 1px var(--구분선);
+  padding: 0 0 0 40px;
+}
+.추천검색어 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2%;
+  row-gap: 10px;
+}
+
+.추천검색어 button {
+  width: 32%;
+  height: 46px;
+  background-color: #f0f2ec;
+  border-radius: 5px;
+  font: var(--글자메뉴);
+  color: var(--글자);
+}
+.검색입력칸 {
+  position: relative;
+}
+.검색입력칸 button {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  width: 25px;
+  height: 30px;
+  font-size: 30px;
+  line-height: 30px;
+}
+.검색결과 {
+  max-height: 350px;
+  overflow-y: auto;
 }
