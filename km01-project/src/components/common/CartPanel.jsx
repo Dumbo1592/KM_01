@@ -81,19 +81,17 @@ export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우�
                     <span className="장바구니__옵션">{담은것.옵션}</span>
                     <span className="장바구니__가격">{담은것.상품.price.toLocaleString() + '원'}</span>
                   </div>
-                  {/* 수량 : − 1 + / 수량이 1이면 − 자리에 휴지통 (누르면 상품 지움, 12/23 WJ 결정) */}
+                  {/* 삭제 : 상품 줄 오른쪽 위 빨간 버튼 (12/27 팀 결정) */}
+                  <button type="button" className="장바구니__삭제버튼" aria-label={담은것.상품.name + ' 지우기'} onClick={() => 상품지우기(담은것.순서)}>
+                    삭제 ×
+                  </button>
+                  {/* 수량 : − 1 + / 1보다 작아지지 않음 (1이면 − 못 누름, 12/27 팀 결정) */}
                   <div className="장바구니__수량">
-                    {담은것.수량 === 1 ? (
-                      <button type="button" className="장바구니__수량버튼" aria-label="상품 지우기" onClick={() => 상품지우기(담은것.순서)}>
-                        🗑
-                      </button>
-                    ) : (
-                      <button type="button" className="장바구니__수량버튼" onClick={() => 수량바꾸기(담은것.순서, -1)}>
-                        −
-                      </button>
-                    )}
+                    <button type="button" className="장바구니__수량버튼" aria-label="수량 빼기" disabled={담은것.수량 === 1} onClick={() => 수량바꾸기(담은것.순서, -1)}>
+                      −
+                    </button>
                     <span className="장바구니__수량글자">{담은것.수량}</span>
-                    <button type="button" className="장바구니__수량버튼" onClick={() => 수량바꾸기(담은것.순서, 1)}>
+                    <button type="button" className="장바구니__수량버튼" aria-label="수량 더하기" onClick={() => 수량바꾸기(담은것.순서, 1)}>
                       +
                     </button>
                   </div>
@@ -127,4 +125,4 @@ export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우�
 // key를 왜 순서로? → 같은 상품도 옵션(사이즈)이 다르면 따로 담겨서 상품번호가 겹칠 수 있음 (AI 사용)
 // map으로 합계를 왜 더하지? → 배운 반복이 map이라 한 칸씩 돌면서 let 값에 더함. 돌려주는 값은 안 씀 (AI 사용)
 // 없는 상품번호가 담겨 있으면? → filter로 빼서 목록 · 합계에서 빠짐 (예상되는 경우) (AI 사용)
-// 휴지통이 왜 글자(🗑)지? → 피그마 · icon 폴더에 휴지통 아이콘이 없어서 임시. 아이콘 파일 받으면 img로 바꾸기 (AI 사용)
+// 삭제 버튼이 왜 글자지? → 피그마 · icon 폴더에 휴지통 아이콘이 없어서 글자로. 피그마 시안 나오면 맞추기 (AI 사용)

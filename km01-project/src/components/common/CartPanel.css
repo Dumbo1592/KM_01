@@ -161,6 +161,29 @@
     font: 700 16px/24px var(--글꼴);
     cursor: pointer;
 }
+/* 1일 때 − : 흐리게, 못 누름 */
+.장바구니__수량버튼:disabled {
+    color: var(--보조글);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* 삭제 : 상품 줄 오른쪽 위, 빨간 글자 + 연한 빨강 바탕 (피그마 시안 전 임시 크기) */
+.장바구니__삭제버튼 {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    padding: 4px 10px;
+
+    color: var(--color-error);
+    background: var(--color-error-surface);
+    border-radius: 5px;
+
+    font: 700 13px/20px var(--글꼴);
+}
+.장바구니__삭제버튼:hover {
+    color: var(--흰색);
+    background: var(--color-error);
+}
 /* 가운데 숫자 칸 57 (650 ~ 707) · 700 16/24 */
 .장바구니__수량글자 {
     width: 57px;
