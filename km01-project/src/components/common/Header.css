@@ -37,13 +37,13 @@
 .우측메뉴 {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font: var(--글자메뉴);
+  gap: 23px;
+  font: var(--글자버튼);
 }
 .장바구니수량 {
   width: 34px;
   height: 28px;
-  border-radius: 10%;
+  border-radius: 5px;
   background: var(--color-lime);
   font: var(--글자필터);
   color: var(--글자);
@@ -51,12 +51,22 @@
   align-items: center;
   justify-content: center;
 }
+
+.장바구니버튼{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height:var(--상단높이);
+  padding :0 13px 0 9px;
+  margin-right: -7px;
+}
+
 .헤더.야간 {
   background-color: var(--글자);
   color: var(--흰색);
 }
 .검색 {
-  width: 76px;
+  width: 56px;
   height: 76px;
   display: flex;
   align-items: center;
@@ -64,7 +74,7 @@
 }
 .현재메뉴 {
   height: var(--상단높이);
-  border-bottom: 4px solid var(--강조);
+  box-shadow: inset 0 -4px 0 var(--강조);
 }
 .메뉴 button,
 .메뉴 a {

@@ -22,6 +22,10 @@ export default function Header({
   const [검색열림, set검색열림] = useState(false);
   // 주소가 바뀌면 선택 메뉴와 스크롤 위치를 맞춤 (AI 도움)
   useEffect(() => {
+    // 페이지를 옮기면 열린 창 닫기
+    set검색열림(false);
+    장바구니닫기();
+
     if (주소.hash === "#shoe-finder") {
       set선택메뉴("러닝화찾기");
 
@@ -40,8 +44,12 @@ export default function Header({
       window.scrollTo(0, 0);
     }
   }, [주소.pathname, 주소.hash]);
+  const 야간헤더 = 선택시간대 === "야간" && 주소.pathname === "/";
+  let 표시메뉴 = 선택메뉴;
+  if (검색열림) 표시메뉴 = "검색";
+  if (장바구니열림) 표시메뉴 = "장바구니";
   return (
-    <header className={선택시간대 === "야간" ? "헤더 야간" : "헤더"}>
+    <header className={야간헤더 ? "헤더 야간" : "헤더"}>
       <div className="헤더내용 화면폭">
         <Link
           to="/"
@@ -54,23 +62,23 @@ export default function Header({
           }}
         >
           <span className="로고칸">
-  <img
-    className={선택시간대 === "야간" ? "로고" : "로고 로고--보임"}
-    src="/images/logo/km01-day.svg"
-    alt="KM:01"
-  />
-  <img
-    className={선택시간대 === "야간" ? "로고 로고--보임" : "로고"}
-    src="/images/logo/km01-night.svg"
-    alt=""
-  />
-</span>
+            <img
+              className={야간헤더 ? "로고" : "로고 로고--보임"}
+              src="/images/logo/km01-day.svg"
+              alt="KM:01 로고"
+            />
+            <img
+              className={야간헤더 ? "로고 로고--보임" : "로고"}
+              src="/images/logo/km01-night.svg"
+              alt=""
+            />
+          </span>
         </Link>
 
         <nav className="메뉴">
           <Link
             to="/"
-            className={선택메뉴 === "홈" ? "현재메뉴" : ""}
+            className={표시메뉴 === "홈" ? "현재메뉴" : ""}
             onClick={() => {
               set선택메뉴("홈");
 
@@ -83,14 +91,14 @@ export default function Header({
           </Link>
           <Link
             to="/#shoe-finder"
-            className={선택메뉴 === "러닝화찾기" ? "현재메뉴" : ""}
+            className={표시메뉴 === "러닝화찾기" ? "현재메뉴" : ""}
             onClick={() => set선택메뉴("러닝화찾기")}
           >
             러닝화 찾기
           </Link>
           <Link
             to="/items"
-            className={선택메뉴 === "용품메뉴" ? "현재메뉴" : ""}
+            className={표시메뉴 === "용품메뉴" ? "현재메뉴" : ""}
             onClick={() => {
               set선택메뉴("용품메뉴");
 
@@ -102,7 +110,7 @@ export default function Header({
             러닝 용품
           </Link>
           <button
-            className={선택메뉴 === "입문가이드" ? "현재메뉴" : ""}
+            className={표시메뉴 === "입문가이드" ? "현재메뉴" : ""}
             onClick={() => {
               가이드열기();
             }}
@@ -111,11 +119,25 @@ export default function Header({
           </button>
         </nav>
         <div className="우측메뉴">
-          <button className="검색" onClick={() => set검색열림(!검색열림)}>
+          <button
+            type="button"
+            className={표시메뉴 === "검색" ? "검색 현재메뉴" : "검색"}
+            onClick={() => {
+              장바구니닫기();
+              set검색열림(!검색열림);
+            }}
+          >
             검색
           </button>
           {/* 이 부분 지우지 마세요 · WJ 장바구니 구현 */}
-          <button type="button" onClick={장바구니열기}>
+          <button
+            type="button"
+            className={표시메뉴 === "장바구니" ? "장바구니버튼 현재메뉴" : "장바구니버튼"}
+            onClick={() => {
+              set검색열림(false);
+              장바구니열기();
+            }}
+          >
             장바구니 <span className="장바구니수량">{담은수}</span>
           </button>
         </div>
