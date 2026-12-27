@@ -1,203 +1,593 @@
 /* D01 상품 정보 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
+/* 1rem = 16px (웹). 테두리는 px 유지 */
+
 /* 내용은 가운데 1312px */
 .item_info {
-    padding: 12px max(64px, calc((100% - 1312px) / 2)) 0;
+    padding: 0.75rem max(var(--여백), calc((100% - 1312px) / 2)) 1.75rem;
 }
 
+/* ───────── 경로 ───────── */
 .detail_history {
     display: flex;
     align-items: center;
-    gap: 16px;
-    height: 40px;
-    margin-bottom: 19px;
-    font-size: 15px;
-    line-height: 24px;
-}
-
-.detail_history a {
-    color: inherit;
-    text-decoration: none;
+    gap: 1rem;
+    height: 2.5rem;
+    margin-bottom: 1.1875rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
 }
 
 .detail_history a:first-child {
     font-weight: 700;
 }
 
-.detail_box{
+/* ───────── 사진 ───────── */
+.detail_box {
     display: flex;
-    gap: 57px;
+    gap: 3.5625rem;
 }
 
-.detail_title_box{
-    width: 100%;
-    max-width: 549px;
-}
-
-.detail_photo_box{
-    display: flex;
+.detail_photo_box {
     position: relative;
-    width: 100%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
     max-width: 706px;
     aspect-ratio: 706 / 585;
-    border-radius: 5px;
-    justify-content: center;
-    align-items: center;
     background-color: var(--color-surface);
-}
-
-.product_view{
-    position: absolute;
-    left: 24px;
-    bottom: 27px;
-    font: var(--글자라벨);
-    white-space: pre-wrap;
-}
-
-.best_tag{
-    display: flex;
-    position: absolute;
-    width: 75px;
-    height: 34px;
     border-radius: 5px;
-    top: 24px;
-    left: 24px;
-    background-color: var(--color-lime);
-    justify-content: center;
-    align-items: center;
-    font-family: 'Noto Sans KR',monospace;
-    font-size: 15px;
-    font-weight: bold;
 }
 
-.detail_brand_category{
-    font-family: 'Roboto Mono', 'Noto Sans KR',monospace;
-    font-size: 15px;
-    font-weight: 500;
-    white-space: pre-wrap;
-    margin-top: 3px; 
-    line-height: 23px;
-}
-
-.detail_name{
-    font-family: var(--제목글꼴);
-    font-weight: 800;
-    font-size: 67px;
-    line-height: 76px;
-}
-
-
-.버튼.width_button{
-    width: 92px;
-    min-height: 41px;
-    font-size: 16px;
-}
-
-.detail_photo{
+.detail_photo {
     width: 83.6%;
-    aspect-ratio: 590/380;
+    aspect-ratio: 590 / 380;
     object-fit: contain;
 }
 
-.버튼.size_button{
-    min-height: 40px;
-    padding: 0;
-    font-size: 16px;
-}
-
-.size_notice {
-    box-sizing: border-box;
-    height: 46px;            /* 사이즈 목록 ↔ 장바구니 */
-    padding-top: 8px;
-    font-size: 15px;
+.best_tag {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.6875rem;
+    height: 2.125rem;
+    background-color: var(--color-lime);
+    border-radius: 5px;
+    font-size: 0.9375rem;
     font-weight: 700;
-    line-height: 23px;
-    color: #a53416;
 }
 
-.버튼.cart_button{
+.product_view {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.6875rem;
+    font-family: var(--숫자글꼴);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* ───────── 상품 소개 ───────── */
+.detail_title_box {
     width: 100%;
-    min-height: 64px;
-    font-size: 18px
+    max-width: 549px;
+    min-width: 0;
 }
 
-/* p의 기본 여백 제거 */
-:where(.detail_title_box) p { margin: 0; }
+.detail_brand_category {
+    margin-top: 0.1875rem;
+    font-family: 'Roboto Mono', 'Noto Sans KR', monospace;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.533;
+    white-space: pre-wrap;
+}
+
+.detail_name {
+    margin-top: 0.75rem;
+    font-family: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
+    font-size: 4.1875rem;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.134;
+}
+
+/* 의류·액세서리의 한글 이름 */
+.detail_name.detail_name_ko {
+    font-family: var(--글꼴);
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.5;
+}
 
 .detail_rate_review {
-    margin-top: 9px;
-    font-size: 16px;
+    margin-top: 0.5625rem;
+    font-size: 1rem;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 1.5;
     white-space: pre-wrap;
 }
 
 .detail_price {
-    margin-top: 13px;
-    font-size: 28px;
+    margin-top: 0.8125rem;
+    font-size: 1.75rem;
     font-weight: 700;
-    line-height: 42px;
+    line-height: 1.5;
 }
 
 .detail_line {
     height: 1px;
-    margin-top: 17px;
-    background-color: #d4d7cb;
+    margin-top: 1.0625rem;
+    background-color: var(--구분선);
 }
 
 .detail_desc {
-    margin-top: 16px;
-    font-size: 16px;
-    line-height: 24px;
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
+/* ───────── 발 너비 · 사이즈 ───────── */
 .foot_width {
     display: flex;
     align-items: center;
-    margin-top: 32px;
+    margin-top: 2rem;
 }
 
 .foot_width_select {
     display: flex;
-    gap: 8px;                /* 일반 ↔ 넓게 */
+    gap: 0.5rem;             /* 일반 ↔ 넓게 */
 }
 
 .size_title {
     display: flex;
-    margin-top: 22px;
+    margin-top: 1.375rem;
 }
 
 .option_label {
     flex-shrink: 0;
-    width: 105px;
-    font-size: 16px;
+    width: 6.5625rem;        /* 두 줄의 시작 위치를 맞춤 */
+    font-size: 1rem;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 1.5;
 }
 
 .size_value {
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 700;
-    line-height: 23px;
+    line-height: 1.533;
 }
 
 .size_list {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px 4px;            /* 사이즈 버튼 사이: 세로 5px, 가로 4px */
-    margin-top: 10px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px 4px;            /* 세로 5px, 가로 4px */
+    margin-top: 0.625rem;
 }
 
-/* 선택된 버튼 */
-.버튼.width_button[aria-pressed="true"],
-.버튼.size_button[aria-pressed="true"] {
-    background: #ffffff;
+/* 고른 버튼 모양은 common.css 사용 */
+.버튼.width_button,
+.버튼.size_button {
+    min-width: 0;
+    padding: 0;
+    font-size: 0.9375rem;
+}
+
+.버튼.width_button {
+    width: 5.75rem;
+    min-height: 2.625rem;
+}
+
+.버튼.size_button {
+    min-height: 2.5rem;
+}
+
+/* ───────── 경고 문구 · 장바구니 ───────── */
+.size_notice {
+    height: 2.875rem;        /* 사이즈 목록 ↔ 장바구니 */
+    padding-top: 0.5rem;
+    font-size: 0.9375rem;
     font-weight: 700;
-    box-shadow: inset 0 -4px 0 #b6da2f;
+    line-height: 1.533;
+    color: #a53416;
+}
+
+.버튼.cart_button {
+    width: 100%;
+    min-height: 4rem;
+    font-size: 1.125rem;
+    font-weight: 700;
 }
 
 .cart_button_arrow {
     position: absolute;
-    right: 24px;
     top: 50%;
+    right: 1.5rem;
     transform: translateY(-50%);
+}
+
+/* ───────── 아래 띠 (RUN FIT · GEAR FIT) ───────── */
+.fit_band {
+    display: flex;
+    min-height: 6.75rem;
+    margin-top: 2.8125rem;
+    padding: 1.375rem 0;
+    background-color: var(--color-surface);
+    border-radius: 5px;
+}
+
+.fit_title {
+    flex-shrink: 0;
+    width: 12.9375rem;       /* 첫 번째 세로줄까지 */
+    padding: 0.5rem 0 0 1.375rem;
+    font: italic 800 2.375rem / 1.132 var(--제목글꼴);
+}
+
+.fit_list {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.fit_item {
+    position: relative;
+    flex: 0 1 16.25rem;
+    padding-left: 3rem;
+}
+
+/* 사이즈가 길어도 한 줄로 */
+.fit_item:nth-child(3):last-child {
+    flex: 1;
+}
+
+/* 항목 왼쪽 세로줄 */
+.fit_item::before {
+    content: '';
+    position: absolute;
+    top: 0.375rem;
+    left: 0;
+    width: 1px;
+    height: 3.25rem;
+    background-color: var(--구분선);
+}
+
+.fit_name {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.fit_value {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* ───────── 태블릿 ───────── */
+@media (max-width: 1199px) {
+    .item_info {
+        padding-top: 1rem;
+        padding-bottom: 1.45rem;
+    }
+
+    .detail_history {
+        margin-bottom: 1rem;
+    }
+
+    /* 사진과 옵션을 반씩 */
+    .detail_box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .detail_photo_box {
+        min-height: 30rem;
+        aspect-ratio: auto;
+    }
+
+    .detail_photo {
+        width: 92%;
+    }
+
+    .best_tag,
+    .product_view {
+        left: 1.25rem;
+    }
+
+    .best_tag {
+        top: 1.25rem;
+    }
+
+    .detail_title_box {
+        max-width: none;
+    }
+
+    .detail_name {
+        margin-top: 0.4rem;
+    }
+
+    .detail_rate_review {
+        margin-top: 0.35rem;
+    }
+
+    .detail_price {
+        margin-top: 0.6rem;
+    }
+
+    .foot_width,
+    .size_title {
+        margin-top: 1.35rem;
+    }
+
+    .size_list {
+        gap: 6px;
+        margin-top: 0.8rem;
+    }
+
+    .버튼.width_button {
+        min-height: 2.8rem;
+    }
+
+    .버튼.size_button {
+        min-height: 2.93rem;    /* 44px */
+    }
+
+    .size_notice {
+        height: 2.4rem;
+        padding-top: 0.4rem;
+    }
+
+    .버튼.cart_button {
+        min-height: 3.73rem;    /* 56px */
+    }
+
+    .fit_band {
+        min-height: 0;
+        margin-top: 2rem;
+    }
+
+    .fit_title {
+        width: 8.93rem;         /* 134px */
+        padding-left: 1.05rem;
+    }
+
+    .fit_title_gear {
+        font-size: 1.87rem;     /* 28px */
+    }
+
+    .fit_item {
+        flex: 1;
+        padding-left: 0.67rem;
+    }
+
+    .fit_value {
+        margin-top: 0.4rem;
+    }
+}
+
+
+/* ───────── 모바일 ───────── */
+@media (max-width: 959px) {
+    /* 아래 고정된 담기 버튼에 내용이 가리지 않게 */
+    body:has(.cart_bar) {
+        padding-bottom: 5.5rem;
+    }
+
+    .item_info {
+        position: relative;
+        padding-top: 0;
+    }
+
+    /* 경로는 사진 위에 첫 번째 링크만 */
+    .detail_history {
+        position: absolute;
+        top: 0.3rem;
+        left: var(--여백);
+        z-index: 1;
+        margin: 0;
+    }
+
+    .detail_history > :not(:first-child) {
+        display: none;
+    }
+
+    /* 사진 아래에 옵션 */
+    .detail_box {
+        display: block;
+    }
+
+    /* 사진은 화면 끝까지 */
+    .detail_photo_box {
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        height: min(70vw, 420px);
+        margin-inline: calc(-1 * var(--여백));
+        border-radius: 0;
+    }
+
+    .detail_photo {
+        width: 93.5%;
+        height: 82%;
+    }
+
+    .best_tag {
+        top: 0.9rem;
+        right: var(--여백);
+        left: auto;
+        width: 4.2rem;
+        height: 1.85rem;
+        font-size: 0.85rem;
+    }
+
+    .product_view {
+        bottom: 0.9rem;
+        left: var(--여백);
+        font-size: 11px;
+    }
+
+    .detail_title_box {
+        padding-top: 2.4rem;
+    }
+
+    .detail_brand_category {
+        margin-top: 0;
+        font-weight: 700;
+    }
+
+    .detail_name {
+        margin-top: 0.5rem;
+        font-size: 3.3rem;      /* 46px */
+        line-height: 1.163;
+    }
+
+    .detail_name.detail_name_ko {
+        font-size: 2.14rem;     /* 30px */
+    }
+
+    /* 가격은 왼쪽, 평점은 오른쪽 */
+    .detail_price_row {
+        display: flex;
+        align-items: center;
+        margin-top: 0.7rem;
+    }
+
+    .detail_price {
+        margin-top: 0;
+        font-size: 1.53rem;     /* 21px */
+        line-height: 1.45;
+    }
+
+    .detail_rate_review {
+        order: 1;
+        margin: 0 0 0 auto;
+        font-size: 0.92rem;     /* 13px */
+    }
+
+    .detail_line {
+        margin-top: 1rem;
+    }
+
+    .detail_desc {
+        margin-top: 1.2rem;
+        font-size: 1.07rem;     /* 15px */
+        line-height: 1.57;
+    }
+
+    .option_label {
+        width: auto;
+        font-size: 1.07rem;
+    }
+
+    .foot_width {
+        justify-content: space-between;
+        margin-top: 1.6rem;
+    }
+
+    .foot_width_select {
+        gap: 5px;
+    }
+
+    .버튼.width_button {
+        width: 8.5rem;          /* 119px */
+        min-height: 3.2rem;
+    }
+
+    .size_title {
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 1.75rem;
+    }
+
+    .size_value {
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--color-muted);
+    }
+
+    .size_list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px 7px;
+        margin-top: 0.85rem;
+    }
+
+    .버튼.size_button {
+        min-height: 3.07rem;    /* 43px */
+    }
+
+    /* 담기 버튼을 화면 아래에 고정 */
+    .cart_bar {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 9;
+        padding: 0.75rem var(--여백);
+        background-color: var(--바탕);
+    }
+
+    .size_notice {
+        height: auto;
+        padding: 0 0 0.5rem;
+    }
+
+    .size_notice:empty {
+        display: none;
+    }
+
+    .버튼.cart_button {
+        min-height: 4rem;       /* 56px */
+        font-size: 1.15rem;     /* 16px */
+    }
+
+    /* 제목 아래에 두 칸씩 */
+    .fit_band {
+        display: block;
+        margin-top: 2.35rem;
+        padding: 0.7rem 1.15rem 1.75rem;
+    }
+
+    .fit_title {
+        width: auto;
+        padding: 0 0 0.35rem;
+        border-bottom: 1px solid var(--구분선);
+        font-size: 1.76rem;     /* 25px */
+        line-height: 1.435;
+    }
+
+    .fit_list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem 0.7rem;
+        margin-top: 0.8rem;
+    }
+
+    .fit_item {
+        padding-left: 0;
+    }
+
+    .fit_item:nth-child(3):last-child {
+        grid-column: 1 / -1;
+    }
+
+    .fit_item::before {
+        display: none;
+    }
+
+    .fit_name {
+        font-size: 0.92rem;     /* 13px */
+        color: var(--color-muted);
+    }
+
+    .fit_value {
+        margin-top: 0;
+        font-size: 1.15rem;     /* 16px */
+    }
 }

@@ -1,168 +1,312 @@
-/* D04 AI 리뷰 요약 · 사용 팁 · 담당 JS · 선택 개발 · 공통 값은 src/styles/common.css 참고 */
 /* D04 AI 리뷰 요약 · 사용 팁 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
+/* 1rem = 16px (웹). 11px 작은 글자와 테두리는 px 유지 */
 .review,
 .review_tip {
     display: flex;
     align-items: center;
-    box-sizing: border-box;
-    width: calc(100% - 128px);
+    width: calc(100% - 2 * var(--여백));
     max-width: 1312px;
-    margin: 0 auto;
-    border-top: 1px solid #d4d7cb;
-    color: var(--color-ink);
+    margin-inline: auto;
+    border-top: 1px solid var(--구분선);
 }
 
-.review p, .review h2,
-.review_tip p, .review_tip h2 { margin: 0; }
-
-/* ---------- 러닝화 · AI 리뷰 요약 ---------- */
+/* ───────── 러닝화 · AI 리뷰 요약 ───────── */
 .review {
-    gap: 42px;
-    padding: 24px 0 25px;
+    gap: 2.625rem;
+    padding: 1.5rem 0 1.5625rem;
 }
 
 .review_card {
-    box-sizing: border-box;
     flex-shrink: 0;
-    width: 396px;
-    height: 148px;
-    padding: 15px 22px 0;
+    width: 24.75rem;
+    height: 9.25rem;
+    padding: 0.9375rem 1.375rem 0;
+    background-color: var(--color-ink);
     border-radius: 5px;
-    background-color: #181b15;
-    color: #c6cabd;
+    color: var(--color-muted-inverse);
 }
 
 .review_card_head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #373d31;
-    font-family: 'Roboto Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--color-border-dark);
 }
 
-.review .review_card_head h2 {
-    font-family: 'Noto Sans KR', sans-serif;
-    font-size: 22px;
+.review_card_head h2 {
+    font-size: 1.375rem;
     font-weight: 700;
-    line-height: 26px;
-    color: #f6f5ef;
+    line-height: 1.182;
+    color: var(--color-canvas);
+}
+
+.review_card_head span {
+    font-family: var(--숫자글꼴);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: pre-wrap;
 }
 
 .review_card_body {
     display: flex;
-    height: 62px;
-    margin-top: 13px;
+    height: 3.875rem;
+    margin-top: 0.8125rem;
 }
 
-.review .review_score {
+.review_score {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    width: 161px;
-    margin-top: -4px;
+    gap: 0.5rem;
+    width: 10.0625rem;
+    margin-top: -0.25rem;
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 84px;
+    font-size: 5.25rem;
     font-weight: 800;
     font-style: italic;
-    line-height: 62px;
-    color: #c9f03c;
+    line-height: 0.738;
+    color: var(--color-lime);
 }
 
 .review_score span {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 16px;
+    font-family: var(--숫자글꼴);
+    font-size: 1rem;
     font-weight: 500;
     font-style: normal;
-    line-height: 21px;
-    color: #c6cabd;
+    line-height: 1.3;
+    color: var(--color-muted-inverse);
 }
 
 .review_star_box {
-    padding-left: 22px;
-    border-left: 1px solid #373d31;
+    padding-left: 1.375rem;
+    border-left: 1px solid var(--color-border-dark);
 }
 
 .review_star_box p {
-    font-size: 14px;
-    line-height: 17px;
+    font-size: 0.875rem;
+    line-height: 1.214;
 }
 
 .review_stars {
     display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
 }
 
 .review_star {
     position: relative;
-    width: 27px;
-    font-size: 27px;
-    line-height: 32px;
-    color: #545b50;              /* 빈 별 */
+    width: 1.6875rem;
+    font-size: 1.6875rem;
+    line-height: 1.185;
+    color: var(--color-muted);       /* 빈 별 */
 }
 
 .review_star_fill {
     position: absolute;
     top: 0;
     left: 0;
-    overflow: hidden;            /* 너비만큼만 보임 */
+    overflow: hidden;                /* 너비만큼만 보임 */
     white-space: nowrap;
-    color: #c9f03c;              /* 채운 별 */
+    color: var(--color-lime);        /* 채운 별 */
 }
 
-.review_text { max-width: 828px; }
+.review_text {
+    max-width: 828px;
+}
 
 .review_summary {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 700;
-    line-height: 34px;
+    line-height: 1.417;
 }
 
-.review .review_bad {
+.review_bad {
     display: flex;
-    gap: 24px;
-    margin-top: 20px;
-    font-size: 16px;
-    line-height: 24px;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
-.review_bad b { flex-shrink: 0; }
+.review_bad b {
+    flex-shrink: 0;
+}
 
-/* ---------- 의류·액세서리 · 사용 팁 ---------- */
-.review_tip { min-height: 170px; }
+/* ───────── 의류·액세서리 · 사용 팁 ───────── */
+.review_tip {
+    min-height: 10.625rem;
+}
 
 .review_tip_title {
     display: flex;
     flex-direction: column;
     justify-content: center;
     flex-shrink: 0;
-    box-sizing: border-box;
-    width: 406px;
-    height: 118px;
-    border-right: 1px solid #d4d7cb;
+    width: 25.375rem;
+    height: 7.375rem;
+    border-right: 1px solid var(--구분선);
 }
 
 .review_tip_title p {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 14px;
+    font-family: var(--숫자글꼴);
+    font-size: 0.875rem;
     font-weight: 500;
-    line-height: 21px;
+    line-height: 1.5;
+    white-space: pre-wrap;
 }
 
-.review_tip .review_tip_title h2 {
-    margin-top: 5px;
-    font-size: 28px;
+.review_tip_title h2 {
+    margin-top: 0.3125rem;
+    font-size: 1.75rem;
     font-weight: 700;
-    line-height: 42px;
+    line-height: 1.5;
 }
 
-.review_tip .review_tip_text {
+.review_tip_text {
     max-width: 790px;
-    margin-left: 32px;
-    font-size: 24px;
+    margin-left: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    line-height: 34px;
+    line-height: 1.417;
+}
+
+
+/* ───────── 태블릿 ───────── */
+@media (max-width: 1199px) {
+    /* 카드와 글을 반씩 */
+    .review {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem;
+        padding-block: 1.87rem;
+    }
+
+    .review_card {
+        width: auto;
+        padding-inline: 2.4rem;
+    }
+
+    .review_summary {
+        font-size: 1.333rem;        /* 20px */
+        line-height: 1.5;
+    }
+
+    .review_bad {
+        gap: 1rem;
+        margin-top: 0.8rem;
+        font-size: 0.95rem;
+    }
+
+    .review_tip_title {
+        width: 17.07rem;            /* 256px */
+    }
+
+    .review_tip_text {
+        font-size: 1.2rem;          /* 18px */
+        font-weight: 400;
+        line-height: 1.556;
+    }
+}
+
+
+/* ───────── 모바일 ───────── */
+@media (max-width: 959px) {
+    /* 카드 아래에 글 */
+    .review {
+        display: block;
+        padding-block: 1.75rem 2rem;
+        border-top: none;
+    }
+
+    .review_card {
+        height: auto;
+        padding: 0.9rem 1.2rem 1.2rem;
+    }
+
+    .review_card_head {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .review_card_head h2 {
+        font-size: 1.3rem;          /* 18px */
+        line-height: 1.47;
+    }
+
+    .review_card_body {
+        align-items: center;
+        height: 4.3rem;
+        margin-top: 0.4rem;
+    }
+
+    .review_score {
+        flex: 0 0 42%;
+        margin-top: 0;
+        font-size: 4.67rem;         /* 65px */
+        line-height: 0.9;
+    }
+
+    .review_star_box {
+        flex: 1;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .review_star_box p {
+        font-size: 0.92rem;
+        color: var(--흰색);
+    }
+
+    .review_stars {
+        justify-content: center;
+        gap: 3px;
+        margin-bottom: 0.5rem;
+    }
+
+    .review_star {
+        width: 1.46rem;
+        font-size: 1.46rem;         /* 20px */
+    }
+
+    .review_summary {
+        margin-top: 1.2rem;
+        font-size: 1.214rem;        /* 17px */
+        line-height: 1.53;
+    }
+
+    .review_bad {
+        margin-top: 1.1rem;
+        font-size: 1rem;
+        line-height: 1.57;
+    }
+
+    .review_tip {
+        display: block;
+        min-height: 0;
+        padding-block: 1.75rem 2rem;
+        border-top-color: var(--color-ink);
+    }
+
+    .review_tip_title {
+        width: auto;
+        height: auto;
+        border-right: none;
+    }
+
+    .review_tip_title p {
+        font-size: 12px;
+        color: var(--color-muted);
+    }
+
+    .review_tip_title h2 {
+        font-size: 1.6rem;          /* 22px */
+        line-height: 1.43;
+    }
+
+    .review_tip_text {
+        margin: 1.15rem 0 0;
+        font-size: 1.214rem;        /* 17px */
+        font-weight: 700;
+        line-height: 1.53;
+    }
 }

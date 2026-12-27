@@ -9,6 +9,8 @@ import { Link } from 'react-router-dom'
 
 // 데이터 값 → 화면에 보여 줄 말
 const 너비이름 = { '딱 맞게': '일반', '여유 있게': '넓게' }
+const 쿠션이름 = { '적당히': '적당한 쿠션', '푹신하게': '푹신한 쿠션' }
+const 뒤꿈치이름 = { '자유롭게': '자유로운 착용감', '든든하게': '든든한 지지' }
 
 export default function ItemInfo({ 상품정보 }) {
   const 상품 = 상품정보
@@ -16,6 +18,21 @@ export default function ItemInfo({ 상품정보 }) {
   const [선택너비, set선택너비] = useState('딱 맞게')
   const [담기시도, set담기시도] = useState(false)
   const 사이즈필요 = 상품.사이즈.length > 0 && 선택사이즈 === ''
+
+  // 아래 띠에 보여 줄 [이름, 값]
+  const 러닝화 = 상품.category === '러닝화'
+  const 띠목록 = 러닝화
+    ? [
+        ['달리는 길', 상품.노면],
+        ['발밑 느낌', 쿠션이름[상품.쿠션]],
+        ['뒤꿈치', 뒤꿈치이름[상품.뒤꿈치]],
+        ['발 앞쪽', 상품.발너비.map((너비) => 너비이름[너비]).join(' · ')],
+      ]
+    : [
+        ['형태', 상품.특징[0]],
+        ['특징', 상품.특징[1]],
+        ['사이즈', 상품.사이즈.length === 0 ? 'FREE' : 상품.사이즈.join(' / ')],
+      ]
 
   const 담기클릭 = () => {
     if (사이즈필요) {
@@ -42,11 +59,13 @@ export default function ItemInfo({ 상품정보 }) {
 
         <div className='detail_title_box'>
           <p className='detail_brand_category'>{상품.브랜드}    /    {상품.category}</p>
-          <p className='detail_name'>{상품.name}</p>
-          {상품.평점 && (
-            <p className='detail_rate_review'>★ {상품.평점}    리뷰 {상품.리뷰수}개   ↓</p>
-          )}
-          <p className='detail_price'>{상품.price.toLocaleString()}원</p>
+          <p className={상품.category === '러닝화' ? 'detail_name' : 'detail_name detail_name_ko'}>{상품.name}</p>
+          <div className='detail_price_row'>
+            {상품.평점 && (
+              <p className='detail_rate_review'>★ {상품.평점}    리뷰 {상품.리뷰수}개</p>
+            )}
+            <p className='detail_price'>{상품.price.toLocaleString()}원</p>
+          </div>
           <div className='detail_line'></div>
           <p className='detail_desc'>{상품.description}</p>
 
@@ -92,13 +111,30 @@ export default function ItemInfo({ 상품정보 }) {
             </div>
           )}
 
-          <p className='size_notice' role='alert'>
-            {담기시도 && 사이즈필요 && '사이즈를 선택해 주세요.'}
-          </p>
-          <button type='button' className='버튼 버튼--강조 cart_button' onClick={담기클릭}>
-            장바구니에 담기
-            <span className='cart_button_arrow'>→</span>
-          </button>
+          <div className='cart_bar'>
+            <p className='size_notice' role='alert'>
+              {담기시도 && 사이즈필요 && '사이즈를 선택해 주세요.'}
+            </p>
+            <button type='button' className='버튼 버튼--강조 cart_button' onClick={담기클릭}>
+              장바구니에 담기
+              <span className='cart_button_arrow'>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 아래 띠 : 러닝화 RUN FIT · 의류·액세서리 GEAR FIT */}
+      <div className='fit_band'>
+        <h2 className={러닝화 ? 'fit_title' : 'fit_title fit_title_gear'}>
+          {러닝화 ? 'RUN FIT' : 'GEAR FIT'}
+        </h2>
+        <div className='fit_list'>
+          {띠목록.map(([이름, 값]) => (
+            <div key={이름} className='fit_item'>
+              <p className='fit_name'>{이름}</p>
+              <p className='fit_value'>{값}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
