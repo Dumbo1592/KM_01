@@ -1,1 +1,20 @@
 /* D05 바로가기 탭과 배송 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
+.상세탭 {
+}
+
+.상세메뉴 {
+  display: flex;
+  border-radius: 5px;
+  background-color: var(--color-surface);
+}
+.상세메뉴 a {
+  height: 60px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font: var(--글자메뉴);
+}
+.선택탭 {
+  border-bottom: 4px solid var(--강조);
+}
