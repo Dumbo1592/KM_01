@@ -61,7 +61,8 @@ export default function ItemInfo({ 상품정보, 장바구니담기 }) {
         <span>{상품.name}</span>
       </div>
 
-      <div className='detail_box'>
+      {/* id='option' : 옵션으로 돌아가기(ItemDetail) 버튼이 이 위치로 옴 · WJ 추가 (12/27) */}
+      <div className='detail_box' id='option'>
         <div className='detail_photo_box'>
           <img className='detail_photo' src={상품.imageUrl} alt={상품.name} />
           {상품.배지 && <p className='best_tag'>{상품.배지}</p>}

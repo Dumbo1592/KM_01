@@ -99,22 +99,7 @@ export default function App() {
   }
 
   return (
-    <div className="뼈대">
-      {/* 개발용 이동 메뉴 · 최종 제출 전 삭제 */}
-      <nav className="이동" aria-label="작업 화면 이동">
-        <strong>km:01 / 작업 화면</strong>
-        <Link to="/">홈</Link>
-        <Link to="/items">상품 목록</Link>
-        <Link to="/items/0">상품 상세</Link>
-        <Link to="/guide">입문 가이드</Link>
-        {/* 헤더에 장바구니 버튼 붙기 전까지 확인용 */}
-        <button type="button" onClick={장바구니열기}>
-          장바구니 ({담은목록.length})
-        </button>
-        <button type="button" onClick={() => 장바구니담기(0, "일반 · 260 mm")}>
-          0번 담기 (확인용)
-        </button>
-      </nav>
+    <>
       <Header
         가이드열기={가이드열기}
         장바구니열기={장바구니열기}
@@ -147,11 +132,6 @@ export default function App() {
               element={<DetailPage 상품정보={상품} 장바구니담기={장바구니담기} />}
             />
           ))}
-          {/* C04 확인용 임시 주소 · 창 구현 후 삭제 */}
-          <Route
-            path="/guide"
-            element={<RunGuide 가이드닫기={가이드닫기} 상품목록={items} />}
-          />
           {/* 없는 페이지 : 피그마 KM:01 / 404 · 없는 페이지 (1080-4395) 시안대로 (12/27)
               와이어프레임 D01 '없으면 목록 복귀를 안내' → 전체 보기 버튼
               라벨은 {"..."}로 감쌈 : / 양옆 2칸(피그마)이 코드 정리할 때 한 칸으로 줄어들지 않게 */}
@@ -179,10 +159,11 @@ export default function App() {
       </main>
       <Footer 가이드열기={가이드열기} />
       {가이드열림 && <RunGuide 가이드닫기={가이드닫기} 상품목록={items} />}
-    </div>
+    </>
   );
 }
 // 상세 주소를 왜 상품마다 만들지? → /items/:id 하나로 받으면 번호 읽는 useParams(수업 이상)가 필요함. Route + map은 수업 문법이라 이걸로 함 (AI 사용)
 // 없는 번호(/items/99)는? → 맞는 Route가 없어서 맨 아래 path="*"로 감 → 없는 페이지 안내 (AI 사용)
-// 수량이 1이면? → 화면에서 − 대신 휴지통이 나와서 상품지우기로 감. 수량바꾸기의 1 밑 막기는 혹시 몰라 남겨 둠 (AI 사용)
+// 수량이 1이면? → 화면에서 − 버튼이 안 눌리고(disabled), 지우기는 오른쪽 위 삭제 버튼. 수량바꾸기의 1 밑 막기는 혹시 몰라 남겨 둠 (AI 사용)
+// <> </> 는? → 개발용 메뉴 지우고(12/27) 감쌀 태그가 필요 없어져서 빈 묶음(Fragment)으로 둠. 화면엔 태그가 안 생김 (AI 사용)
 // { ...담은것, 수량: ... } 는? → 담은것을 복사하고 수량만 바꾼 새 칸. state는 직접 고치지 않고 새로 만들어 넣음 (AI 사용)
