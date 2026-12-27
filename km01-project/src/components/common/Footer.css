@@ -1,41 +1,105 @@
-/* C02 하단 안내 · 담당 PSY (12/26 화면은 WJ) · 공통 값은 src/styles/common.css 참고
-   피그마 Glide 01 상세 > Footer 1440 x 105
+/* C02 하단 안내 · 담당 PSY (화면은 WJ, 12/27 새 시안) · 공통 값은 src/styles/common.css 참고
+   피그마 404 · 없는 페이지 > 푸터 1440 x 273 (아래 칸 Footer / 사업자 정보와 고객센터 1312 x 148)
 
    푸터 (어두운 띠, 화면 끝까지)
-   └ 안 (.화면폭) : 왼쪽 로고 ··· 오른쪽 입문 가이드 ↗ */
+   └ 안 (.화면폭)
+     ├ 윗줄 : 로고 ··· 입문 가이드, 아래 선
+     ├ 정보줄 : 사업자 정보 ··· 고객센터 (왼쪽에서 1076)
+     └ 아랫줄 : 위 선, © KM:01 / RUN AT YOUR OWN PACE */
 
 
 /* ───────── 푸터 ───────── */
-/* 바탕 기본 글자색(진한 검정), 높이 105 */
+/* 바탕 기본 글자색(진한 검정), 위 37 · 아래 29 */
 .푸터 {
   color: var(--흰색);
   background: var(--글자);
 }
-
-/* 안 : 로고 왼쪽, 가이드버튼 오른쪽, 위아래 가운데 */
 .푸터__안 {
+  padding-top: 37px;
+  padding-bottom: 29px;
+}
+
+
+/* ───────── 윗줄 ───────── */
+/* 로고 왼쪽, 입문 가이드 오른쪽. 로고 아래 16에 선 */
+.푸터__윗줄 {
   display: flex;
   justify-content: space-between;
   align-items: center;
 
-  height: 105px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-dark);
 }
-
-
-/* ───────── 로고 ───────── */
-/* 141 x 30 (헤더 로고랑 같은 크기) */
+/* 로고 141 x 30 (헤더 로고랑 같은 크기) */
 .푸터__로고 img {
   width: 141px;
   height: 30px;
 }
-
-
-/* ───────── 가이드버튼 ───────── */
-/* 연두 글자 700 15/23, 마우스 올리면 밑줄 */
+/* 입문 가이드 : 연두 글자 700 15/23, 마우스 올리면 밑줄 */
 .푸터__가이드버튼 {
   color: var(--강조);
   font: var(--글자버튼);
 }
 .푸터__가이드버튼:hover {
   text-decoration: underline;
+}
+
+
+/* ───────── 정보줄 ───────── */
+/* 선 아래 17, 아래 선까지 22 · 고객센터는 화면 왼쪽에서 1076 (오른쪽 칸 300) */
+.푸터__정보줄 {
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 17px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--color-border-dark);
+}
+.푸터__정보칸--고객센터 {
+  width: 300px;
+}
+/* 제목 : 앞에 연두 네모 6, 700 15/22, 글 줄까지 13 */
+.푸터__정보제목 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 13px;
+
+  font: 700 15px/22px var(--글꼴);
+}
+.푸터__정보제목::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--강조);
+}
+/* 글 : 연한 회색 400 14/22, 줄 사이 4 */
+.푸터__정보글 {
+  color: var(--color-muted-inverse);
+  font: 400 14px/22px var(--글꼴);
+}
+.푸터__정보글 + .푸터__정보글 {
+  margin-top: 4px;
+}
+/* 나눔 | : 양옆 12, 더 어두운 회색 */
+.푸터__나눔 {
+  margin-inline: 12px;
+  color: var(--color-border-strong);
+}
+/* 이메일 : 흰 글자, 숫자 글꼴 500 16/22, 아래 4 */
+.푸터__메일 {
+  margin-bottom: 4px;
+  font: 500 16px/22px var(--숫자글꼴);
+}
+
+
+/* ───────── 아랫줄 ───────── */
+/* 선 아래 21, 숫자 글꼴 500 11/16, 연한 회색, / 양옆 3칸 그대로 */
+.푸터__아랫줄 {
+  padding-top: 21px;
+
+  color: var(--color-muted-inverse);
+  font: 500 11px/16px var(--숫자글꼴);
+  white-space: pre;
 }
