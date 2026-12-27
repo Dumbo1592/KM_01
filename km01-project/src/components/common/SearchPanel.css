@@ -10,6 +10,7 @@
 }
 
 .검색상단 {
+  border-bottom: 1px solid var(--구분선);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -49,7 +50,7 @@
   height: 62px;
   font: var(--글자작은제목);
   color: var(--글자);
-  padding: 0 0 0 20px;
+  padding: 0 60px 0 20px;
   width: 100%;
   background-color: #f0f2ec;
   border: none;
@@ -91,4 +92,48 @@
 .검색결과 {
   max-height: 350px;
   overflow-y: auto;
+}
+.검색결과상단 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.검색결과 .가로카드 {
+  border-left: none;
+  border-bottom: 1px solid var(--구분선);
+  padding: 6px 0;
+  gap: 24px;
+}
+.검색결과 .가로카드__사진칸 {
+  width: 96px;
+  height: 70px;
+}
+
+.검색결과 .가로카드__이름 {
+  font: var(--글자작은제목);
+}
+
+.검색결과 .가로카드__특징 {
+  font: var(--글자작은본문);
+  color: var(--보조글);
+}
+
+.검색결과 .가로카드__가격 {
+  font: var(--글자메뉴);
+  color: var(--글자);
+}
+.검색왼쪽 > span,
+.검색결과상단 > span:first-child {
+  font: var(--글자라벨);
+  color: var(--보조글);
+}
+
+.검색왼쪽 p,
+.검색상단 span {
+  font: var(--글자작은본문);
+  color: var(--보조글);
+}
+.추천검색어 button:hover {
+  background-color: var(--강조);
 }
