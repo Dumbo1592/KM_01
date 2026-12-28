@@ -70,10 +70,11 @@
 
 
 /* ───────── 카드모음 ───────── */
-/* 카드 4개, 사이 16 (1312 = 316 x 4 + 16 x 3) */
+/* 카드 4개, 사이 16 (1312 = 316 x 4 + 16 x 3)
+   카드 316 고정. 화면이 좁아도 안 줄고 잘림 (12/28) */
 .입문장비__카드모음 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 316px);
   gap: 16px;
 }
 
