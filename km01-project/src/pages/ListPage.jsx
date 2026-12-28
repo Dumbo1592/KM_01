@@ -75,7 +75,7 @@ export default function ListPage() {
         필터변경={필터변경}
         전체수={보이는상품.length}
       />
-      <ItemList 없는조건={선택시간대}>
+      <ItemList>
         {보이는상품.map((상품) => (
           <ItemCard key={상품.id} 상품정보={상품} 배지 특징 평점 />
         ))}

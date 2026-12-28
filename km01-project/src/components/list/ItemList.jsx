@@ -10,18 +10,19 @@ import './ItemList.css'
 // └ 없음 : 카드가 0개일 때만 (가운데 안내 글자 + 전체 보기)
 //
 // 없는조건 : 지금 고른 시간대 (주간, 야간). 안내 글자 앞에 붙음
-export default function ItemList({ children, 없는조건 }) {
-  // 안내 글자 : '주간에 해당하는 상품이 없습니다.' / 시간대 안 골랐으면 '조건에 ~'
-  const 안내글자 = (없는조건 ? 없는조건 + '에' : '조건에') + ' 해당하는 상품이 없습니다.'
-
+export default function ItemList({ children }) {
+  
   return (
     <section className="상품목록">
       <div className="상품목록__카드모음 화면폭">{children}</div>
       {children.length === 0 && (
         <div className="상품목록__없음 화면폭">
-          <p className="상품목록__없음글자">{안내글자}</p>
+          <div className='상품목록__없음글'>
+            <p className="상품목록__없음글자">상품이 없습니다.</p>
+            <p className='상품목록__없음설명'>다른 시간대나 카테고리를 선택해 보세요.</p>
+          </div>
           {/* 전체 보기 : 조건 다 풀고 전체 상품으로 (12/23 WJ 확인) */}
-          <Link to="/items" className="버튼">전체 보기</Link>
+          <Link to="/items" className="버튼 상품목록__전체보기">전체 보기</Link>
         </div>
       )}
     </section>

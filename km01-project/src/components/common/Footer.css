@@ -18,7 +18,7 @@
 }
 .푸터__안 {
   padding-top: 37px;
-  padding-bottom: 29px;
+  padding-bottom: 37px;
 }
 
 
@@ -44,13 +44,7 @@
   height: 30px;
 }
 /* 입문 가이드 : 연두 글자 700 15/23, 마우스 올리면 밑줄 */
-.푸터__가이드버튼 {
-  color: var(--강조);
-  font: var(--글자버튼);
-}
-.푸터__가이드버튼:hover {
-  text-decoration: underline;
-}
+
 
 
 /* ───────── 정보줄 ───────── */
@@ -60,8 +54,6 @@
   justify-content: space-between;
 
   padding-top: 17px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--color-border-dark);
 }
 .푸터__정보칸--고객센터 {
   width: 300px;
@@ -102,12 +94,3 @@
 }
 
 
-/* ───────── 아랫줄 ───────── */
-/* 선 아래 21, 숫자 글꼴 500 11/16, 연한 회색, / 양옆 3칸 그대로 */
-.푸터__아랫줄 {
-  padding-top: 21px;
-
-  color: var(--color-muted-inverse);
-  font: 500 11px/16px var(--숫자글꼴);
-  white-space: pre;
-}

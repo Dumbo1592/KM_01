@@ -109,6 +109,8 @@ export default function Header({
           <button
             className={표시메뉴 === "입문가이드" ? "현재메뉴" : ""}
             onClick={() => {
+              set검색열림(false);
+              장바구니닫기();
               가이드열기();
             }}
           >
