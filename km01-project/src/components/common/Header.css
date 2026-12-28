@@ -4,6 +4,7 @@
   height: var(--상단높이);
   position: sticky;
   top: 0;
+  min-width: var(--최대폭);
   z-index: 10;
 }
 .헤더내용 {
@@ -99,30 +100,4 @@
 .메뉴,
 .우측메뉴 {
   white-space: nowrap;
-}
-
-@media (max-width: 1199px) {
-  .헤더내용 {
-    padding-inline: 20px;
-    gap: 16px;
-    overflow-x: auto;
-  }
-
-  .로고칸 {
-    width: 100px;
-  }
-
-  .메뉴 {
-    gap: 10px;
-  }
-
-  .메뉴 button,
-  .메뉴 a {
-    padding: 0 10px;
-  }
-
-  .우측메뉴 {
-    gap: 10px;
-    flex-shrink: 0;
-  }
 }
