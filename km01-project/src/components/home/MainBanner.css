@@ -2,7 +2,10 @@
 .main-banner {
   max-width: 1920px;
   margin-inline: auto;
-  height: 572px;
+  /* 넓은 화면에서 사진과 함께 높아짐 : 아래 글자가 빛줄기와 겹치지 않게. 1440에서는 시안 그대로 572 (12/28 JS) */
+  --배너높이: clamp(572px, 37.3vw, 630px);
+  --안쪽: calc((var(--배너높이) - 572px) / 5); /* 위아래 라벨을 안쪽으로 모으는 값 (12/28 JS) */
+  height: var(--배너높이);
   background-image: url("/images/banner/day.webp");
   background-repeat: no-repeat;
   background-size: cover;
@@ -14,6 +17,7 @@
 }
 .배너글겹침 {
   display: grid;
+  padding-top: calc((var(--배너높이) - 572px) / 2 - var(--안쪽)); /* 늘어난 높이의 절반만큼 내림 (12/28 JS) */
 }
 .배너글 {
   grid-area: 1 / 1;
@@ -32,7 +36,7 @@
 
 .배너내용 {
   height: 100%;
-  padding-top: 54px;
+  padding-top: calc(54px + var(--안쪽)); /* (12/28 JS) */
   position: relative;
 }
 
@@ -43,7 +47,7 @@
 }
 .용품보기 {
   width: 129px;
-  height: 40px;
+  height: 42px; /* 옆 버튼과 같은 높이 (12/28 JS) */
   padding: 0;
   font: 700 13px / 20px var(--글꼴);
 }
@@ -84,7 +88,7 @@
 .main-banner p {
   font: 400 16px / 24px var(--글꼴);
   letter-spacing: 0;
-  margin-bottom: 19px;
+  margin-bottom: 28px; /* 설명과 버튼 사이 (12/28 JS) */
 }
 .라네모 {
   margin-right: 10px;
@@ -124,7 +128,7 @@
   gap: 4px;
   background-color: var(--글자);
   position: absolute;
-  bottom: 36px;
+  bottom: calc(36px + var(--안쪽)); /* (12/28 JS) */
   right: var(--여백);
   border-radius: 5px;
   padding: 4px;
@@ -180,7 +184,7 @@
 }
 .하단 {
   position: absolute;
-  bottom: 49px;
+  bottom: calc(49px + var(--안쪽)); /* (12/28 JS) */
   left: var(--여백);
   color: var(--흰색);
   font: 500 11px / 15px var(--숫자글꼴);
@@ -192,6 +196,6 @@
   font: 500 12px / 17px var(--숫자글꼴);
   position: absolute;
   right: var(--여백);
-  top: 54px;
+  top: calc(54px + var(--안쪽)); /* (12/28 JS) */
   letter-spacing: 1.6px;
 }
