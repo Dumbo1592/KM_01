@@ -10,6 +10,7 @@
   width: 100%;
   position: relative;
   box-sizing: border-box;
+  min-width: var(--최대폭);
 }
 .배너글겹침 {
   display: grid;
@@ -193,58 +194,4 @@
   right: var(--여백);
   top: 54px;
   letter-spacing: 1.6px;
-}
-@media (max-width: 959px) {
-  .main-banner {
-    height: auto;
-    min-height: 480px;
-  }
-
-  .배너내용 {
-    height: auto;
-    padding: 32px 24px;
-  }
-
-  .main-banner h1 {
-    font-size: clamp(48px, 10vw, 100px);
-    line-height: 1;
-  }
-
-  .main-banner h2 {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .상단 {
-    margin-bottom: 40px;
-  }
-
-  .페이지번호 {
-    top: 32px;
-    right: 24px;
-  }
-
-  .main {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .하단 {
-    position: static;
-    order: 1;
-    margin-top: 24px;
-  }
-
-  .시간대선택 {
-    position: relative;
-    bottom: auto;
-    right: auto;
-    width: max-content;
-    margin-top: 16px;
-  }
-
-  .배너버튼줄 {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
 }
