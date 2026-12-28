@@ -12,6 +12,7 @@
 
 .상세메뉴 {
   display: flex;
+  width: 1312px; /* 폭 1312 고정 (상품 정보, 배송 및 반품과 같게). 화면이 좁아도 안 줄고 잘림 (12/28) */
   border-radius: 5px;
   background-color: var(--color-surface);
 }

@@ -28,7 +28,7 @@ export default function ShoeResult({ 선택조건, 상품목록 }) {
         <div>
           <p className='shortlist_section'>03 / THE SHORTLIST</p>
           <h1 className='shortlist_title'>나에게 맞는 러닝화</h1>
-          <p className='shortlist_condition'> {조건문구 || '평점이 높은 순으로 추천해요'}</p>
+          <p className='shortlist_condition'> {조건문구 || '평점이 높은 순으로 추천해요.'}</p>
         </div>
       </div>
       
