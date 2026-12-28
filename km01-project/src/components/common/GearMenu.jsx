@@ -33,7 +33,7 @@ const 메뉴칸 = [
     주소: '/items?category=shoes',
     링크: [
       { 이름: '러닝화 전체', 주소: '/items?category=shoes' },
-      { 이름: '포장도로', 주소: '/items?category=shoes&road=paved' },
+      { 이름: '포장도로·트랙', 주소: '/items?category=shoes&road=paved' },
       { 이름: '흙길·자갈길', 주소: '/items?category=shoes&road=trail' },
     ],
   },

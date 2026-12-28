@@ -93,6 +93,26 @@
     white-space: pre;   /* 띄어쓰기 여러 칸 그대로 */
 }
 
+/* 라벨 왼쪽, 전체 삭제 오른쪽 (삭제 버튼과 오른쪽 끝을 맞춤) */
+.장바구니__목록상단 {
+    display: flex;
+    justify-content: space-between;
+    height: 17px;
+    padding-right: 17px;
+}
+.장바구니__전체삭제버튼 {
+    height: 40px;
+    margin-top: -12px;
+    padding-left: 28px;
+
+    color: var(--글자);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font: 700 13px/20px var(--글꼴);
+}
+.장바구니__전체삭제버튼:hover {
+    color: var(--보조글);
+}
 
 /* ───────── 목록칸 ───────── */
 /* 폭 766, 라벨에서 목록까지 20 */
