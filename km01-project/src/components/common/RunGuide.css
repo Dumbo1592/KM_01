@@ -36,6 +36,30 @@
   font: italic 800 42px / 48px var(--제목글꼴);
 }
 
+/* 오늘 하루 보지 않기 + 닫기 버튼 (12/28 SH) */
+.가이드__닫기줄 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.가이드__오늘안보기 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--보조글);
+  font: 500 13px / 1.35 var(--글꼴);
+  cursor: pointer;
+}
+
+.가이드__오늘안보기 input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--글자);
+  cursor: pointer;
+}
+
 /* 검색, 장바구니 닫기 버튼과 같은 모양 (12/28 JS) */
 .가이드창__닫기 {
   display: flex;

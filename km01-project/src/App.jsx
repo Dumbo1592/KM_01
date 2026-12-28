@@ -33,11 +33,16 @@ export default function App() {
   function 시간대변경(시간대) {
     set선택시간대(시간대);
   }
-  const [가이드열림, set가이드열림] = useState(true);
+  // 오늘 하루 보지 않기를 고른 날이면 처음에 띄우지 않음 (12/28 SH)
+  // 저장한 날짜와 오늘 날짜를 비교 → 날짜가 바뀌면 다시 뜸
+  const [가이드열림, set가이드열림] = useState(
+    localStorage.getItem("가이드안보는날") !== new Date().toDateString(),
+  );
   // 검색열림을 Header에서 옮겨 옴 : 창이 열리면 배너 5초 타이머를 멈추려고 (12/28 JS)
   const [검색열림,set검색열림] = useState(false);
   const [상품메뉴열림, set상품메뉴열림] = useState(false);
-  const 창열림 = 장바구니열림 || 검색열림 || 가이드열림 || 상품메뉴열림
+  // 입문 가이드는 빼고 셈 : 가이드가 떠 있어도 배너 5초 전환은 계속 (12/28 SH)
+  const 창열림 = 장바구니열림 || 검색열림 || 상품메뉴열림
 
   // 상품 메뉴 (Gear Index), 담당 WJ (12/28)
   // 헤더 러닝 용품 버튼 : 닫혀 있으면 열고, 열려 있으면 닫음 (장바구니 버튼이랑 같은 방식)

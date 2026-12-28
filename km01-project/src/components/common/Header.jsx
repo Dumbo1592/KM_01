@@ -41,6 +41,9 @@ export default function Header({
       if (이동위치) {
         이동위치.scrollIntoView({ behavior: "smooth" });
       }
+      // 이동한 뒤 주소에서 #shoe-finder를 지움 (12/28 SH)
+      // 남아 있으면 새로고침 · 다시 열 때 누르지 않아도 러닝화 찾기로 내려감
+      window.history.replaceState(window.history.state, "", "/");
     } else {
       set선택메뉴(주소.pathname.startsWith("/items") ? "상품메뉴" : "홈"); // WJ 수정 (12/28) : 이름 맞춤
     }

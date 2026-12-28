@@ -1,4 +1,6 @@
 import "./RunGuide.css";
+import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const 가이드목록 = [
   {
@@ -24,17 +26,38 @@ const 가이드목록 = [
 ];
 
 export default function RunGuide({ 가이드닫기, 상품목록 }) {
+  // 오늘 하루 보지 않기 체크 여부 (12/28 SH)
+  const [오늘안보기, set오늘안보기] = useState(false);
+
+  // 체크한 채로 닫으면 오늘 날짜를 저장 → 오늘은 다시 자동으로 안 뜸
+  function 닫기() {
+    if (오늘안보기) {
+      localStorage.setItem("가이드안보는날", new Date().toDateString());
+    }
+    가이드닫기();
+  }
+
   return (
     <>
-      <div className="가이드배경" onClick={가이드닫기}></div>
+      <div className="가이드배경" onClick={닫기}></div>
 
       <section className="가이드창">
         <div className="가이드__제목줄">
           <h2>FIRST RUN GUIDE</h2>
           {/* 닫기 X를 × 로 바꿈 : 검색, 장바구니와 통일 (12/28 JS) */}
-          <button type="button" className="가이드창__닫기" onClick={가이드닫기}>
-            닫기 <span className="가이드창__닫기표시">×</span>
-          </button>
+          <div className="가이드__닫기줄">
+            <label className="가이드__오늘안보기">
+              <input
+                type="checkbox"
+                checked={오늘안보기}
+                onChange={(e) => set오늘안보기(e.target.checked)}
+              />
+              오늘 하루 보지 않기
+            </label>
+            <button type="button" className="가이드창__닫기" onClick={닫기}>
+              닫기 <span className="가이드창__닫기표시">×</span>
+            </button>
+          </div>
         </div>
         {가이드목록.map((항목) => (
           <div key={항목.번호} className="가이드__줄">
@@ -46,13 +69,14 @@ export default function RunGuide({ 가이드닫기, 상품목록 }) {
             </div>
           </div>
         ))}
-        <a
-          href="/#shoe-finder"
+        {/* a href는 페이지를 새로 불러와서 가이드가 다시 뜸 → Link로 이동 (12/28 SH) */}
+        <Link
+          to="/#shoe-finder"
           className="버튼 버튼--강조 가이드__찾기"
-          onClick={가이드닫기}
+          onClick={닫기}
         >
           내 러닝화 찾기 ↗
-        </a>
+        </Link>
       </section>
     </>
   );
