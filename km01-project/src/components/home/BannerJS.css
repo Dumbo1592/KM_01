@@ -10,12 +10,12 @@
   height: var(--배너높이);
   background-position: right top; /* 사진 오른쪽 위 기준 */
 }
-/* 위아래 위치 : PSY 값 + 넓은 화면 보정 (1440에서는 PSY 값 그대로) */
+/* 위아래 위치 : PSY 값 + 넓은 화면 보정 (1440에서는 시안 값 54 · 49 · 36) */
 .배너내용 {
-  padding-top: calc(56px + var(--안쪽));
+  padding-top: calc(54px + var(--안쪽));
 }
 .페이지번호 {
-  top: calc(56px + var(--안쪽));
+  top: calc(54px + var(--안쪽));
 }
 .하단 {
   bottom: calc(49px + var(--안쪽));
@@ -105,10 +105,10 @@
   align-items: flex-start;
   letter-spacing: 0;
 }
-/* 주간 · 야간 용품 보기 : 129 x 40 */
+/* 주간 · 야간 용품 보기 : 129 x 42 (옆 버튼과 같은 높이) */
 .main .버튼.버튼--강조 {
   width: 129px;
-  height: 40px;
+  height: 42px;
   padding: 0;
   font: 700 13px / 20px var(--글꼴);
 }

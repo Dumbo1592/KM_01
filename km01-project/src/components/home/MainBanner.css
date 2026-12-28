@@ -27,7 +27,7 @@
 
 .main-banner h1 {
   letter-spacing: -2px;
-  margin-top: 60px;
+  margin-top: 0; /* 시안 위치에 맞춤 (12/28 JS) */
   margin-bottom: 19px;
   font: italic 800 146px / 126px var(--제목글꼴);
 }
@@ -40,7 +40,7 @@
 .main-banner p {
   font: 400 16px / 24px var(--글꼴);
   letter-spacing: 0;
-  margin-bottom: 19px;
+  margin-bottom: 28px; /* 설명과 버튼 사이 (12/28 JS) */
 }
 .라네모 {
   margin-right: 10px;
@@ -51,7 +51,7 @@
 }
 .상단 {
   font: 500 12px / 17px var(--숫자글꼴);
-  width: 161px;
+  display: block; /* 시안 위치 54에 맞춤 (12/28 JS) */
   height: 17px;
   letter-spacing: 1.8px;
   margin-bottom: 66.5px;
@@ -108,7 +108,8 @@
   bottom: 49px;
   left: var(--여백);
   color: var(--흰색);
-  font: 500 10px / 15px var(--숫자글꼴);
+  font: 500 11px / 15px var(--숫자글꼴); /* 시안 크기 (12/28 JS) */
+  white-space: pre; /* / 양옆 2칸 그대로 (12/28 JS) */
   letter-spacing: 1.35px;
 }
 .페이지번호 {

@@ -41,15 +41,15 @@ export default function MainBanner({ 선택시간대, 시간대변경, 창열림
           <p className="소개">
             {선택시간대 === "야간"
               ? "어두운 길을 밝히는 조명과 반사 장비를 만나보세요."
-              : "햇살 아래 가볍게, 눈부심을 덜어줄 러닝 용품을 만나보세요."}
+              : "햇살 아래 가볍게, 눈부심을 덜어 줄 러닝 용품을 만나보세요."}
           </p>
               </>
             )}
           </BannerFade>
           <span className="하단">
             {선택시간대 === "야간"
-              ? "02 / AFTER DARK EDITION"
-              : "01 / DAYLIGHT EDITION"}
+              ? "02  /  AFTER DARK EDITION"
+              : "01  /  DAYLIGHT EDITION"}
           </span>
           <div>
             <Link to="/#shoe-finder" className="버튼 러닝화찾기">
