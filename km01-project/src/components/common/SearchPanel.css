@@ -8,16 +8,17 @@
 
 .검색패널 {
   position: absolute;
+  min-width: var(--최대폭);
   top: 100%;
   width: 100%;
   left: 0;
   background-color: var(--흰색);
   color: var(--글자);
   /* 그림자 */
-  border: 1px solid var(--구분선);                
-  border-top: none;                              
+  border: 1px solid var(--구분선);
+  border-top: none;
   box-shadow: 0 -12px 28px 28px rgba(0, 0, 0, 0.24);
-  clip-path: inset(0 0 -60px 0);                  
+  clip-path: inset(0 0 -60px 0);
 }
 
 .검색상단 {
@@ -131,12 +132,6 @@
 .검색결과::-webkit-scrollbar-thumb:hover {
   background: var(--color-muted-inverse);
 }
-/* 검색 결과 없음 : 장바구니 빈바구니제목과 같은 모양 */
-.검색결과없음 {
-  padding-top: 66px;
-  font: 700 22px/33px var(--글꼴);
-  text-align: center;
-}
 
 .검색결과상단 {
   display: flex;
@@ -198,27 +193,6 @@
   font: 700 19px / 23px var(--글꼴);
   color: var(--글자);
   margin-top: 17px;
-}
-
-@media (max-width: 1000px) {
-  .검색본문 {
-    flex-direction: column;
-  }
-
-  .검색왼쪽 {
-    width: 100%;
-    max-width: none;
-  }
-
-  .검색오른쪽 {
-    border-left: none;
-    padding-left: 0;
-  }
-
-  .검색패널 {
-    max-height: calc(100dvh - var(--상단높이));
-    overflow-y: auto;
-  }
 }
 .검색결과 > p {
   text-align: center;

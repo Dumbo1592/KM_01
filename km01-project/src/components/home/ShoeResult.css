@@ -1,89 +1,89 @@
 /* H04 추천 결과와 비교 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
 /* 1rem = 16px (웹). 12px 이하 작은 글자와 테두리는 px 유지 */
 .shoe_result {
-    padding: 3.5rem max(var(--여백), calc((100% - 1312px) / 2)) 2rem;
-    background-color: var(--color-surface);
-    border-top: 1px solid var(--구분선);
+  padding: 3.5rem max(var(--여백), calc((100% - 1312px) / 2)) 2rem;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--구분선);
 }
 
 .shortlist_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .shoe_result .shortlist_section {
-    font-family: var(--숫자글꼴);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 17px;
-    letter-spacing: 1.5px;
-    color: var(--color-muted);
+  font-family: var(--숫자글꼴);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 1.5px;
+  color: var(--color-muted);
 }
 
 .shoe_result .shortlist_title {
-    margin-top: 0.5rem;
-    font-family: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
-    font-size: 3.25rem;
-    font-weight: 800;
-    font-style: normal;
-    line-height: 1.212;
-    letter-spacing: -0.7px;
+  margin-top: 0.5rem;
+  font-family: "Barlow Condensed", "Noto Sans KR", sans-serif;
+  font-size: 3.25rem;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1.212;
+  letter-spacing: -0.7px;
 }
 
 .shoe_result .shortlist_condition {
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--color-muted);
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-muted);
 }
 
 /* 카드 3개를 가로로 */
 .shortlist_list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 17px;
-    margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 1.5rem;
 }
 
 .shoe_result .shortlist_note {
-    margin-top: 1.5rem;
-    font-size: 12px;
-    line-height: 17px;
-    color: var(--color-muted);
+  margin-top: 1.5rem;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-muted);
 }
 
 /* ───────── 태블릿 ───────── */
 @media (max-width: 1199px) {
-    .shoe_result {
-        padding-top: 2.25rem;
-    }
+  .shoe_result {
+    padding-top: 2.25rem;
+  }
 
-    .shoe_result .shortlist_title {
-        font-size: 2.8rem;          /* 42px */
-    }
+  .shoe_result .shortlist_title {
+    font-size: 2.8rem; /* 42px */
+  }
 
-    .shortlist_list {
-        gap: 1rem;
-    }
+  .shortlist_list {
+    gap: 1rem;
+  }
 }
 
 /* ───────── 모바일 ───────── */
 @media (max-width: 959px) {
-    .shoe_result .shortlist_title {
-        font-size: 1.84rem;         /* 26px */
-        line-height: 1.46;
-    }
+  .shoe_result .shortlist_title {
+    font-size: 1.84rem; /* 26px */
+    line-height: 1.46;
+  }
 
-    /* 시안에 없는 글 */
-    .shoe_result .shortlist_condition,
-    .shoe_result .shortlist_note {
-        display: none;
-    }
+  /* 시안에 없는 글 */
+  .shoe_result .shortlist_condition,
+  .shoe_result .shortlist_note {
+    display: none;
+  }
 
-    /* 카드를 세로로 */
-    .shortlist_list {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-    }
+  /* 카드를 세로로 */
+  .shortlist_list {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
