@@ -106,7 +106,7 @@
   line-height: 30px;
 }
 .검색결과 {
-  max-height: 350px;
+  max-height: 352px;
   overflow-y: auto;
   scrollbar-gutter: stable;
   margin-right: -24px;
@@ -137,7 +137,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 .검색결과 .가로카드 {
   border-left: none;
@@ -165,6 +165,7 @@
 }
 
 .검색왼쪽 p {
+  margin-top: auto;
   font: 400 14px / 14px var(--글꼴);
   color: #5e635a;
 }
