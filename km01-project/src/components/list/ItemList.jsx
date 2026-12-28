@@ -17,6 +17,7 @@ export default function ItemList({ children }) {
       <div className="상품목록__카드모음 화면폭">{children}</div>
       {children.length === 0 && (
         <div className="상품목록__없음 화면폭">
+          {/* 피그마 '상품 목록 / 상품 없음' 시안대로 문구를 바꾸고 설명 추가 (12/28 JS) */}
           <div className='상품목록__없음글'>
             <p className="상품목록__없음글자">상품이 없습니다.</p>
             <p className='상품목록__없음설명'>다른 시간대나 카테고리를 선택해 보세요.</p>

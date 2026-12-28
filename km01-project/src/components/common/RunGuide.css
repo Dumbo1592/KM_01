@@ -36,6 +36,7 @@
   font: italic 800 42px / 48px var(--제목글꼴);
 }
 
+/* 검색, 장바구니 닫기 버튼과 같은 모양 (12/28 JS) */
 .가이드창__닫기 {
   display: flex;
   justify-content: center;

@@ -15,6 +15,7 @@ import "./Footer.css";
 //   └ 아랫줄 : 위 선 + © KM:01 / RUN AT YOUR OWN PACE
 //
 // 가이드열기 : App에서 내려줌. 헤더 입문 가이드랑 같은 창을 염 (와이어프레임 C02 · C04)
+// 입문 가이드 버튼과 아랫줄(RUN AT YOUR OWN PACE)을 없앰 (12/28 JS)
 export default function Footer() {
   return (
     <footer className="푸터">

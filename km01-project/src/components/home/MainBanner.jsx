@@ -31,7 +31,7 @@ useEffect(() => {
   return () => window.removeEventListener("scroll", 스크롤확인);
 }, []);
 
-// 맨 위에 있을 때만 5초마다 주간 ↔ 야간
+// 맨 위에 있을 때만 5초마다 주간 ↔ 야간 · 창이 열려 있으면 멈춤 (12/28 JS)
 useEffect(() => {
   if (!맨위 || 창열림) return;
 
