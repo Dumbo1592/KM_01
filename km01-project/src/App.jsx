@@ -52,8 +52,9 @@ export default function App() {
     localStorage.setItem(장바구니저장이름, JSON.stringify(담은목록));
   }, [담은목록]);
 
+  // 헤더 장바구니 버튼 : 닫혀 있으면 열고, 열려 있으면 닫음 (닫기 버튼 안 눌러도 됨, 12/28)
   function 장바구니열기() {
-    set장바구니열림(true);
+    set장바구니열림(!장바구니열림);
   }
 
   function 장바구니닫기() {

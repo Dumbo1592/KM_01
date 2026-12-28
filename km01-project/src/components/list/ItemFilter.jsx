@@ -73,7 +73,8 @@ export default function ItemFilter({ 선택분류, 선택시간대, 선택하위
               <span className="상품필터__개수">{지금조건 + ' / ' + 전체수 + '개'}</span>
             </div>
           </div>
-          <Link to="/" className="버튼 버튼--강조 상품필터__찾기버튼">내 러닝화 찾기 ↗</Link>
+          {/* 내 러닝화 찾기 : 홈 러닝화 찾기 칸으로 (헤더 메뉴랑 같은 주소) */}
+          <Link to="/#shoe-finder" className="버튼 버튼--강조 상품필터__찾기버튼">내 러닝화 찾기 ↗</Link>
         </div>
 
         {/* 분류줄 */}
