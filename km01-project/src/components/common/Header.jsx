@@ -15,12 +15,13 @@ export default function Header({
   장바구니닫기,
   담은수,
   선택시간대,
+  검색열림,
+  set검색열림,
 }) {
   const 주소 = useLocation();
   const [선택메뉴, set선택메뉴] = useState(
     주소.pathname.startsWith("/items") ? "용품메뉴" : "홈",
   );
-  const [검색열림, set검색열림] = useState(false);
   // 주소가 바뀌면 선택 메뉴와 스크롤 위치를 맞춤 (AI 도움)
   useEffect(() => {
     // 페이지를 옮기면 열린 창 닫기
