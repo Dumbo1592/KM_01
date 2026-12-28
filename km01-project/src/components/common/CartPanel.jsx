@@ -1,6 +1,6 @@
 import { items } from '../../data/items.js'
 import './CartPanel.css'
-
+import { useState, useEffect } from "react"
 // 장바구니 패널 (X02), 담당 WJ (12/23 맡음). 부모가 넘기는 이름은 유지
 // 피그마 Web / 컴포넌트 페이지의 '장바구니 담은 상품 2개 (미리보기)' 프레임 기준
 // 빈 상태는 피그마에 없어서 WJ가 보내준 이미지 기준
@@ -17,6 +17,15 @@ import './CartPanel.css'
 //   ├ 목록칸 : 라벨(01 / ITEMS) 밑에 담은 상품 줄들 (없으면 빈바구니칸)
 //   └ 요약칸 : 라벨(02 / SUMMARY) 밑에 합계제목, 합계금액표시, 담은수량줄, 계속둘러보기버튼
 export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우기, 장바구니닫기 }) {
+  const [스크롤중, set스크롤중] = useState(true)
+  const [스크롤위치, set스크롤위치] = useState(0)
+
+  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기
+  useEffect(() => {
+  if (!스크롤중) return
+  const 타이머 = setTimeout(() => set스크롤중(false), 800)
+  return () => clearTimeout(타이머)
+  }, [스크롤중, 스크롤위치])
   // 담은 상품 찾기
   // 1. 누구를? 담은목록 한 칸씩
   // 2. 무엇을? 상품번호에 맞는 상품 정보(이름, 사진, 가격)를 붙임
@@ -70,7 +79,12 @@ export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우�
           )}
 
           {보이는목록.length > 0 && (
-            <ul className="장바구니__목록">
+            <ul className={스크롤중 ? '장바구니__목록 장바구니__목록--스크롤중' : '장바구니__목록'}
+                onScroll={(e) =>{
+                  set스크롤위치(e.currentTarget.scrollTop)
+                  set스크롤중(true)
+                }}
+            >
               {보이는목록.map((담은것) => (
                 <li key={담은것.순서} className="장바구니__상품">
                   <div className="장바구니__사진칸">

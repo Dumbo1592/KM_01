@@ -15,7 +15,7 @@ import "./Footer.css";
 //   └ 아랫줄 : 위 선 + © KM:01 / RUN AT YOUR OWN PACE
 //
 // 가이드열기 : App에서 내려줌. 헤더 입문 가이드랑 같은 창을 염 (와이어프레임 C02 · C04)
-export default function Footer({ 가이드열기 }) {
+export default function Footer() {
   return (
     <footer className="푸터">
       <div className="푸터__안 화면폭">
@@ -23,10 +23,7 @@ export default function Footer({ 가이드열기 }) {
           <Link to="/" className="푸터__로고" aria-label="KM:01 홈으로">
             <img src="/images/logo/km01-night.svg" alt="KM:01" />
           </Link>
-          <button type="button" className="푸터__가이드버튼" onClick={가이드열기}>
-            입문 가이드
-          </button>{" "}
-          {/**/}
+          
         </div>
 
         <div className="푸터__정보줄">
@@ -47,8 +44,7 @@ export default function Footer({ 가이드열기 }) {
           </section>
         </div>
 
-        <p className="푸터__아랫줄">{"© KM:01   /   RUN AT YOUR OWN PACE"}</p>
-      </div>
+        </div>
     </footer>
   );
 }

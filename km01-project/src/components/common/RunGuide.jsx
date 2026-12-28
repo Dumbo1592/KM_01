@@ -32,7 +32,7 @@ export default function RunGuide({ 가이드닫기, 상품목록 }) {
         <div className="가이드__제목줄">
           <h2>FIRST RUN GUIDE</h2>
           <button type="button" className="가이드창__닫기" onClick={가이드닫기}>
-            닫기 X
+            닫기 <span className="가이드창__닫기표시">×</span>
           </button>
         </div>
         {가이드목록.map((항목) => (

@@ -36,9 +36,28 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 36px;              /* 글자랑 버튼 사이 */
-    padding: 160px 0;       /* 필터에서 글자까지, 버튼에서 아래까지 (위아래 같게) */
+    justify-content: center;
+    gap: 24px;              /* 설명 -> 버튼 */
+    height: 401px;       /* 필터에서 글자까지, 버튼에서 아래까지 (위아래 같게) */
+}
+.상품목록__없음글 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;          /* 제목 → 설명 */
 }
 .상품목록__없음글자 {
-    font: 700 28px/42px var(--글꼴);   /* 배송 및 반품 제목이랑 같은 크기 */
+  font: 700 26px/38px var(--글꼴);
+}
+.상품목록__없음설명 {
+  color: #5A5E53;
+  font: 400 16px/24px var(--글꼴);
+}
+.상품목록__없음 .상품목록__전체보기,
+.상품목록__없음 .상품목록__전체보기:hover {
+  width: 112px;
+  height: 40px;
+  color: var(--흰색);
+  background: var(--글자);
+  font: 700 14px/20px var(--글꼴);
 }
