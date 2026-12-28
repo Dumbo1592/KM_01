@@ -20,7 +20,7 @@ export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우�
   const [스크롤중, set스크롤중] = useState(true)
   const [스크롤위치, set스크롤위치] = useState(0)
 
-  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기
+  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기 (12/28 JS)
   useEffect(() => {
   if (!스크롤중) return
   const 타이머 = setTimeout(() => set스크롤중(false), 800)
@@ -69,7 +69,7 @@ export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우�
         {/* 목록칸 */}
         <div className="장바구니__목록칸">
           <div className="장바구니__목록상단">
-            {/* 전체 삭제버튼 js */}
+            {/* 전체 삭제 버튼 (12/28 JS) */}
             <p className="장바구니__라벨">{"01  /  ITEMS"}</p>
             {보이는목록.length > 0 && (
               <button type="button" className="장바구니__전체삭제버튼" onClick={전체지우기}>

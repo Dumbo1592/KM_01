@@ -9,13 +9,13 @@ import SearchPanel from "./SearchPanel.jsx";
 
 export default function Header({
   가이드열기,
-  가이드열림,
+  가이드열림, // 입문 가이드 밑줄 표시용 (12/28 JS)
   장바구니열기,
   장바구니열림,
   장바구니닫기,
   담은수,
   선택시간대,
-  검색열림,
+  검색열림, // App에서 받음 : 배너 타이머를 멈추려고 옮김 (12/28 JS)
   set검색열림,
   // WJ 추가 (12/28) : 상품 메뉴(Gear Index) 열기, 열림, 닫기. App에서 받음
   상품메뉴열기,
@@ -57,7 +57,7 @@ export default function Header({
   if (상품메뉴열림) 표시메뉴 = "상품메뉴"; // WJ 추가 (12/28) : 상품 메뉴 열렸을 때 밑줄
   if (검색열림) 표시메뉴 = "검색";
   if (장바구니열림) 표시메뉴 = "장바구니";
-  if (가이드열림) 표시메뉴 = "입문가이드";
+  if (가이드열림) 표시메뉴 = "입문가이드"; // 가이드가 열렸을 때 밑줄 (12/28 JS)
   return (
     <header className={`헤더 ${야간헤더 ? "야간" : ""} ${홈 ? "헤더--홈" : ""}`}>
       <div className="헤더내용 화면폭">
@@ -117,6 +117,7 @@ export default function Header({
           <button
             className={표시메뉴 === "입문가이드" ? "현재메뉴" : ""}
             onClick={() => {
+              // 가이드를 열 때 검색과 장바구니를 닫음 (12/28 JS)
               set검색열림(false);
               장바구니닫기();
               가이드열기();
