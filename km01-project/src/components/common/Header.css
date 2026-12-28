@@ -26,7 +26,7 @@
 }
 .로고 {
   grid-area: 1 / 1;
-  width: 141.39px;
+  width: 141px;
   height: 30px;
   opacity: 0;
 }
@@ -64,7 +64,7 @@
   gap: 12px;
   height:var(--상단높이);
   padding :0 13px 0 9px;
-  margin-right: -7px;
+  margin-right: -13px;
 }
 
 .헤더.야간 {
