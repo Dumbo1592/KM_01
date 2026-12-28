@@ -24,6 +24,12 @@ const 질문목록 = [
   },
 ];
 
+// 결과 칸까지 한 번에 뛰지 않고 미끄러지듯 이동 (12/28 SH)
+function 천천히이동(e) {
+  e.preventDefault();
+  document.getElementById("shoe-results").scrollIntoView({ behavior: "smooth" });
+}
+
 export default function ShoeFinder({ 선택조건, 조건변경 }) {
   const [선택부위, set선택부위] = useState("");
   let 신발이미지 = "/images/finder/standard.png";
@@ -177,6 +183,7 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
                 <a
                   href="#shoe-results"
                   className="버튼 버튼--강조 Shoe_Finder_Submit"
+                  onClick={천천히이동}
                 >
                   추천 러닝화 3켤레 보기
                 </a>

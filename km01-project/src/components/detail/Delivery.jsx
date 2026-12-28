@@ -30,7 +30,12 @@ export default function Delivery({ 상품정보 }) {
             key={탭.번호}
             href={탭.주소}
             className={선택탭 === 탭.번호 ? "선택탭" : ""}
-            onClick={() => set선택탭(탭.번호)}
+            onClick={(e) => {
+              // 한 번에 뛰지 않고 미끄러지듯 이동 (12/28 SH)
+              e.preventDefault();
+              set선택탭(탭.번호);
+              document.querySelector(탭.주소).scrollIntoView({ behavior: "smooth" });
+            }}
           >
             <span>{탭.번호}</span>
             {탭.이름}
