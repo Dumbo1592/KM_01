@@ -10,7 +10,7 @@ export default function SearchPanel({ 검색닫기 }) {
   const [검색어, set검색어] = useState("");
   const [스크롤중, set스크롤중] = useState(false);
   const [스크롤위치, set스크롤위치] = useState(0);
-  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기
+  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기  js
   useEffect(() => {
     if (!스크롤중) return;
     const 타이머 = setTimeout(() => set스크롤중(false), 800);
@@ -72,7 +72,25 @@ export default function SearchPanel({ 검색닫기 }) {
               set스크롤중(true);
             }}
           >
-            {검색상품.length === 0 && <p>검색 결과가 없습니다.</p>}
+            {/* 라이브러리를 따로 설치할 필요 없이 돋보기를 직접 그리는 방식 psy  */}
+            {검색상품.length === 0 && (
+              <p>
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="M14.5 14.5L21 21" />
+                </svg>
+                검색 결과가 없습니다.
+                <br />
+                다른 검색어로 다시 검색해 보세요.
+              </p>
+            )}
             {검색상품.map((상품) => (
               <div key={상품.id} onClick={검색닫기}>
                 <ItemCardWide 상품정보={상품} 특징 가격오른쪽 />

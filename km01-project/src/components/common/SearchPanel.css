@@ -46,7 +46,7 @@
 }
 .검색본문 {
   display: flex;
-  padding-block: 32px;
+  padding-block: 33px 32px;
   gap: 40px;
 }
 
@@ -58,7 +58,7 @@
 }
 .검색왼쪽 input {
   height: 62px;
-  font: var(--글자작은제목);
+  font: 700 19px / 19px var(--글꼴);
   color: var(--글자);
   padding: 0 60px 0 20px;
   width: 100%;
@@ -84,7 +84,7 @@
   height: 46px;
   background-color: #f0f2ec;
   border-radius: 5px;
-  font: var(--글자메뉴);
+  font: 700 15px / 18px var(--글꼴);
   color: var(--글자);
 }
 .검색입력칸 {
@@ -145,7 +145,7 @@
 }
 
 .검색결과 .가로카드__이름 {
-  font: var(--글자작은제목);
+  font: 700 18px / 27px var(--글꼴);
 }
 
 .검색결과 .가로카드__특징 {
@@ -158,9 +158,12 @@
   color: var(--글자);
 }
 
-.검색왼쪽 p,
-.검색상단 span {
-  font: var(--글자작은본문);
+.검색왼쪽 p {
+  font: 400 14px / 14px var(--글꼴);
+  color: #5e635a;
+}
+.검색상단 > span {
+  font: 400 13px / 17.55px var(--글꼴);
   color: var(--보조글);
 }
 .추천검색어 button:hover {
@@ -179,4 +182,40 @@
 }
 .전체상품글씨 {
   font: 700 14px / 14px var(--글꼴);
+}
+.검색왼쪽 h3 {
+  font: 700 19px / 23px var(--글꼴);
+  color: var(--글자);
+  margin-top: 17px;
+}
+
+@media (max-width: 1000px) {
+  .검색본문 {
+    flex-direction: column;
+  }
+
+  .검색왼쪽 {
+    width: 100%;
+    max-width: none;
+  }
+
+  .검색오른쪽 {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .검색패널 {
+    max-height: calc(100dvh - var(--상단높이));
+    overflow-y: auto;
+  }
+}
+.검색결과 > p {
+  text-align: center;
+  padding: 60px 0;
+  font: var(--글자본문);
+  color: var(--보조글);
+}
+.검색결과 > p svg {
+  display: block;
+  margin: 0 auto 16px;
 }
