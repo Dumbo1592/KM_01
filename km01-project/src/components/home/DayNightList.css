@@ -11,8 +11,10 @@
 
 
 /* ───────── 섹션 ───────── */
-/* 흰 배경, 아래 선 1px */
+/* 흰 배경, 아래 선 1px
+   min-width 1376 = 내용 1312 + 왼쪽 64. 화면이 좁아도 바탕이 카드 끝까지 따라옴 (야간 흰 글자 안 묻히게, 12/28 WJ) */
 .시간대추천 {
+  min-width: 1376px;
   background: var(--흰색);
   border-bottom: 1px solid var(--구분선);
   transition: background-color 0.5s ease, color 0.5s ease;
@@ -53,13 +55,14 @@
 
 
 /* ───────── 카드모음 ───────── */
-/* 카드 3개 같은 폭, 남는 폭은 카드모음이 차지해서 전체보기는 오른쪽 끝 */
+/* 카드 3개 352씩 고정 (피그마 가로카드 352 x 106). 화면이 좁아도 안 줄고 잘림 (12/28)
+   남는 폭은 카드모음이 차지해서 전체보기는 오른쪽 끝 */
 .시간대추천__카드모음 {
   grid-area: 1/1;
   opacity: 0;
   visibility: hidden;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 352px);
   transition: opacity 0.5s ease, visibility 0.5s;
   will-change: opacity;
 }
@@ -85,7 +88,7 @@
 .시간대추천__카드겹침{
   flex:1;
   display: grid;
-  min-width:0;
+  /* WJ 수정 (12/28) : min-width:0 이면 이 칸이 줄어서 전체보기가 카드 위에 겹침. 카드 352 고정이라 뺌 */
 }
 
 /* ───────── 전체보기 ───────── */

@@ -35,7 +35,9 @@
 .장바구니__헤더 {
     border-bottom: 1px solid var(--구분선);
 }
+/* 헤더줄, 내용 폭 1440 고정 (둘 다 .화면폭이라 양옆 64 포함, 안쪽 1312). 화면이 좁아도 안 줄고 잘림 (12/28) */
 .장바구니__헤더줄 {
+    width: var(--최대폭);
     display: flex;
     align-items: center;
     gap: 14px;
@@ -75,6 +77,7 @@
 /* ───────── 내용 ───────── */
 /* 헤더 아래(72)에서 라벨(105)까지 33, 세로선 끝(419)에서 패널 끝(459)까지 40 */
 .장바구니__내용 {
+    width: var(--최대폭);
     display: flex;
     padding-top: 33px;
     padding-bottom: 40px;
