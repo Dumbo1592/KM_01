@@ -16,7 +16,7 @@ import { useState, useEffect } from "react"
 // └ 내용
 //   ├ 목록칸 : 라벨(01 / ITEMS) 밑에 담은 상품 줄들 (없으면 빈바구니칸)
 //   └ 요약칸 : 라벨(02 / SUMMARY) 밑에 합계제목, 합계금액표시, 담은수량줄, 계속둘러보기버튼
-export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우기, 장바구니닫기 }) {
+export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우기, 전체지우기, 장바구니닫기 }) {
   const [스크롤중, set스크롤중] = useState(true)
   const [스크롤위치, set스크롤위치] = useState(0)
 
@@ -68,7 +68,15 @@ export default function CartPanel({ 담은목록, 수량바꾸기, 상품지우�
       <div className="장바구니__내용 화면폭">
         {/* 목록칸 */}
         <div className="장바구니__목록칸">
-          <p className="장바구니__라벨">01  /  ITEMS</p>
+          <div className="장바구니__목록상단">
+            {/* 전체 삭제버튼 js */}
+            <p className="장바구니__라벨">{"01  /  ITEMS"}</p>
+            {보이는목록.length > 0 && (
+              <button type="button" className="장바구니__전체삭제버튼" onClick={전체지우기}>
+                전체 삭제
+              </button>
+            )}
+          </div>
 
           {/* 담은 게 없으면 빈 안내 */}
           {보이는목록.length === 0 && (
