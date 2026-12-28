@@ -87,7 +87,7 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
                     aria-pressed={선택부위 === "뒤꿈치"}
                     onClick={() => set선택부위("뒤꿈치")}
                   >
-                    <span>뒤꿈치</span>
+                    <span>뒤꿈치 가드</span>
                   </button>
 
                   <button
@@ -100,7 +100,7 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
                     aria-pressed={선택부위 === "쿠션"}
                     onClick={() => set선택부위("쿠션")}
                   >
-                    <span>발밑</span>
+                    <span>쿠션</span>
                   </button>
 
                   <button
@@ -113,7 +113,7 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
                     aria-pressed={선택부위 === "발너비"}
                     onClick={() => set선택부위("발너비")}
                   >
-                    <span>발 앞쪽</span>
+                    <span>발볼 너비</span>
                   </button>
 
                   <button

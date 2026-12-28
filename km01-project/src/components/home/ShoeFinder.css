@@ -148,7 +148,7 @@
   justify-content: center;
   gap: 5px;
 
-  height: 27px;
+  height: 30px;
   padding: 0 8px;
   border-radius: 5px;
 
@@ -161,7 +161,7 @@
 .Shoe_Finder_Pin_Heel {
   left: 152px;
   top: 231px;
-  width: 63px;
+  width: 75px;
 }
 
 .Shoe_Finder_Pin_Active {
