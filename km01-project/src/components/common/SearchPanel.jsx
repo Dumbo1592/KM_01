@@ -48,14 +48,26 @@ export default function SearchPanel({ 검색닫기 }) {
           </div>
           <h3>추천 검색어</h3>
           <div className="추천검색어">
-            <button onClick={() => set검색어("러닝화")}>러닝화</button>
-            <button onClick={() => set검색어("포장도로")}>포장도로</button>
-            <button onClick={() => set검색어("흙길·자갈길")}>
+            <button type="button" className="버튼"
+              aria-pressed={검색어 === "러닝화"}
+              onClick={() => set검색어("러닝화")}>러닝화</button>
+            <button type="button" className="버튼"
+              aria-pressed={검색어 === "포장도로"}
+              onClick={() => set검색어("포장도로")}>포장도로</button>
+            <button type="button" className="버튼"
+              aria-pressed={검색어 === "흙길·자갈길"}
+              onClick={() => set검색어("흙길·자갈길")}>
               흙길·자갈길
             </button>
-            <button onClick={() => set검색어("의류")}>의류</button>
-            <button onClick={() => set검색어("액세서리")}>액세서리</button>
-            <button onClick={() => set검색어("야간 안전")}>야간 안전</button>
+            <button type="button" className="버튼"
+              aria-pressed={검색어 === "의류"}
+              onClick={() => set검색어("의류")}>의류</button>
+            <button type="button" className="버튼"
+              aria-pressed={검색어 === "액세서리"}
+              onClick={() => set검색어("액세서리")}>액세서리</button>
+            <button type="button" className="버튼"
+              aria-pressed={검색어 === "야간 안전"}
+              onClick={() => set검색어("야간 안전")}>야간 안전</button>
           </div>
           <p>검색창을 눌러 상품을 고르거나 추천 검색어를 선택하세요.</p>
         </div>
