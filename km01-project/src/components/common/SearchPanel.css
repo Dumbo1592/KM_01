@@ -18,6 +18,7 @@
 }
 .검색상단 button {
   margin-left: auto;
+  font: 700 13px / 17.55px var(--글꼴);
   width: 77px;
   height: 38px;
   border-radius: 5px;
@@ -28,6 +29,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+  letter-spacing: 0%;
 }
 
 .검색상단 h2 {
@@ -136,4 +138,16 @@
 }
 .추천검색어 button:hover {
   background-color: var(--강조);
+}
+.검색상단 .닫기아이콘 {
+  font: 400 17px / 23px var(--글꼴);
+  color: var(--흰색);
+  letter-spacing: 0px;
+}
+.검색상단글씨 {
+  font: 500 13px / 13px var(--숫자글꼴);
+  letter-spacing: 0%;
+}
+.전체상품글씨 {
+  font: 700 14px / 14px var(--글꼴);
 }
