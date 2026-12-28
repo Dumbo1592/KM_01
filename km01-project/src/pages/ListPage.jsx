@@ -11,7 +11,7 @@ const 시간대글자 = { day: '주간', night: '야간' }
 const 정렬글자 = { low: '낮은 가격순', high: '높은 가격순' }
 // 하위분류 주소 (헤더 Gear Index 메뉴랑 같은 주소, 12/23 확정)
 // 러닝화는 노면(road), 의류랑 액세서리는 하위분류(sub)
-const 노면글자 = { paved: '포장도로', trail: '흙길·자갈길' }
+const 노면글자 = { paved: '포장도로·트랙', trail: '흙길·자갈길' }
 const 하위글자 = { top: '상의', bottom: '하의', wearable: '착용 소품', belt: '벨트·물병', safety: '야간 안전' }
 
 export default function ListPage() {
