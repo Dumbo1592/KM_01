@@ -131,12 +131,6 @@
 .검색결과::-webkit-scrollbar-thumb:hover {
   background: var(--color-muted-inverse);
 }
-/* 검색 결과 없음 : 장바구니 빈바구니제목과 같은 모양 */
-.검색결과없음 {
-  padding-top: 66px;
-  font: 700 22px/33px var(--글꼴);
-  text-align: center;
-}
 
 .검색결과상단 {
   display: flex;
