@@ -17,16 +17,21 @@ export default function Header({
   선택시간대,
   검색열림,
   set검색열림,
+  // WJ 추가 (12/28) : 상품 메뉴(Gear Index) 열기, 열림, 닫기. App에서 받음
+  상품메뉴열기,
+  상품메뉴열림,
+  상품메뉴닫기,
 }) {
   const 주소 = useLocation();
   const [선택메뉴, set선택메뉴] = useState(
-    주소.pathname.startsWith("/items") ? "용품메뉴" : "홈",
+    주소.pathname.startsWith("/items") ? "상품메뉴" : "홈", // WJ 수정 (12/28) : 용품메뉴를 상품메뉴로 이름 맞춤
   );
   // 주소가 바뀌면 선택 메뉴와 스크롤 위치를 맞춤 (AI 도움)
   useEffect(() => {
     // 페이지를 옮기면 열린 창 닫기
     set검색열림(false);
     장바구니닫기();
+    상품메뉴닫기(); // WJ 추가 (12/28) : 상품 메뉴도 같이 닫기
 
     if (주소.hash === "#shoe-finder") {
       set선택메뉴("러닝화찾기");
@@ -37,7 +42,7 @@ export default function Header({
         이동위치.scrollIntoView({ behavior: "smooth" });
       }
     } else {
-      set선택메뉴(주소.pathname.startsWith("/items") ? "용품메뉴" : "홈");
+      set선택메뉴(주소.pathname.startsWith("/items") ? "상품메뉴" : "홈"); // WJ 수정 (12/28) : 이름 맞춤
     }
   }, [주소]);
   // 페이지 이동 시 화면 맨 위로 이동
@@ -49,6 +54,7 @@ export default function Header({
   const 홈 = 주소.pathname === "/";
   const 야간헤더 = 선택시간대 === "야간" && 홈;
   let 표시메뉴 = 선택메뉴;
+  if (상품메뉴열림) 표시메뉴 = "상품메뉴"; // WJ 추가 (12/28) : 상품 메뉴 열렸을 때 밑줄
   if (검색열림) 표시메뉴 = "검색";
   if (장바구니열림) 표시메뉴 = "장바구니";
   if (가이드열림) 표시메뉴 = "입문가이드";
@@ -95,17 +101,19 @@ export default function Header({
             >
             러닝화 찾기
           </Link>
-          <Link
-            to="/items"
-            className={표시메뉴 === "용품메뉴" ? "현재메뉴" : ""}
+          {/* WJ 수정 (12/28) : 러닝 용품은 페이지 이동 대신 Gear Index 메뉴 열고 닫기
+              누르면 열리고 한 번 더 누르면 닫힘 (장바구니 버튼이랑 같은 방식, App에서 관리)
+              검색창이 열려 있으면 닫음 (장바구니는 App에서 닫음) */}
+          <button
+            type="button"
+            className={표시메뉴 === "상품메뉴" ? "현재메뉴" : ""}
             onClick={() => {
-              if (주소.pathname === "/items") {
-                window.scrollTo(0, 0);
-              }
+              set검색열림(false);
+              상품메뉴열기();
             }}
           >
             러닝 용품
-          </Link>
+          </button>
           <button
             className={표시메뉴 === "입문가이드" ? "현재메뉴" : ""}
             onClick={() => {
@@ -121,6 +129,7 @@ export default function Header({
             className={표시메뉴 === "검색" ? "검색 현재메뉴" : "검색"}
             onClick={() => {
               장바구니닫기();
+              상품메뉴닫기(); // WJ 추가 (12/28)
               set검색열림(!검색열림);
             }}
           >

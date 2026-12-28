@@ -5,16 +5,17 @@ import ItemDetail from '../components/detail/ItemDetail.jsx'
 import Review from '../components/detail/Review.jsx'
 import Delivery from '../components/detail/Delivery.jsx'
 
-// 상품정보 : App에서 주소(/items/번호)에 맞는 상품 하나를 넘겨줌
+// 상품정보 : App에서 주소(/items/번호)에 맞는 상품 하나를 넘겨줌, WJ 추가 (12/23)
 // 장바구니담기 : App에서 받아서 ItemInfo로 넘김, WJ 추가 (12/27)
 export default function DetailPage({ 상품정보, 장바구니담기 }) {
-  // 러닝화인지
+  // 러닝화인지 : 러닝화랑 의류, 액세서리는 섹션 순서가 달라서 나눔, WJ 추가 (12/23)
   const 러닝화인가 = 상품정보.category === '러닝화'
 
   return (
     <>
       <ItemInfo 상품정보={상품정보} 장바구니담기={장바구니담기} />
       <Delivery 상품정보={상품정보} />
+      {/* 아래 섹션 순서 : WJ 수정 (12/23), 맨 아래 설명 참고 */}
       {러닝화인가 && (
         <>
           <Review 상품정보={상품정보} />
