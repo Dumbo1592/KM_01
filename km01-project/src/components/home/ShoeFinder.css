@@ -138,7 +138,7 @@
 .Shoe_Finder_Img img {
   position: absolute;
   left: 33px;
-  top: 31px;
+  top: 41px;
   width: 746px;
   height: 446px;
   object-fit: contain;
@@ -169,13 +169,9 @@
   white-space: nowrap;
 }
 
-.Shoe_Finder_Pin_Plus {
-  font: 500 12px / 17px var(--숫자글꼴);
-}
-
 .Shoe_Finder_Pin_Heel {
   left: 152px;
-  top: 221px;
+  top: 231px;
   width: 63px;
 }
 
@@ -186,19 +182,19 @@
 
 .Shoe_Finder_Pin_Cushion {
   left: 321px;
-  top: 334px;
+  top: 344px;
   width: 52px;
 }
 
 .Shoe_Finder_Pin_Front {
   left: 638px;
-  top: 303px;
+  top: 313px;
   width: 65px;
 }
 
 .Shoe_Finder_Pin_Sole {
   left: 501px;
-  top: 406px;
+  top: 416px;
   width: 76px;
 }
 
