@@ -1,5 +1,5 @@
-// 앱 뼈대와 경로 · 담당 WJ
-// 가이드 창 열림 상태는 App에서 관리하고 Header · Footer · RunGuide에 내려준다
+// 앱 뼈대와 경로, 담당 WJ
+// 가이드 창, 장바구니, 시간대 상태는 App에서 관리하고 필요한 곳에 내려줌
 import { useState, useEffect } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import { items } from "./data/items.js";
@@ -11,7 +11,7 @@ import HomePage from "./pages/HomePage.jsx";
 import ListPage from "./pages/ListPage.jsx";
 import DetailPage from "./pages/DetailPage.jsx";
 
-// 장바구니 저장 이름 · 새로고침해도 남게 localStorage에 둠 (Day34 Todo 방식)
+// 장바구니 저장 이름, 새로고침해도 남게 localStorage에 둠 (Day34 Todo 방식)
 const 장바구니저장이름 = "km01-장바구니";
 
 // 저장된 장바구니가 있으면 불러오고, 없거나 깨졌으면 빈 장바구니
@@ -44,7 +44,7 @@ export default function App() {
     set가이드열림(false);
   }
 
-  // 장바구니 (X02) · 담당 WJ
+  // 장바구니 (X02), 담당 WJ
   // 담은목록 한 칸 : { 상품번호, 옵션, 수량 }
 
   // 담은목록이 바뀔 때마다 저장
@@ -61,9 +61,9 @@ export default function App() {
     set장바구니열림(false);
   }
 
-  // 담기 : 상세 '장바구니에 담기' 버튼에서 부름 (App → DetailPage → ItemInfo, 12/27 연결)
+  // 담기 : 상세 '장바구니에 담기' 버튼에서 부름 (App에서 DetailPage 거쳐 ItemInfo로, 12/27 연결)
   // 1. 누구를? 담으려는 상품 (상품번호 + 옵션)
-  // 2. 무엇을? 같은 상품 · 같은 옵션이 이미 있으면 수량 +1, 없으면 새 줄 추가
+  // 2. 무엇을? 같은 상품, 같은 옵션이 이미 있으면 수량 +1, 없으면 새 줄 추가
   // 3. 어떻게? filter로 같은 줄이 있는지 보고, map으로 수량만 바꾼 새 목록을 만듦
   function 장바구니담기(상품번호, 옵션) {
     const 같은줄 = 담은목록.filter(
@@ -138,7 +138,7 @@ export default function App() {
             }
           />
           <Route path="/items" element={<ListPage />} />
-          {/* 상품마다 상세 주소 하나씩 (/items/0, /items/1 ...) · 그 상품을 DetailPage에 바로 넘김 */}
+          {/* 상품마다 상세 주소 하나씩 (/items/0, /items/1 ...), 그 상품을 DetailPage에 바로 넘김 */}
           {items.map((상품) => (
             <Route
               key={상품.id}
@@ -146,8 +146,8 @@ export default function App() {
               element={<DetailPage 상품정보={상품} 장바구니담기={장바구니담기} />}
             />
           ))}
-          {/* 없는 페이지 : 피그마 KM:01 / 404 · 없는 페이지 (1080-4395) 시안대로 (12/27)
-              와이어프레임 D01 '없으면 목록 복귀를 안내' → 전체 보기 버튼
+          {/* 없는 페이지 : 피그마 404 없는 페이지 프레임 (1080-4395) 시안대로 (12/27)
+              와이어프레임 D01 '없으면 목록 복귀를 안내' 보고 전체 보기 버튼 둠
               라벨은 {"..."}로 감쌈 : / 양옆 2칸(피그마)이 코드 정리할 때 한 칸으로 줄어들지 않게 */}
           <Route
             path="*"
@@ -176,8 +176,8 @@ export default function App() {
     </>
   );
 }
-// 상세 주소를 왜 상품마다 만들지? → /items/:id 하나로 받으면 번호 읽는 useParams(수업 이상)가 필요함. Route + map은 수업 문법이라 이걸로 함 (AI 사용)
-// 없는 번호(/items/99)는? → 맞는 Route가 없어서 맨 아래 path="*"로 감 → 없는 페이지 안내 (AI 사용)
-// 수량이 1이면? → 화면에서 − 버튼이 안 눌리고(disabled), 지우기는 오른쪽 위 삭제 버튼. 수량바꾸기의 1 밑 막기는 혹시 몰라 남겨 둠 (AI 사용)
-// <> </> 는? → 개발용 메뉴 지우고(12/27) 감쌀 태그가 필요 없어져서 빈 묶음(Fragment)으로 둠. 화면엔 태그가 안 생김 (AI 사용)
-// { ...담은것, 수량: ... } 는? → 담은것을 복사하고 수량만 바꾼 새 칸. state는 직접 고치지 않고 새로 만들어 넣음 (AI 사용)
+// /items/:id를 하나로 받으면 번호 읽는 useParams가 필요함. 수업 문법으로 가능하다고 판단해서 AI쪽에 방법 맡겨서 따로 수정 (상품마다 Route를 map으로 만듦)
+// 없는 번호(/items/99)인 경우 오류 페이지로 이동시켜야 됨. 맞는 Route가 없으면 맨 아래 path="*"(없는 페이지)로 감
+// 수량이 1이면? − 버튼은 안 눌리게(disabled) 하고 지우기는 오른쪽 위 삭제 버튼으로 따로 둠. 수량바꾸기의 1 밑 막기는 혹시 몰라 남겨 둠
+// <> </> 는? 개발용 메뉴 지우고(12/27) 감쌀 태그가 필요 없어서 빈 묶음으로 둠. 화면엔 태그 안 생김
+// { ...담은것, 수량: ... } 는? 담은것을 복사하고 수량만 바꾼 새 칸. state는 직접 안 고치고 새로 만들어 넣음

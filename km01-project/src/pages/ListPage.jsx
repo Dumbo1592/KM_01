@@ -1,31 +1,31 @@
-// 목록 페이지 · 담당 WJ (L01 · L02)
+// 목록 페이지, 담당 WJ (L01, L02)
 import { useSearchParams } from 'react-router-dom'
 import { items } from '../data/items.js'
 import ItemFilter from '../components/list/ItemFilter.jsx'
 import ItemList from '../components/list/ItemList.jsx'
 import ItemCard from '../components/common/ItemCard.jsx'
 
-// 주소 값 → items.js 글자 (/items?category=wear&time=night)
+// 주소 값을 items.js 글자로 바꾸는 표 (/items?category=wear&time=night)
 const 분류글자 = { shoes: '러닝화', wear: '의류', acc: '액세서리' }
 const 시간대글자 = { day: '주간', night: '야간' }
 const 정렬글자 = { low: '낮은 가격순', high: '높은 가격순' }
 // 하위분류 주소 (헤더 Gear Index 메뉴랑 같은 주소, 12/23 확정)
-// 러닝화는 노면(road), 의류·액세서리는 하위분류(sub)
+// 러닝화는 노면(road), 의류랑 액세서리는 하위분류(sub)
 const 노면글자 = { paved: '포장도로', trail: '흙길·자갈길' }
 const 하위글자 = { top: '상의', bottom: '하의', wearable: '착용 소품', belt: '벨트·물병', safety: '야간 안전' }
 
 export default function ListPage() {
-  // [수업 이상] useSearchParams = 주소 ? 뒤 값 읽고 바꾸기
-  // 기어 레일 전체보기(/items?time=day)로 오면 주간이 골라진 채로 보이게 하려고 씀 (AI 사용)
+  // [수업 이상] useSearchParams = 주소 ? 뒤 값 읽고 바꾸기 (AI 사용)
+  // 기어 레일 전체보기(/items?time=day)로 오면 주간이 골라진 채로 보이게 하려고 씀
   const [주소값, set주소값] = useSearchParams()
   const 선택분류 = 분류글자[주소값.get('category')]
-  // 러닝화는 주간 · 야간 다 돼서 시간대 안 봄 (화면에도 시간대 박스 없음)
+  // 러닝화는 주간, 야간 다 돼서 시간대 안 봄 (화면에도 시간대 박스 없음)
   const 선택시간대 = 선택분류 === '러닝화' ? undefined : 시간대글자[주소값.get('time')]
   const 선택정렬 = 정렬글자[주소값.get('sort')] || '추천순'
   const 선택노면 = 노면글자[주소값.get('road')]
   const 선택하위 = 하위글자[주소값.get('sub')]
 
-  // 필터변경('time', 'night') → 주소 바꿈. 빈 값이면 그 조건 지움
+  // 필터변경('time', 'night') 하면 주소 바꿈. 빈 값이면 그 조건 지움
   function 필터변경(종류, 값) {
     if (값) {
       주소값.set(종류, 값)
@@ -83,8 +83,8 @@ export default function ListPage() {
     </>
   )
 }
-// 주소에 모르는 값(category=abc)이 오면? → 글자표에 없어서 빈 값 → 그 조건만 풀림 (AI 사용)
-// 노면은 러닝화에만 있음 → 의류에 road 붙으면 0개 나옴. 그래서 분류 바꿀 때 지움 (AI 사용)
-// 선택하위에 노면 || 하위 왜 같이 넘김? → 러닝화는 노면, 나머지는 하위라 둘 중 하나만 있음. 필터 버튼은 하나로 받으면 됨 (AI 사용)
-// 주소로 바로 /items?category=shoes&time=day 오면? → 러닝화는 시간대 안 봐서 9개 다 나옴 (AI 사용)
-// 전체수에 보이는 개수 넘김 → 화면 '전체 / 23개', 주간만 고르면 '주간 / 20개' (AI 사용)
+// 주소에 모르는 값(category=abc)이 오면? 글자표에 없어서 빈 값이라 그 조건만 풀림
+// 노면은 러닝화에만 있어서 의류에 road 붙으면 0개 나옴. 그래서 분류 바꿀 때 지움
+// 선택하위에 노면 || 하위 왜 같이 넘김? 러닝화는 노면, 나머지는 하위라 둘 중 하나만 있음. 필터 버튼은 하나로 받으면 됨
+// 주소로 바로 /items?category=shoes&time=day 오면? 러닝화는 시간대 안 봐서 9개 다 나옴
+// 전체수에 보이는 개수 넘김. 화면엔 '전체 / 23개', 주간만 고르면 '주간 / 20개'
