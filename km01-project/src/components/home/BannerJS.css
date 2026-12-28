@@ -1,0 +1,114 @@
+/* 메인 배너 · JS가 추가한 기능 (MainBanner.css에서 따로 뺌, 12/28)
+   MainBanner.css(PSY 코드)보다 뒤에 불러와서, 같은 이름은 여기 값이 덮어씀
+   BannerAuto.jsx에서 불러옴 */
+
+/* ───────── 넓은 화면에서 배너가 함께 높아짐 ─────────
+   아래 글자가 빛줄기와 겹치지 않게. 1440에서는 PSY 값 572 그대로 */
+.main-banner {
+  --배너높이: clamp(572px, 37.3vw, 630px);
+  --안쪽: calc((var(--배너높이) - 572px) / 5); /* 위아래 라벨을 안쪽으로 모으는 값 */
+  height: var(--배너높이);
+  background-position: right top; /* 사진 오른쪽 위 기준 */
+}
+/* 위아래 위치 : PSY 값 + 넓은 화면 보정 (1440에서는 PSY 값 그대로) */
+.배너내용 {
+  padding-top: calc(56px + var(--안쪽));
+}
+.페이지번호 {
+  top: calc(56px + var(--안쪽));
+}
+.하단 {
+  bottom: calc(49px + var(--안쪽));
+}
+.시간대선택 {
+  bottom: calc(36px + var(--안쪽));
+}
+
+/* ───────── 주간 ↔ 야간 사진이 서서히 바뀜 ─────────
+   야간 사진을 주간 사진 위에 투명하게 깔아 두고 투명도만 바꿈
+   PSY의 .main-banner.야간 은 사진을 바로 바꿔 끼워서, 바탕은 주간 사진으로 둠 */
+.main-banner.야간 {
+  background-image: url("/images/banner/day.webp");
+}
+.main-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/banner/night.webp") no-repeat;
+  background-size: cover;
+  background-position: right top;
+  opacity: 0.001; /* 눈에는 안 보이지만 미리 그려 두게 함 */
+  will-change: opacity; /* 전환용 층을 처음부터 만들어 둠 */
+  transition: opacity 0.5s ease;
+}
+.main-banner.야간::before {
+  opacity: 1;
+}
+
+/* ───────── 주간 글 ↔ 야간 글이 서서히 바뀜 (BannerFade.jsx) ───────── */
+.배너글겹침 {
+  display: grid;
+  padding-top: calc((var(--배너높이) - 572px) / 2 - var(--안쪽)); /* 늘어난 높이의 절반만큼 내림 */
+}
+.배너글 {
+  grid-area: 1 / 1; /* 두 글을 같은 칸에 겹침 */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s;
+  will-change: opacity;
+}
+.배너글--보임 {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ───────── DAY / NIGHT 연두 판이 움직임 ───────── */
+.시간대선택 {
+  display: grid;
+  grid-template-columns: 79px 88px; /* DAY · NIGHT (시안 값) */
+}
+/* 움직이는 연두색 판 : 기본은 DAY 자리 */
+.시간대선택::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 79px;
+  background: var(--강조);
+  border-radius: 5px;
+  transition:
+    left 0.3s ease,
+    width 0.3s ease;
+}
+/* 야간이면 NIGHT 자리로 */
+.main-banner.야간 .시간대선택::before {
+  left: 87px; /* 여백 4 + DAY 79 + 간격 4 */
+  width: 88px;
+}
+/* 버튼 자체의 연두색은 끄고 글자색만 바뀌게 */
+.시간대선택 .버튼.버튼--강조,
+.시간대선택 .버튼.버튼--강조:hover {
+  background: transparent;
+  color: var(--글자);
+}
+.시간대선택 .버튼 {
+  transition: color 0.3s ease;
+}
+
+/* ───────── 아래 두 버튼 ───────── */
+/* 버튼 줄 : 두 버튼 위쪽 맞춤 (.main 맨 끝 div) */
+.main > div:last-child {
+  display: flex;
+  align-items: flex-start;
+  letter-spacing: 0;
+}
+/* 주간 · 야간 용품 보기 : 129 x 40 */
+.main .버튼.버튼--강조 {
+  width: 129px;
+  height: 40px;
+  padding: 0;
+  font: 700 13px / 20px var(--글꼴);
+}
