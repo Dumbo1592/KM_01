@@ -1,5 +1,11 @@
 /* SearchPanel.css / psy 검색기능 css */
 
+@property --막대색{
+  syntax: "<color>";
+  inherits:true;
+  initial-value: transparent;
+}
+
 .검색패널 {
   position: absolute;
   top: 100%;
@@ -94,7 +100,31 @@
 .검색결과 {
   max-height: 350px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
+  margin-right: -24px;
+  padding-right: 16px;
+  transition: --막대색 0.4s ease;
 }
+.검색결과::-webkit-scrollbar {
+  width: 8px;
+}
+.검색결과::-webkit-scrollbar-track {
+  background: transparent;
+}
+.검색결과::-webkit-scrollbar-thumb {
+  background: var(--막대색);
+  border-radius: 4px;
+}
+
+.검색결과--스크롤중{
+  --막대색: var(--color-muted-inverse);
+  transition: none;
+}
+
+.검색결과::-webkit-scrollbar-thumb:hover{
+  background: var(--color-muted-inverse)
+}
+
 .검색결과상단 {
   display: flex;
   justify-content: space-between;
