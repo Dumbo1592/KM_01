@@ -124,17 +124,6 @@
   color: var(--color-muted);
 }
 
-.Shoe_Finder_Img > p:last-child {
-  position: absolute;
-  z-index: 1;
-  left: 18px;
-  bottom: 13px;
-  padding: 9px 12px;
-  font: 400 13px / 19px var(--글꼴);
-  color: var(--color-muted);
-  background: var(--color-surface);
-}
-
 .Shoe_Finder_Img img {
   position: absolute;
   left: 33px;

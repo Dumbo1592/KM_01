@@ -139,7 +139,6 @@ export default function ShoeFinder({ 선택조건, 조건변경 }) {
                   신발 전체 보기 ↗
                 </button>
               )}
-              <p>신발 위의 +를 눌러 원하는 느낌을 골라보세요</p>
             </div>
 
             <div className="Shoe_Finder_Select">
