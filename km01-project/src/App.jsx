@@ -33,6 +33,8 @@ export default function App() {
     set선택시간대(시간대);
   }
   const [가이드열림, set가이드열림] = useState(true);
+  const [검색열림,set검색열림] = useState(false);
+  const 창열림 = 장바구니열림 || 검색열림 || 가이드열림
 
   function 가이드열기() {
     set가이드열림(true);
@@ -108,6 +110,8 @@ export default function App() {
         장바구니닫기={장바구니닫기}
         담은수={담은목록.length}
         선택시간대={선택시간대}
+        검색열림={검색열림}
+        set검색열림={set검색열림}
       />
       {/* 장바구니 : 헤더 바로 아래에서 열림 */}
       {장바구니열림 && (
@@ -123,7 +127,7 @@ export default function App() {
           <Route
             path="/"
             element={
-              <HomePage 선택시간대={선택시간대} 시간대변경={시간대변경} />
+              <HomePage 선택시간대={선택시간대} 시간대변경={시간대변경} 창열림={창열림} />
             }
           />
           <Route path="/items" element={<ListPage />} />
