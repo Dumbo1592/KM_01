@@ -127,7 +127,7 @@
 .Shoe_Finder_Img img {
   position: absolute;
   left: 33px;
-  top: 41px;
+  top: 29px;
   width: 746px;
   height: 446px;
   object-fit: contain;
@@ -158,10 +158,48 @@
   white-space: nowrap;
 }
 
+/* 버튼과 신발 부위를 잇는 선 · 선 끝의 동그라미
+   위치는 버튼 왼쪽 위 기준 (각 버튼에서 숫자만 다름)
+   --선x · --선y : 선이 버튼에서 나가는 점 (옆면 가운데와 모서리의 중간)
+   --선길이 · --선각도 : 선의 길이와 방향
+   --점x · --점y : 동그라미가 놓일 신발 부위 */
+.Shoe_Finder_Pin::before {
+  content: "";
+  position: absolute;
+  left: var(--선x);
+  top: calc(var(--선y) - 0.75px);
+  width: var(--선길이);
+  height: 1.5px;
+  background: var(--color-dark-surface);
+  transform-origin: 0 50%;
+  transform: rotate(var(--선각도));
+  pointer-events: none;
+}
+
+.Shoe_Finder_Pin::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--점x) - 5px);
+  top: calc(var(--점y) - 5px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--흰색);
+  border-radius: 50%;
+  background: var(--color-dark-surface);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
 .Shoe_Finder_Pin_Heel {
-  left: 152px;
-  top: 231px;
-  width: 75px;
+  left: 39px;
+  top: 175.5px;
+  width: 89px;
+  --선x: 87.5px;
+  --선y: 22.5px;
+  --선길이: 43.0px;
+  --선각도: 38.9deg;
+  --점x: 121px;
+  --점y: 49.5px;
 }
 
 .Shoe_Finder_Pin_Active {
@@ -169,22 +207,45 @@
   color: var(--글자);
 }
 
+.Shoe_Finder_Pin_Active::before,
+.Shoe_Finder_Pin_Active::after {
+  background: var(--강조);
+}
+
 .Shoe_Finder_Pin_Cushion {
-  left: 321px;
-  top: 344px;
+  left: 117px;
+  top: 350px;
   width: 52px;
+  --선x: 50.5px;
+  --선y: 7.5px;
+  --선길이: 92.4px;
+  --선각도: -28.1deg;
+  --점x: 132px;
+  --점y: -36px;
 }
 
 .Shoe_Finder_Pin_Front {
-  left: 638px;
-  top: 313px;
-  width: 65px;
+  left: 674px;
+  top: 266px;
+  width: 77px;
+  --선x: 1.5px;
+  --선y: 22.5px;
+  --선길이: 76.9px;
+  --선각도: 169.1deg;
+  --점x: -74px;
+  --점y: 37px;
 }
 
 .Shoe_Finder_Pin_Sole {
-  left: 501px;
-  top: 416px;
-  width: 76px;
+  left: 577px;
+  top: 444px;
+  width: 77px;
+  --선x: 1.5px;
+  --선y: 7.5px;
+  --선길이: 67.9px;
+  --선각도: -149.5deg;
+  --점x: -57px;
+  --점y: -27px;
 }
 
 .Shoe_Finder_Full {

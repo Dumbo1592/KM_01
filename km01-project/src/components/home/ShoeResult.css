@@ -1,7 +1,7 @@
 /* H04 추천 결과와 비교 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
-/* 1rem = 16px (웹). 12px 이하 작은 글자와 테두리는 px 유지 */
+/* 크기는 px (rem을 같은 값 px로 바꿈, 1rem = 16px). 12px 이하 작은 글자와 테두리는 px 유지 */
 .shoe_result {
-  padding: 3.5rem max(var(--여백), calc((100% - 1312px) / 2)) 2rem;
+  padding: 56px max(var(--여백), calc((100% - 1312px) / 2)) 32px;
   background-color: var(--color-surface);
   border-top: 1px solid var(--구분선);
 }
@@ -22,9 +22,9 @@
 }
 
 .shoe_result .shortlist_title {
-  margin-top: 0.5rem;
+  margin-top: 8px;
   font-family: "Barlow Condensed", "Noto Sans KR", sans-serif;
-  font-size: 3.25rem;
+  font-size: 52px;
   font-weight: 800;
   font-style: normal;
   line-height: 1.212;
@@ -32,8 +32,8 @@
 }
 
 .shoe_result .shortlist_condition {
-  margin-top: 0.5rem;
-  font-size: 1rem;
+  margin-top: 8px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--color-muted);
 }
@@ -43,11 +43,11 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
-  margin-top: 1.5rem;
+  margin-top: 24px;
 }
 
 .shoe_result .shortlist_note {
-  margin-top: 1.5rem;
+  margin-top: 24px;
   font-size: 12px;
   line-height: 17px;
   color: var(--color-muted);
@@ -56,22 +56,22 @@
 /* ───────── 태블릿 ───────── */
 @media (max-width: 1199px) {
   .shoe_result {
-    padding-top: 2.25rem;
+    padding-top: 36px;
   }
 
   .shoe_result .shortlist_title {
-    font-size: 2.8rem; /* 42px */
+    font-size: 44.8px;
   }
 
   .shortlist_list {
-    gap: 1rem;
+    gap: 16px;
   }
 }
 
 /* ───────── 모바일 ───────── */
 @media (max-width: 959px) {
   .shoe_result .shortlist_title {
-    font-size: 1.84rem; /* 26px */
+    font-size: 29.44px;
     line-height: 1.46;
   }
 
@@ -84,6 +84,6 @@
   /* 카드를 세로로 */
   .shortlist_list {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 20px;
   }
 }

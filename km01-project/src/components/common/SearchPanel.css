@@ -67,11 +67,10 @@
   height: 62px;
   font: 700 19px / 19px var(--글꼴);
   color: var(--글자);
-  padding: 0 60px 0 20px;
+  padding: 0 59px 0 19px; /* 60 · 20 - 테두리 1 (글자 자리 그대로) */
   width: 100%;
   background-color: #f0f2ec;
-  border: none;
-  border-bottom: solid 2px var(--글자);
+  border: 1px solid var(--구분선); /* 공통 .버튼과 같은 테두리 (12/28) */
   border-radius: 5px;
 }
 .검색오른쪽 {
@@ -147,6 +146,10 @@
   border-bottom: 1px solid var(--구분선);
   padding: 6px 0;
   gap: 24px;
+}
+/* 맨 아래 상품은 아래 구분선 없음 : 선은 상품 사이에만 (12/28) */
+.검색결과 > div:last-of-type .가로카드 {
+  border-bottom: none;
 }
 .검색결과 .가로카드__사진칸 {
   width: 96px;

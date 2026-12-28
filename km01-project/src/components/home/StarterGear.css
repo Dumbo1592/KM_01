@@ -46,10 +46,10 @@
   letter-spacing: 1.4px;
 }
 
-/* 제목 : 달리는데 필요한 것만. */
+/* 제목 : 달리는데 필요한 것만 */
 .입문장비__제목 {
-  font: italic 800 52px/63px var(--제목글꼴);
-  letter-spacing: -0.8px;
+  font: 800 52px/63px "Barlow Condensed", "Noto Sans KR", sans-serif; /* 나에게 맞는 러닝화 제목과 같은 글씨 */
+  letter-spacing: -0.7px;
 }
 
 /* 소개 : 첫 러닝에 필요한 ~ */

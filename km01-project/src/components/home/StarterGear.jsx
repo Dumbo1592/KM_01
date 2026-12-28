@@ -41,7 +41,7 @@ export default function StarterGear({ 선택시간대, 상품목록 }) {
       <div className="입문장비__설명칸 화면폭">
         <div className="입문장비__제목칸">
           <span className="입문장비__섹션명">04 / THE GEAR RAIL</span>
-          <h2 className="입문장비__제목">달리는데 필요한 것만.</h2>
+          <h2 className="입문장비__제목">달리는데 필요한 것만</h2>
           <p className="입문장비__소개">첫 러닝에 필요한 신발과 의류, 액세서리를 골라 보세요.</p>
         </div>
         <Link to={"/items?time=" + 시간대주소} className="버튼 입문장비__전체보기버튼">

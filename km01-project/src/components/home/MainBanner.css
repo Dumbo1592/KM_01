@@ -1,23 +1,55 @@
 /* H01 메인 배너 · 담당 PSY · 공통 값은 src/styles/common.css 참고 */
+/* PSY 코드(12/26 · 12/28)를 바탕으로 JS가 추가한 기능을 다시 얹음 (12/28)
+   (JS 기능) 표시가 있는 줄이 JS가 추가한 부분 */
 .main-banner {
   max-width: 1920px;
   margin-inline: auto;
-  /* 넓은 화면에서 사진과 함께 높아짐 : 아래 글자가 빛줄기와 겹치지 않게. 1440에서는 시안 그대로 572 (12/28 JS) */
+  /* (JS 기능) 넓은 화면에서 사진과 함께 높아짐 : 아래 글자가 빛줄기와 겹치지 않게.
+     1440에서는 PSY 값 572 그대로 */
   --배너높이: clamp(572px, 37.3vw, 630px);
-  --안쪽: calc((var(--배너높이) - 572px) / 5); /* 위아래 라벨을 안쪽으로 모으는 값 (12/28 JS) */
+  --안쪽: calc((var(--배너높이) - 572px) / 5); /* (JS 기능) 위아래 라벨을 안쪽으로 모으는 값 */
   height: var(--배너높이);
   background-image: url("/images/banner/day.webp");
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: right top; /* 사진을 왼쪽으로 옮김 (12/28 JS) */
+  background-position: right top; /* (JS 기능) 사진 오른쪽 위 기준 */
   width: 100%;
   position: relative;
   box-sizing: border-box;
   min-width: var(--최대폭);
 }
+.배너내용 {
+  height: 100%;
+  padding-top: calc(56px + var(--안쪽)); /* PSY 56 + (JS 기능) 넓은 화면 보정 */
+  position: relative;
+}
+.main {
+  color: white;
+  letter-spacing: -0.7px;
+}
+
+/* (JS 기능) 야간 사진을 주간 사진 위에 투명하게 깔아 두고 서서히 나타나게 함
+   PSY의 .main-banner.야간 { background-image: night } 를 이 방식으로 바꿈
+   (사진을 바로 갈아 끼우면 서서히 바뀌는 효과가 안 나서) */
+.main-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/banner/night.webp") no-repeat;
+  background-size: cover;
+  background-position: right top;
+  opacity: 0.001; /* 눈에는 안 보이지만 미리 그려 두게 함 */
+  will-change: opacity; /* 전환용 층을 처음부터 만들어 둠 */
+  transition: opacity 0.5s ease;
+}
+.main-banner.야간::before {
+  opacity: 1;
+}
+
+/* (JS 기능) 주간 글과 야간 글을 한 칸에 겹쳐 두고 고른 쪽만 서서히 보이게 함 */
 .배너글겹침 {
   display: grid;
-  padding-top: calc((var(--배너높이) - 572px) / 2 - var(--안쪽)); /* 늘어난 높이의 절반만큼 내림 (12/28 JS) */
+  padding-top: calc((var(--배너높이) - 572px) / 2 - var(--안쪽)); /* (JS 기능) 늘어난 높이의 절반만큼 내림 */
 }
 .배너글 {
   grid-area: 1 / 1;
@@ -28,54 +60,14 @@
     visibility 0.5s;
   will-change: opacity;
 }
-
 .배너글--보임 {
   opacity: 1;
   visibility: visible;
 }
 
-.배너내용 {
-  height: 100%;
-  padding-top: calc(54px + var(--안쪽)); /* (12/28 JS) */
-  position: relative;
-}
-
-.배너버튼줄 {
-  display: flex;
-  align-items: flex-start; /* 두 버튼 위쪽을 맞춤 */
-  letter-spacing: 0;
-}
-.용품보기 {
-  width: 129px;
-  height: 42px; /* 옆 버튼과 같은 높이 (12/28 JS) */
-  padding: 0;
-  font: 700 13px / 20px var(--글꼴);
-}
-
-.main {
-  color: white;
-  letter-spacing: -0.7px;
-}
-/* 야간 사진을 주간 사진 위에 투명하게 깔아 둠 */
-.main-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/images/banner/night.webp") no-repeat;
-  background-size: cover;
-  background-position: right top; /* 사진을 왼쪽으로 옮김 (12/28 JS) */
-  opacity: 0.001; /* 눈에는 안 보이지만 미리 그려 두게 함 */
-  will-change: opacity; /* 전환용 층을 처음부터 만들어 둠 */
-  transition: opacity 0.5s ease;
-}
-/* 야간이 되면 서서히 나타남 */
-.main-banner.야간::before {
-  opacity: 1;
-}
-
 .main-banner h1 {
   letter-spacing: -2px;
-  margin-top: 0px;
+  margin-top: 60px;
   margin-bottom: 19px;
   font: italic 800 146px / 126px var(--제목글꼴);
 }
@@ -88,7 +80,7 @@
 .main-banner p {
   font: 400 16px / 24px var(--글꼴);
   letter-spacing: 0;
-  margin-bottom: 28px; /* 설명과 버튼 사이 (12/28 JS) */
+  margin-bottom: 19px;
 }
 .라네모 {
   margin-right: 10px;
@@ -99,7 +91,7 @@
 }
 .상단 {
   font: 500 12px / 17px var(--숫자글꼴);
-  display: block;
+  width: 161px;
   height: 17px;
   letter-spacing: 1.8px;
   margin-bottom: 66.5px;
@@ -107,6 +99,13 @@
 .소개 {
   font: 400 16px / 24px var(--글꼴);
   margin-right: 10px;
+}
+
+/* 두 버튼 줄 : 위쪽 맞춤 (JS) */
+.배너버튼줄 {
+  display: flex;
+  align-items: flex-start;
+  letter-spacing: 0;
 }
 .러닝화찾기 {
   font: 700 13px / 0px var(--글꼴);
@@ -120,21 +119,27 @@
   font-weight: bold;
   white-space: nowrap;
 }
+/* 용품 보기 버튼 : 129 x 40 (JS가 만든 칸, 높이는 PSY 12/28 값) */
+.용품보기 {
+  width: 129px;
+  height: 40px;
+  padding: 0;
+  font: 700 13px / 20px var(--글꼴);
+}
 
 .시간대선택 {
   border: 1px solid var(--버튼선);
-  display: grid;
+  display: grid; /* (JS 기능) 연두 판이 움직일 자리를 정하려고 flex → grid */
   grid-template-columns: 79px 88px; /* DAY · NIGHT (시안 값) */
   gap: 4px;
   background-color: var(--글자);
   position: absolute;
-  bottom: calc(36px + var(--안쪽)); /* (12/28 JS) */
+  bottom: calc(36px + var(--안쪽)); /* PSY 36 + (JS 기능) 넓은 화면 보정 */
   right: var(--여백);
   border-radius: 5px;
   padding: 4px;
 }
-
-/* 움직이는 연두색 판 : 기본은 DAY 자리 */
+/* (JS 기능) 움직이는 연두색 판 : 기본은 DAY 자리 */
 .시간대선택::before {
   content: "";
   position: absolute;
@@ -148,26 +153,22 @@
     left 0.3s ease,
     width 0.3s ease;
 }
-
-/* 야간이면 NIGHT 자리로 */
+/* (JS 기능) 야간이면 NIGHT 자리로 */
 .시간대선택--야간::before {
   left: 87px; /* 여백 4 + DAY 79 + 간격 4 */
   width: 88px;
 }
-
-/* 버튼 자체의 연두색은 끄고 글자색만 바뀌게 */
+/* (JS 기능) 버튼 자체의 연두색은 끄고 글자색만 바뀌게 */
 .시간대선택 .버튼.버튼--강조,
 .시간대선택 .버튼.버튼--강조:hover {
   background: transparent;
   color: var(--글자);
 }
-
 .시간대선택 .버튼:not(.버튼--강조) {
   background-color: transparent;
   color: var(--흰색);
   border-color: transparent;
 }
-
 .시간대선택 .버튼 {
   align-items: center;
   justify-content: center;
@@ -180,22 +181,21 @@
   padding: 8px 15px;
   gap: 13px;
   white-space: nowrap;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease; /* (JS 기능) */
 }
 .하단 {
   position: absolute;
-  bottom: calc(49px + var(--안쪽)); /* (12/28 JS) */
+  bottom: calc(49px + var(--안쪽)); /* PSY 49 + (JS 기능) 넓은 화면 보정 */
   left: var(--여백);
   color: var(--흰색);
-  font: 500 11px / 15px var(--숫자글꼴);
+  font: 500 10px / 15px var(--숫자글꼴);
   letter-spacing: 1.35px;
-  white-space: pre;
 }
 .페이지번호 {
   color: var(--흰색);
   font: 500 12px / 17px var(--숫자글꼴);
   position: absolute;
   right: var(--여백);
-  top: calc(54px + var(--안쪽)); /* (12/28 JS) */
+  top: calc(56px + var(--안쪽)); /* PSY 56 + (JS 기능) 넓은 화면 보정 */
   letter-spacing: 1.6px;
 }
