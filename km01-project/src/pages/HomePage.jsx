@@ -11,7 +11,7 @@ import StarterGear from "../components/home/StarterGear.jsx"; // H05 · WJ
 // 네 질문 모두 '모름' = 빈 문자열
 const 빈조건 = { 노면: "", 쿠션: "", 발너비: "", 뒤꿈치: "" };
 // 선택시간대,시간대변경 추가함-psy
-export default function HomePage({ 선택시간대, 시간대변경 }) {
+export default function HomePage({ 선택시간대, 시간대변경, 창열림 }) {
   const [선택조건, set선택조건] = useState(빈조건);
 
   // 항목 하나만 바꾸고 나머지 세 조건은 그대로 둔다
@@ -25,7 +25,7 @@ export default function HomePage({ 선택시간대, 시간대변경 }) {
 
   return (
     <>
-      <MainBanner 선택시간대={선택시간대} 시간대변경={시간대변경} />
+      <MainBanner 선택시간대={선택시간대} 시간대변경={시간대변경} 창열림={창열림} />
       <DayNightList 선택시간대={선택시간대} 상품목록={items} />
       <ShoeFinder 선택조건={선택조건} 조건변경={조건변경} />
       <ShoeResult 선택조건={선택조건} 상품목록={items} />

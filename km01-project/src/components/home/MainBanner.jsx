@@ -18,7 +18,7 @@ const 배너문구 = {
   },
 };
 
-export default function MainBanner({ 선택시간대, 시간대변경 }) {
+export default function MainBanner({ 선택시간대, 시간대변경, 창열림 }) {
 
   // 화면이 맨 위에 있는지
 const [맨위, set맨위] = useState(true);
@@ -33,14 +33,14 @@ useEffect(() => {
 
 // 맨 위에 있을 때만 5초마다 주간 ↔ 야간
 useEffect(() => {
-  if (!맨위) return;
+  if (!맨위 || 창열림) return;
 
   const 타이머 = setTimeout(() => {
     시간대변경(선택시간대 === "주간" ? "야간" : "주간");
   }, 5000);
 
   return () => clearTimeout(타이머);
-}, [선택시간대, 맨위]);
+}, [선택시간대, 맨위, 창열림]);
 
 // 홈을 떠날 때 주간으로 되돌려 둠 → 돌아오면 항상 주간부터
 useEffect(() => {
