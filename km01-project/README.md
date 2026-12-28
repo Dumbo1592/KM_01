@@ -14,13 +14,22 @@ km01-project/
     ├── pages/ → HomePage.jsx · ListPage.jsx · DetailPage.jsx
     ├── styles/common.css · data/items.js
     └── components/
-        ├── common/ → Header · Footer · ItemCard · ItemCardWide · CartPanel · RunGuide
+        ├── common/ → Header · Footer · ItemCard · ItemCardWide · CartPanel · RunGuide · SearchPanel · GearMenu
         ├── home/ → MainBanner · DayNightList · ShoeFinder · ShoeResult · ShoeResultCard · StarterGear
+        │           └ 메인 배너 전환 기능 : BannerAuto.jsx · BannerFade.jsx · BannerJS.css
         ├── list/ → ItemFilter · ItemList
         └── detail/ → ItemInfo · ItemDetail · Review · Delivery
 ```
 
-components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다.
+components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다. 메인 배너 전환 기능만 JSX 두 개(BannerAuto · BannerFade)가 CSS 하나(BannerJS.css)를 함께 씁니다.
+
+| 새로 생긴 파일 | 하는 일 |
+| --- | --- |
+| common/SearchPanel | 상단 검색 창 : 상품 검색, 추천 검색어, 검색 결과 목록 |
+| common/GearMenu | 상단 '러닝 용품' 메뉴(GEAR INDEX) : 분류별 상품 바로가기 |
+| home/BannerAuto | 메인 배너 5초 자동 전환, 창 열리면 멈춤, 홈 떠나면 주간으로 |
+| home/BannerFade | 메인 배너 주간 글 ↔ 야간 글 서서히 바뀜 |
+| home/BannerJS.css | 메인 배너 사진 서서히 바뀜, DAY/NIGHT 연두 판 이동, 넓은 화면 높이 |
 
 - [화면 와이어프레임](../docs/reference/03_%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84.html)
 
@@ -28,12 +37,19 @@ components의 각 이름에는 JSX와 CSS 한 쌍이 있습니다.
 
 | 담당 | 홈 | 관련 영역·업무 |
 | --- | --- | --- |
-| PSY | 메인 배너 | 상단 메뉴·하단 안내·검색 패널 화면, 발표 |
-| SH | 러닝화 찾기(슈파인더) | 입문 가이드 창·상세 바로가기 탭·배송 안내, GitHub·PR·README |
-| JS | 추천 러닝화 결과 | 상품 정보와 옵션·리뷰와 사용 팁, 에셋·상품 데이터 |
-| WJ | 시간대별 추천·입문 장비 | 상품 카드·장바구니·목록 필터·상품 목록·상세 정보·앱 시작과 페이지 연결·홈 화면·공통 CSS·배포 |
+| PSY | 메인 배너 | 상단 메뉴·하단 안내·검색 패널(상품 검색·추천 검색어·결과 없음 화면), 발표 |
+| SH | 러닝화 찾기(슈파인더) | 입문 가이드 창·상세 바로가기 탭·배송 안내, 메인 배너 파일 정리(PSY 코드·JS 기능 분리), 상세·추천 결과 폭 고정과 px 정리, GitHub·PR·README |
+| JS | 추천 러닝화 결과 | 상품 정보와 옵션·리뷰와 사용 팁, 에셋·상품 데이터, 메인 배너 전환 기능(자동 전환·서서히 바뀜·연두 판), 헤더·추천 목록 주간·야간 전환 효과, 창 열리면 타이머 멈춤, 장바구니 전체 지우기·스크롤 막대 |
+| WJ | 시간대별 추천·입문 장비 | 상품 카드·장바구니·목록 필터·상품 목록·상세 정보·상품 메뉴(GEAR INDEX)·404 페이지·앱 시작과 페이지 연결·홈 화면·공통 CSS·배포 |
 
 공통 props와 한글 데이터 필드명은 원본 명세를 따릅니다. 같은 상태는 공통 부모에서 관리하고 자식은 값과 콜백을 받습니다.
+
+## 12/28 바뀐 부분
+
+- **반응형 안 함, 폭 고정** : 화면이 좁아져도 칸이 줄지 않고 잘립니다. 내용 폭은 1312px(1440 − 양옆 64)입니다. 상세 페이지의 사용 팁·AI 리뷰 요약·바로가기 탭·상품 칸도 같은 방식으로 맞췄고, 크기를 바꾸던 태블릿·모바일 규칙은 지웠습니다.
+- **단위는 px** : 상세·추천 결과 CSS에 있던 rem을 같은 크기의 px로 바꿨습니다(1rem = 16px).
+- **메인 배너 파일 분리** : MainBanner는 PSY 코드 원형을 유지하고, JS가 추가한 전환 기능은 BannerAuto · BannerFade · BannerJS.css로 옮겼습니다. 자세한 내용은 [메인 배너 파일 구조 변경](../docs/%EB%A9%94%EC%9D%B8%EB%B0%B0%EB%84%88_%ED%8C%8C%EC%9D%BC%EA%B5%AC%EC%A1%B0_%EB%B3%80%EA%B2%BD.md)을 봅니다.
+- **배포** : main에 머지되면 Vercel(km-01.vercel.app)에 자동으로 반영됩니다.
 
 ## 자료 차이와 범위
 
