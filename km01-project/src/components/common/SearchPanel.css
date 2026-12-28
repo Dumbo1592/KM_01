@@ -177,6 +177,7 @@
 .검색상단글씨 {
   font: 500 13px / 13px var(--숫자글꼴);
   letter-spacing: 0%;
+  color: var(--보조글);
 }
 .전체상품글씨 {
   font: 700 14px / 14px var(--글꼴);
