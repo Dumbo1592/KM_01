@@ -7,6 +7,7 @@ import Header from "./components/common/Header.jsx";
 import Footer from "./components/common/Footer.jsx";
 import RunGuide from "./components/common/RunGuide.jsx";
 import CartPanel from "./components/common/CartPanel.jsx";
+import GearMenu from "./components/common/GearMenu.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ListPage from "./pages/ListPage.jsx";
 import DetailPage from "./pages/DetailPage.jsx";
@@ -34,9 +35,23 @@ export default function App() {
   }
   const [가이드열림, set가이드열림] = useState(true);
   const [검색열림,set검색열림] = useState(false);
-  const 창열림 = 장바구니열림 || 검색열림 || 가이드열림
+  const [상품메뉴열림, set상품메뉴열림] = useState(false);
+  const 창열림 = 장바구니열림 || 검색열림 || 가이드열림 || 상품메뉴열림
+
+  // 상품 메뉴 (Gear Index), 담당 WJ (12/28)
+  // 헤더 러닝 용품 버튼 : 닫혀 있으면 열고, 열려 있으면 닫음 (장바구니 버튼이랑 같은 방식)
+  // 메뉴가 열리면 장바구니는 닫음 (검색은 헤더에서 닫음). 둘이 같은 자리에 겹쳐서 하나만 열리게
+  function 상품메뉴열기() {
+    set장바구니열림(false);
+    set상품메뉴열림(!상품메뉴열림);
+  }
+
+  function 상품메뉴닫기() {
+    set상품메뉴열림(false);
+  }
 
   function 가이드열기() {
+    set상품메뉴열림(false);   // 입문 가이드 열 때 상품 메뉴 닫음 (12/28)
     set가이드열림(true);
   }
 
@@ -54,6 +69,7 @@ export default function App() {
 
   // 헤더 장바구니 버튼 : 닫혀 있으면 열고, 열려 있으면 닫음 (닫기 버튼 안 눌러도 됨, 12/28)
   function 장바구니열기() {
+    set상품메뉴열림(false);   // 상품 메뉴랑 겹치지 않게 닫음 (12/28)
     set장바구니열림(!장바구니열림);
   }
 
@@ -80,6 +96,7 @@ export default function App() {
     } else {
       set담은목록([...담은목록, { 상품번호: 상품번호, 옵션: 옵션, 수량: 1 }]);
     }
+    set상품메뉴열림(false);
     set장바구니열림(true);
   }
 
@@ -119,6 +136,9 @@ export default function App() {
         선택시간대={선택시간대}
         검색열림={검색열림}
         set검색열림={set검색열림}
+        상품메뉴열기={상품메뉴열기}
+        상품메뉴열림={상품메뉴열림}
+        상품메뉴닫기={상품메뉴닫기}
       />
       {/* 장바구니 : 헤더 바로 아래에서 열림 */}
       {장바구니열림 && (
@@ -129,6 +149,8 @@ export default function App() {
           장바구니닫기={장바구니닫기}
         />
       )}
+      {/* 상품 메뉴 : 장바구니랑 같은 자리 (헤더 바로 아래) */}
+      {상품메뉴열림 && <GearMenu 상품메뉴닫기={상품메뉴닫기} />}
       <main>
         <Routes>
           <Route

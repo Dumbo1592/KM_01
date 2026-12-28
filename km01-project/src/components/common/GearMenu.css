@@ -1,0 +1,148 @@
+/* 상품 메뉴 (Gear Index), 담당 WJ (12/28). 공통 값은 src/styles/common.css 참고
+   피그마 '러닝 용품 드롭다운' (1440 x 335, 흰 바탕, 테두리 1, 그림자 0 16 28 검정 24%)
+   패널, 헤더, 닫기 버튼은 장바구니(CartPanel.css)랑 피그마 값이 같아서 같은 값으로 씀
+
+   상품메뉴 (패널)
+   ├ 헤더 > 헤더줄 : 영문제목, 한글제목, 닫기버튼
+   └ 칸모음 : 4칸 (제목칸 + 링크모음) */
+
+
+/* ───────── 패널 ───────── */
+/* 상단 메뉴 바로 아래에서 페이지 위에 겹쳐 열림 (장바구니랑 같음)
+   위쪽 선은 없앰 : 상단 메뉴랑 메뉴 사이에 선 안 보이게
+   그림자 : 장바구니(12/28 JS 수정)랑 같은 값. 피그마 0 16 28 검정 24%와 같은 위치
+   양 끝까지 채우려고 28 넓히고, 위와 양옆은 clip-path로 자름 */
+.상품메뉴 {
+    position: fixed;
+    top: var(--상단높이);
+    left: 0;
+    right: 0;
+    z-index: 20;
+
+    background: var(--흰색);
+    border: 1px solid var(--구분선);
+    border-top: none;
+    box-shadow: 0 -12px 28px 28px rgba(0, 0, 0, 0.24);
+    clip-path: inset(0 0 -60px 0);
+}
+
+
+/* ───────── 헤더 ───────── */
+/* 아래 선 1, 위아래 16, 사이 14 (피그마 '메뉴 타이틀 및 닫기') */
+.상품메뉴__헤더 {
+    border-bottom: 1px solid var(--구분선);
+}
+/* 폭 1440 고정 (.화면폭이라 양옆 64 포함). 화면이 좁아도 안 줄고 잘림 */
+.상품메뉴__헤더줄 {
+    width: var(--최대폭);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+/* GEAR INDEX : Barlow Condensed 기울임 800 25 / 135% */
+.상품메뉴__영문제목 {
+    font: italic 800 25px/1.35 var(--제목글꼴);
+}
+/* 러닝 용품 둘러보기 : 400 13 / 135% 보조색. 남은 폭 다 차지해서 닫기를 오른쪽 끝으로 */
+.상품메뉴__한글제목 {
+    flex: 1;
+    color: var(--보조글);
+    font: 400 13px/1.35 var(--글꼴);
+}
+/* 닫기 : 검은 바탕, 위아래 6 양옆 12, 글자랑 × 사이 10, 둥글기 5 */
+.상품메뉴__닫기버튼 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+
+    color: var(--흰색);
+    background: var(--글자);
+    border: none;
+    border-radius: 5px;
+
+    font: 700 13px/1.35 var(--글꼴);
+    cursor: pointer;
+}
+.상품메뉴__닫기표시 {
+    font: 400 19px/1.35 var(--글꼴);
+}
+
+
+/* ───────── 칸모음 ───────── */
+/* 위아래 26, 칸 사이 24 (피그마 '네 가지 상품 카테고리')
+   칸 폭 290 / 316 / 316 / 316 고정. 2~4번째 칸은 왼쪽 선 1 + 안쪽 25 + 내용 290 */
+.상품메뉴__칸모음 {
+    width: var(--최대폭);
+    display: grid;
+    grid-template-columns: 290px repeat(3, 316px);
+    gap: 24px;
+    padding-top: 26px;
+    padding-bottom: 26px;
+}
+
+/* 한 칸 : 세로로 쌓고 사이 8 */
+.상품메뉴__칸 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.상품메뉴__칸 + .상품메뉴__칸 {
+    padding-left: 25px;
+    border-left: 1px solid var(--구분선);
+}
+
+/* 제목칸 : 라벨 + 큰 제목. 누르면 그 분류 전체로 (사이 8은 칸이랑 같게) */
+.상품메뉴__제목칸 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+/* 01 / SHOP ALL : Roboto Mono 500 11 / 135% 보조색 */
+.상품메뉴__라벨 {
+    color: var(--보조글);
+    font: 500 11px/1.35 var(--숫자글꼴);
+}
+/* 러닝 용품 : 700 22 / 135% */
+.상품메뉴__제목 {
+    font: 700 22px/1.35 var(--글꼴);
+}
+
+/* 링크모음 : 위 7, 링크 사이 2 */
+.상품메뉴__링크모음 {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 7px;
+}
+/* 링크 한 줄 : 높이 34, 위아래 7, 400 15 / 135%, 둥글기 5 (피그마 'Gear Index / 주간 추천' Default)
+   글자는 왼쪽, ↗는 오른쪽 끝 */
+.상품메뉴__링크 {
+    display: flex;
+    justify-content: space-between;
+    height: 34px;
+    padding: 7px 14px 7px 0;   /* 오른쪽 14 : ↗ 자리. 평소에도 같은 값이라 ↗가 안 움직임 */
+    border-radius: 5px;
+    font: 400 15px/1.35 var(--글꼴);
+    /* 피그마 Hover로 바뀔 때 : Ease out, 160ms. 바탕색이랑 글자 밀림만 (↗는 바로 나옴, 12/28 WJ) */
+    transition: background-color 160ms ease-out, padding-left 160ms ease-out;
+}
+/* 마우스 올림 (피그마 Hover) : 연두 #B6DA2F, 글자 왼쪽 12로 밀림, ↗는 오른쪽 14 */
+.상품메뉴__링크:hover {
+    padding-left: 12px;
+    background: var(--color-lime-hover);
+}
+/* ↗ : 700 15. 평소엔 안 보이고 마우스 올리면 애니메이션 없이 바로 보임 (12/28 WJ) */
+.상품메뉴__화살표 {
+    font-weight: 700;
+    opacity: 0;
+}
+.상품메뉴__링크:hover .상품메뉴__화살표 {
+    opacity: 1;
+}
+/* 첫 줄 '~ 전체'만 700 */
+.상품메뉴__링크모음 li:first-child .상품메뉴__링크 {
+    font-weight: 700;
+}
