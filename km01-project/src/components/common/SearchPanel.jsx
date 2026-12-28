@@ -2,12 +2,20 @@
 //psy 검색기능 구현
 
 import "./SearchPanel.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { items } from "../../data/items.js";
 import ItemCardWide from "./ItemCardWide.jsx";
 
 export default function SearchPanel({ 검색닫기 }) {
   const [검색어, set검색어] = useState("");
+  const [스크롤중,set스크롤중] = useState(false);
+  const [스크롤위치,set스크롤위치] = useState(0);
+  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기
+  useEffect(()=>{
+    if (!스크롤중) return;
+    const 타이머 = setTimeout(() => set스크롤중(false), 800);
+    return() => clearTimeout(타이머);
+  },[스크롤중,스크롤위치])
   const 검색상품 = items.filter(
     (상품) =>
       상품.name.toLowerCase().includes(검색어.toLowerCase()) ||
@@ -55,7 +63,13 @@ export default function SearchPanel({ 검색닫기 }) {
             <span className="검색상단글씨">02 / RESULTS</span>
             <span className="전체상품글씨">전체 상품 {검색상품.length}</span>
           </div>
-          <div className="검색결과">
+          <div 
+            className={스크롤중 ? "검색결과 검색결과--스크롤중" : "검색결과"}
+            onScroll={(e) => {
+              set스크롤위치(e.currentTarget.scrollTop);
+              set스크롤중(true);
+            }}
+          >
             {검색상품.length === 0 && <p>검색 결과가 없습니다.</p>}
             {검색상품.map((상품) => (
               <div key={상품.id} onClick={검색닫기}>
