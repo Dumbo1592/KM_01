@@ -85,13 +85,25 @@
   row-gap: 10px;
 }
 
-.추천검색어 button {
+/* 러닝화 찾기 옵션 버튼과 같은 모양 : 공통 .버튼 + 높이 43 · 13px (12/28 SH) */
+.추천검색어 .버튼 {
   width: 32%;
-  height: 46px;
-  background-color: #f0f2ec;
-  border-radius: 5px;
-  font: 700 15px / 18px var(--글꼴);
-  color: var(--글자);
+  height: 43px;
+  min-width: 0;
+  padding: 0;
+
+  font-size: 13px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.추천검색어 .버튼:not([aria-pressed="true"]) {
+  font-weight: 400;
+}
+
+/* 누른 추천 검색어 : 흰 바탕 · 굵은 글자 · 연두 밑줄 (공통 .버튼 선택 모양, 러닝화 찾기와 같게) */
+.추천검색어 .버튼[aria-pressed="true"] {
+  font: var(--글자필터);
 }
 .검색입력칸 {
   position: relative;
@@ -178,9 +190,6 @@
 .검색상단 > span {
   font: 400 13px / 17.55px var(--글꼴);
   color: var(--보조글);
-}
-.추천검색어 button:hover {
-  background-color: var(--강조);
 }
 .검색상단 .닫기아이콘 {
   font: 400 19px / 23.55px var(--글꼴);
