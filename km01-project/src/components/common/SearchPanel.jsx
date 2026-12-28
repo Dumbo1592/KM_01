@@ -8,14 +8,14 @@ import ItemCardWide from "./ItemCardWide.jsx";
 
 export default function SearchPanel({ 검색닫기 }) {
   const [검색어, set검색어] = useState("");
-  const [스크롤중,set스크롤중] = useState(false);
-  const [스크롤위치,set스크롤위치] = useState(0);
+  const [스크롤중, set스크롤중] = useState(false);
+  const [스크롤위치, set스크롤위치] = useState(0);
   // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기
-  useEffect(()=>{
+  useEffect(() => {
     if (!스크롤중) return;
     const 타이머 = setTimeout(() => set스크롤중(false), 800);
-    return() => clearTimeout(타이머);
-  },[스크롤중,스크롤위치])
+    return () => clearTimeout(타이머);
+  }, [스크롤중, 스크롤위치]);
   const 검색상품 = items.filter(
     (상품) =>
       상품.name.toLowerCase().includes(검색어.toLowerCase()) ||
@@ -25,16 +25,18 @@ export default function SearchPanel({ 검색닫기 }) {
   );
   return (
     <section className="검색패널">
-      <div className="검색상단 화면폭">
-        <h2>SEARCH</h2>
-        <span>상품 검색</span>
-        <button onClick={검색닫기}>
-          닫기 <span className="닫기아이콘">×</span>
-        </button>
+      <div className="검색상단테두리">
+        <div className="검색상단 화면폭">
+          <h2>SEARCH</h2>
+          <span>상품 검색</span>
+          <button onClick={검색닫기}>
+            닫기 <span className="닫기아이콘">×</span>
+          </button>
+        </div>
       </div>
       <div className="검색본문 화면폭">
         <div className="검색왼쪽">
-          <span className="검색상단글씨">01 / SEARCH</span>
+          <span className="검색상단글씨">{"01  /  SEARCH"}</span>
           <div className="검색입력칸">
             <input
               type="text"
@@ -60,10 +62,10 @@ export default function SearchPanel({ 검색닫기 }) {
 
         <div className="검색오른쪽">
           <div className="검색결과상단">
-            <span className="검색상단글씨">02 / RESULTS</span>
+            <span className="검색상단글씨">{"02  /  RESULTS"}</span>
             <span className="전체상품글씨">전체 상품 {검색상품.length}</span>
           </div>
-          <div 
+          <div
             className={스크롤중 ? "검색결과 검색결과--스크롤중" : "검색결과"}
             onScroll={(e) => {
               set스크롤위치(e.currentTarget.scrollTop);

@@ -1,8 +1,8 @@
 /* SearchPanel.css / psy 검색기능 css */
 
-@property --막대색{
+@property --막대색 {
   syntax: "<color>";
-  inherits:true;
+  inherits: true;
   initial-value: transparent;
 }
 
@@ -16,11 +16,13 @@
 }
 
 .검색상단 {
-  border-bottom: 1px solid var(--구분선);
   display: flex;
   align-items: center;
   gap: 16px;
   height: 70px;
+}
+.검색상단테두리 {
+  border-bottom: 1px solid var(--구분선);
 }
 .검색상단 button {
   margin-left: auto;
@@ -116,13 +118,13 @@
   border-radius: 4px;
 }
 
-.검색결과--스크롤중{
+.검색결과--스크롤중 {
   --막대색: var(--color-muted-inverse);
   transition: none;
 }
 
-.검색결과::-webkit-scrollbar-thumb:hover{
-  background: var(--color-muted-inverse)
+.검색결과::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-inverse);
 }
 
 .검색결과상단 {
@@ -155,11 +157,6 @@
   font: var(--글자메뉴);
   color: var(--글자);
 }
-.검색왼쪽 > span,
-.검색결과상단 > span:first-child {
-  font: var(--글자라벨);
-  color: var(--보조글);
-}
 
 .검색왼쪽 p,
 .검색상단 span {
@@ -170,14 +167,15 @@
   background-color: var(--강조);
 }
 .검색상단 .닫기아이콘 {
-  font: 400 17px / 23px var(--글꼴);
+  font: 400 19px / 23.55px var(--글꼴);
   color: var(--흰색);
   letter-spacing: 0px;
 }
+
 .검색상단글씨 {
-  font: 500 13px / 13px var(--숫자글꼴);
-  letter-spacing: 0%;
-  color: var(--보조글);
+  font: 500 13px / 17px var(--숫자글꼴);
+  color: #5e635a;
+  white-space: pre;
 }
 .전체상품글씨 {
   font: 700 14px / 14px var(--글꼴);
