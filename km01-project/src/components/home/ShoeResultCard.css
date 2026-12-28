@@ -58,6 +58,12 @@
     height: 6.8125rem;
     margin: 0.75rem auto 0;
     object-fit: contain;
+    transition: transform 0.3s ease;   /* WJ 호버 효과 · 상품카드와 같게 (12/28) */
+}
+
+/* 카드에 마우스를 올리면 사진만 10% 커짐 · 상품카드(ItemCard)와 같은 효과 (12/28 WJ) */
+.shortlist_box:hover .product_photo {
+    transform: scale(1.1);
 }
 
 .product_name {
