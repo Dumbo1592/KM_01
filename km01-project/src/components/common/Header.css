@@ -64,7 +64,7 @@
 .장바구니버튼 {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   height: var(--상단높이);
   padding: 0 13px 0 9px;
   margin-right: -13px; /* 수량 배지 오른쪽 끝을 페이지 기준선에 맞춤 (12/28 JS) */
