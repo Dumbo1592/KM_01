@@ -10,7 +10,7 @@ export default function SearchPanel({ 검색닫기 }) {
   const [검색어, set검색어] = useState("");
   const [스크롤중, set스크롤중] = useState(true);
   const [스크롤위치, set스크롤위치] = useState(0);
-  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기  js
+  // 스크롤이 멈추고 0.8초 뒤에 스크롤바 숨기기 (12/28 JS)
   useEffect(() => {
     if (!스크롤중) return;
     const 타이머 = setTimeout(() => set스크롤중(false), 800);

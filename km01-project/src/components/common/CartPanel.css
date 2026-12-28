@@ -27,7 +27,7 @@
     /* 그림자 : 피그마 0 16 28 검정 24%인데 위로 12px 번져서 메뉴 위에도 그림자가 보임
        퍼짐 -12를 줘서 위쪽 번짐만 없앰 (12/28 WJ), 아래 그림자는 조금 짧아짐 */
     /* 그림자 : 피그마 0 16 28 검정 24%와 같은 위치
-       양 끝까지 채우려고 28 넓히고, 위와 양옆은 clip-path로 자름 (12/28) */
+       양 끝까지 채우려고 28 넓히고, 위와 양옆은 clip-path로 자름 (12/28 JS) */
     box-shadow: 0 -12px 28px 28px rgba(0, 0, 0, 0.24);
     clip-path: inset(0 0 -60px 0);
 }
@@ -93,7 +93,7 @@
     white-space: pre;   /* 띄어쓰기 여러 칸 그대로 */
 }
 
-/* 라벨 왼쪽, 전체 삭제 오른쪽 (삭제 버튼과 오른쪽 끝을 맞춤) */
+/* 라벨 왼쪽, 전체 삭제 오른쪽 (삭제 버튼과 오른쪽 끝을 맞춤) (12/28 JS) */
 .장바구니__목록상단 {
     display: flex;
     justify-content: space-between;
@@ -124,14 +124,14 @@
     height: 280px;
     margin-top: 20px;
     overflow-y: auto;
-    /* 스크롤이 나올때 기존 요소를 밀어내지 않게 */
+    /* 스크롤이 나올때 기존 요소를 밀어내지 않게 (12/28 JS) */
     scrollbar-gutter: stable;          
     margin-right: -24px;               
     padding-right: 16px;               
     transition: --막대색 0.4s ease; 
 }
 
-/* 스크롤 사라지는 코드 */
+/* 스크롤 사라지는 코드 (12/28 JS) */
 .장바구니__목록::-webkit-scrollbar {
     width: 8px;
 }

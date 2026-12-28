@@ -31,6 +31,7 @@ export default function RunGuide({ 가이드닫기, 상품목록 }) {
       <section className="가이드창">
         <div className="가이드__제목줄">
           <h2>FIRST RUN GUIDE</h2>
+          {/* 닫기 X를 × 로 바꿈 : 검색, 장바구니와 통일 (12/28 JS) */}
           <button type="button" className="가이드창__닫기" onClick={가이드닫기}>
             닫기 <span className="가이드창__닫기표시">×</span>
           </button>

@@ -18,7 +18,7 @@
 }
 .푸터__안 {
   padding-top: 37px;
-  padding-bottom: 37px;
+  padding-bottom: 37px; /* 아랫줄을 없애고 위 여백과 같게 (12/28 JS) */
 }
 
 

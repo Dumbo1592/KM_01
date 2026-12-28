@@ -11,6 +11,7 @@ import StarterGear from "../components/home/StarterGear.jsx"; // H05 WJ
 // 네 질문 모두 '모름' = 빈 문자열
 const 빈조건 = { 노면: "", 쿠션: "", 발너비: "", 뒤꿈치: "" };
 // 선택시간대,시간대변경 추가함-psy
+// 창열림 추가 : MainBanner로 넘겨서 5초 타이머를 멈춤 (12/28 JS)
 export default function HomePage({ 선택시간대, 시간대변경, 창열림 }) {
   const [선택조건, set선택조건] = useState(빈조건);
 

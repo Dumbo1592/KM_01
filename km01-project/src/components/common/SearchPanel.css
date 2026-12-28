@@ -1,5 +1,6 @@
 /* SearchPanel.css / psy 검색기능 css */
 
+/* 스크롤 막대 색 변수 : 서서히 사라지게 하려고 등록. 장바구니도 같이 씀 (12/28 JS) */
 @property --막대색 {
   syntax: "<color>";
   inherits: true;
@@ -14,7 +15,7 @@
   left: 0;
   background-color: var(--흰색);
   color: var(--글자);
-  /* 그림자 */
+  /* 테두리, 그림자 : 장바구니와 같음 (12/28 JS) */
   border: 1px solid var(--구분선);
   border-top: none;
   box-shadow: 0 -12px 28px 28px rgba(0, 0, 0, 0.24);
@@ -105,13 +106,15 @@
   line-height: 30px;
 }
 .검색결과 {
-  max-height: 350px;
+  max-height: 352px;
   overflow-y: auto;
+  /* 스크롤 막대가 가격을 밀어내지 않게 (12/28 JS) */
   scrollbar-gutter: stable;
   margin-right: -24px;
   padding-right: 16px;
   transition: --막대색 0.4s ease;
 }
+/* 스크롤 막대 : 스크롤할 때 보이고, 멈추면 서서히 사라짐 (12/28 JS) */
 .검색결과::-webkit-scrollbar {
   width: 8px;
 }
@@ -136,7 +139,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 .검색결과 .가로카드 {
   border-left: none;
@@ -168,6 +171,7 @@
 }
 
 .검색왼쪽 p {
+  margin-top: auto;
   font: 400 14px / 14px var(--글꼴);
   color: #5e635a;
 }
