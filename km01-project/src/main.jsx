@@ -1,4 +1,4 @@
-// 진입 파일 · 담당 WJ · BrowserRouter는 여기 한 번만 감싼다
+// 진입 파일, 담당 WJ. BrowserRouter는 여기서 한 번만 감쌈
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
