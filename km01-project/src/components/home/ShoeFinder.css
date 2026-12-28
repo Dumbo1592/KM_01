@@ -124,21 +124,10 @@
   color: var(--color-muted);
 }
 
-.Shoe_Finder_Img > p:last-child {
-  position: absolute;
-  z-index: 1;
-  left: 18px;
-  bottom: 13px;
-  padding: 9px 12px;
-  font: 400 13px / 19px var(--글꼴);
-  color: var(--color-muted);
-  background: var(--color-surface);
-}
-
 .Shoe_Finder_Img img {
   position: absolute;
   left: 33px;
-  top: 31px;
+  top: 41px;
   width: 746px;
   height: 446px;
   object-fit: contain;
@@ -159,7 +148,7 @@
   justify-content: center;
   gap: 5px;
 
-  height: 27px;
+  height: 30px;
   padding: 0 8px;
   border-radius: 5px;
 
@@ -169,14 +158,10 @@
   white-space: nowrap;
 }
 
-.Shoe_Finder_Pin_Plus {
-  font: 500 12px / 17px var(--숫자글꼴);
-}
-
 .Shoe_Finder_Pin_Heel {
   left: 152px;
-  top: 221px;
-  width: 63px;
+  top: 231px;
+  width: 75px;
 }
 
 .Shoe_Finder_Pin_Active {
@@ -186,19 +171,19 @@
 
 .Shoe_Finder_Pin_Cushion {
   left: 321px;
-  top: 334px;
+  top: 344px;
   width: 52px;
 }
 
 .Shoe_Finder_Pin_Front {
   left: 638px;
-  top: 303px;
+  top: 313px;
   width: 65px;
 }
 
 .Shoe_Finder_Pin_Sole {
   left: 501px;
-  top: 406px;
+  top: 416px;
   width: 76px;
 }
 
