@@ -44,6 +44,16 @@ export default function App() {
   // 입문 가이드는 빼고 셈 : 가이드가 떠 있어도 배너 5초 전환은 계속 (12/28 SH)
   const 창열림 = 장바구니열림 || 검색열림 || 상품메뉴열림
 
+  // 장바구니, 상품 메뉴, 가이드 창은 position: fixed라 옆으로 가도 안 따라옴 (12/29 WJ)
+  // 옆으로 간 만큼을 css 변수 --가로이동에 넣어서 같이 움직이게 함
+  useEffect(() => {
+    function 가로이동저장() {
+      document.documentElement.style.setProperty("--가로이동", -window.scrollX + "px");
+    }
+    window.addEventListener("scroll", 가로이동저장);
+    return () => window.removeEventListener("scroll", 가로이동저장);
+  }, []);
+
   // 상품 메뉴 (Gear Index), 담당 WJ (12/28)
   // 헤더 러닝 용품 버튼 : 닫혀 있으면 열고, 열려 있으면 닫음 (장바구니 버튼이랑 같은 방식)
   // 메뉴가 열리면 장바구니는 닫음 (검색은 헤더에서 닫음). 둘이 같은 자리에 겹쳐서 하나만 열리게

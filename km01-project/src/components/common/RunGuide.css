@@ -3,9 +3,13 @@
   position: fixed;
   top: 0;
   bottom: 0;
-  left: 0;
-  right: 0;
-  margin: auto;
+  /* left: 0; */
+  /* right: 0; */
+  /* margin: auto; */
+  /* WJ 수정 (12/29) : 위 3줄은 창 가운데라 창을 줄이면 가이드 창 위치가 밀림
+     1440 화면 가운데 자리에 고정하고, 옆으로 가면 같이 움직이게 바꿈 (760은 아래 width) */
+  left: calc(var(--가로이동, 0px) + (max(100%, var(--최대폭)) - 760px) / 2);
+  margin: auto 0;
 
   width: 760px;
   height: 630px;
