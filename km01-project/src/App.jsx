@@ -178,7 +178,8 @@ export default function App() {
             <Route
               key={상품.id}
               path={"/items/" + 상품.id}
-              element={<DetailPage 상품정보={상품} 장바구니담기={장바구니담기} />}
+              // key : 상세에서 다른 상세로 넘어가면 고른 사이즈 · 너비 · 탭을 처음으로 (12/29)
+              element={<DetailPage key={상품.id} 상품정보={상품} 장바구니담기={장바구니담기} />}
             />
           ))}
           {/* 없는 페이지 : 피그마 404 없는 페이지 프레임 (1080-4395) 시안대로 (12/27)
