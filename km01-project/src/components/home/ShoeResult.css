@@ -1,6 +1,7 @@
 /* H04 추천 결과와 비교 · 담당 JS · 공통 값은 src/styles/common.css 참고 */
 /* 크기는 px (rem을 같은 값 px로 바꿈, 1rem = 16px). 12px 이하 작은 글자와 테두리는 px 유지 */
 .shoe_result {
+  min-width: var(--최대폭); /* 반응형 제거 · 헤더, 배너와 같은 최소 폭 (12/29 JS) */
   padding: 56px max(var(--여백), calc((100% - 1312px) / 2)) 32px;
   background-color: var(--color-surface);
   border-top: 1px solid var(--구분선);
@@ -51,39 +52,4 @@
   font-size: 12px;
   line-height: 17px;
   color: var(--color-muted);
-}
-
-/* ───────── 태블릿 ───────── */
-@media (max-width: 1199px) {
-  .shoe_result {
-    padding-top: 36px;
-  }
-
-  .shoe_result .shortlist_title {
-    font-size: 44.8px;
-  }
-
-  .shortlist_list {
-    gap: 16px;
-  }
-}
-
-/* ───────── 모바일 ───────── */
-@media (max-width: 959px) {
-  .shoe_result .shortlist_title {
-    font-size: 29.44px;
-    line-height: 1.46;
-  }
-
-  /* 시안에 없는 글 */
-  .shoe_result .shortlist_condition,
-  .shoe_result .shortlist_note {
-    display: none;
-  }
-
-  /* 카드를 세로로 */
-  .shortlist_list {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
 }
