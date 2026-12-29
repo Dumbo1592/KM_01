@@ -76,6 +76,7 @@
     justify-content: space-between;
     align-items: center;
     margin-top: 16px;   /* 분류줄에서 아래줄까지 (318 - 302) */
+    min-height: 40px;   /* 추가 : 러닝화는 시간대 박스가 없어서 1px 줄어듦 */
 }
 
 .상품필터__정렬 {
