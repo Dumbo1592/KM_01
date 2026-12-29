@@ -15,8 +15,10 @@
 .상품메뉴 {
     position: fixed;
     top: var(--상단높이);
-    left: 0;
-    right: 0;
+    /* 창이 좁아도 1440 폭 그대로 두고 잘림, 옆으로 가면 같이 움직임 (12/29 WJ) */
+    left: var(--가로이동, 0px);
+    width: 100%;
+    min-width: var(--최대폭);
     z-index: 20;
 
     background: var(--흰색);

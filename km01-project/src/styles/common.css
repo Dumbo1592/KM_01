@@ -125,7 +125,22 @@ img {
 
 /* ───────── 3. 공통 폭 ───────── */
 /* 피그마는 홈, 목록, 상세 다 1440 화면에 양옆 64 (내용 1312) */
-/* 1440보다 넓으면 가운데 멈추고, 좁으면 같이 줄어듦 */
+/* 1440보다 넓으면 가운데 멈추고, 좁으면 줄지 않고 오른쪽부터 잘림 (12/29 WJ) */
+
+/* 창을 줄여도 글씨, 위치가 안 바뀌게 페이지 전체 폭을 1440으로 고정 (12/29 WJ)
+   영역마다 따로 걸지 않고 body 한 곳에 걸어서 다 같이 적용됨 */
+body {
+    min-width: var(--최대폭);
+}
+/* [수업 이상] 아래 가로 스크롤바만 숨김. overflow: hidden과 달리 휠버튼을 누르고 옆으로는 갈 수 있음 (크롬, 엣지) (12/29 WJ) */
+/* height 0 = 가로 막대만 없앰. 이렇게 바꾸면 세로 막대도 직접 그려야 해서 기본과 비슷한 색을 줌 */
+html::-webkit-scrollbar {
+    width: 15px;
+    height: 0;
+}
+html::-webkit-scrollbar-track { background: #F1F1F1; }
+html::-webkit-scrollbar-thumb { background: #C1C1C1; }
+html::-webkit-scrollbar-thumb:hover { background: #A8A8A8; }
 /* 작은 화면은 나중에 반응형 칸에서 --여백만 바꾸면 됨 */
 .화면폭 {
     width: 100%;
