@@ -77,6 +77,8 @@
     --글자작은본문: 400 14px/21px var(--글꼴);  /* 설명 글 (홈은 14/20인데 목록, 상세 21로 맞춤) */
     --글자배지: 700 13px/20px var(--글꼴);      /* BEST, 작은 버튼 */
     --글자라벨: 500 14px/21px var(--숫자글꼴);  /* 01 / PRODUCT VIEW 같은 작은 영어 라벨 */
+    
+
 }
 
 
@@ -99,6 +101,8 @@ body {
     /* [수업 이상] 한글은 단어 단위로 줄바꿈, 긴 영어는 칸 밖으로 안 나가게 */
     word-break: keep-all;
     overflow-wrap: anywhere;
+
+
 }
 
 ul, ol { list-style: none; }
@@ -131,6 +135,15 @@ img {
    영역마다 따로 걸지 않고 body 한 곳에 걸어서 다 같이 적용됨 */
 body {
     min-width: var(--최대폭);
+}
+/* 404 페이지에서 푸터를 바닥에 붙이기 위해 적용 (12/29 JS) */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1;
 }
 /* [수업 이상] 아래 가로 스크롤바만 숨김. overflow: hidden과 달리 휠버튼을 누르고 옆으로는 갈 수 있음 (크롬, 엣지) (12/29 WJ) */
 /* height 0 = 가로 막대만 없앰. 이렇게 바꾸면 세로 막대도 직접 그려야 해서 기본과 비슷한 색을 줌 */
@@ -255,6 +268,7 @@ a.버튼--강조:hover {
 
     min-height: 500px;
     text-align: center;
+    min-height: max(500px, calc(100vh - 297px));   /* 500px에서 변경. 297 = 헤더 76 + 푸터 221 (12/29 JS) */
 }
 
 /* 라벨 : 404  /  NOT FOUND, 숫자 글꼴 500 13/20 */

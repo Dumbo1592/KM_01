@@ -36,6 +36,7 @@ export default function App() {
   // 오늘 하루 보지 않기를 고른 날이면 처음에 띄우지 않음 (12/28 SH)
   // 저장한 날짜와 오늘 날짜를 비교 → 날짜가 바뀌면 다시 뜸
   const [가이드열림, set가이드열림] = useState(
+    window.location.pathname === "/" &&     // 추가 : 홈으로 들어왔을 때만 (12/29 JS)
     localStorage.getItem("가이드안보는날") !== new Date().toDateString(),
   );
   // 검색열림을 Header에서 옮겨 옴 : 창이 열리면 배너 5초 타이머를 멈추려고 (12/28 JS)
